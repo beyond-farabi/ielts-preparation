@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{window.__hostTheme=document.documentElement.getAttribute('data-theme');var t=localStorage.getItem('ielts-journey:theme');if(['light','dark','grey','sepia'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);var z=JSON.parse(localStorage.getItem('ielts-journey:display')||'{}').z;if(z)document.documentElement.style.setProperty('--z',z)}catch(e){}</script>
 <style>
 /* VOICE everyday study companion: focused, warm, exam-serious
    IDEA an IELTS answer sheet and Test Report Form: red-ruled rows, square answer boxes, band boxes
@@ -17,6 +18,8 @@
    LAYOUT red header band; Today: title and stats left, grid right; phone: title, grid, checklist */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111215);--ink:light-dark(#17181c,#ecebe7);--mut:light-dark(#5b5e67,#a7aab2);--line:light-dark(#e6e1e0,#2c2e35);--rule:light-dark(#f0cdd0,#4b252a);--soft:light-dark(#fcf6f6,#18191e);--card:light-dark(#ffffff,#1b1c21);--red:light-dark(#c1121f,#ff5c63);--redf:light-dark(#b0101c,#7a0d16);--hi:light-dark(#ffe45c,#6b5a08);--ok:light-dark(#16784c,#5fd39a);--okb:light-dark(#e5f4eb,#11301f);--sL:light-dark(#1f5fd1,#7ea9ff);--sR:light-dark(#16784c,#5fd39a);--sS:light-dark(#7a3fb0,#c69bf0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=grey]{color-scheme:light;--bg:#e6e6e2;--ink:#23242a;--mut:#55585f;--line:#cfcfc9;--rule:#d7c7c8;--soft:#dddcd7;--card:#efefeb;--red:#ad1520;--redf:#9e1621;--hi:#f0da6a;--ok:#17704a;--okb:#d5e8dc}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f3eadb;--ink:#3b2f25;--mut:#6e5f4f;--line:#dccfb8;--rule:#e3c9b9;--soft:#ece2cf;--card:#f9f2e5;--red:#a8231b;--redf:#9a2219;--hi:#f2d98a;--ok:#2f6b3e;--okb:#e2ebd3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -34,8 +37,8 @@ a{color:var(--red)}button,input,select,textarea{font:inherit;color:inherit}
 .logo{width:46px;height:46px;border:2px solid #fff;display:grid;place-items:center;font:700 19px "Archivo Narrow",sans-serif;flex:none}
 .top .tl{font-size:28px}.top .sub{font-size:14px;opacity:.9}
 .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;order:2}
-.top .gear{order:3}
-@media(max-width:600px){.top .gear{margin-left:auto}.chips{order:4;flex-basis:100%;margin-left:0}.chip{padding:4px 10px}}
+.top .gear{order:3}.hbtns{order:3;display:flex;gap:8px}
+@media(max-width:600px){.top .gear{margin-left:0}.hbtns{margin-left:auto}.icob{width:40px;height:40px}.chips{order:4;flex-basis:100%;margin-left:0}.chip{padding:4px 10px}}
 .chip{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap;font-weight:600}
 .icob{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
 .icob.dark{color:var(--ink);border-color:var(--line)}
@@ -80,7 +83,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
     <div class="logo" id="logo" aria-hidden="true">7.5</div>
     <div><div class="disp tl">IELTS Journey</div><div class="sub" id="hsub">Academic · target band 7.5</div></div>
     <div class="chips"><span class="chip" id="hday">Day 1</span><span class="chip" id="hstreak">0-day streak</span><span class="chip" id="hexam" hidden></span></div>
-      <button class="icob gear" data-act="settings" aria-label="Journey settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <div class="hbtns"><button class="icob" data-act="focus" aria-label="Focus mode (full screen)" title="Focus mode (full screen)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="icob" data-act="display" aria-label="Display: theme, text size, eye rest" title="Display: theme, text size, eye rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button><button class="icob gear" data-act="settings" aria-label="Journey settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="pad"><div class="in" id="tabs">
@@ -173,6 +176,14 @@ svg .gl{stroke:var(--line);stroke-width:1}
 .rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
 @media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 .passage p{font-size:18px;line-height:1.7;max-width:68ch}
+.plet{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:8px;border:1.5px solid var(--red);color:var(--red);border-radius:6px;font-size:14px;vertical-align:2px}
+.rlvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rlv{min-height:52px;display:grid;gap:1px;text-align:left;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.rlv b{font-size:16px;display:flex;align-items:center;gap:5px}.rlv b svg{width:13px;height:13px}.rlv span{font-size:13px;color:var(--mut)}
+.rlv[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.rlv[aria-pressed=true] span{color:inherit;opacity:.75}
+.rlv.pass b::after{content:"✓";color:var(--ok);margin-left:auto}.rlv[aria-pressed=true].pass b::after{color:inherit}
+.rlv:disabled{cursor:not-allowed;color:var(--mut);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+.rmk{font-size:12px;opacity:.7;margin-left:4px}
 .qs{display:grid;gap:14px}@media(min-width:901px){.qs{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
 .q{padding:12px 0;border-bottom:1px solid var(--rule)}.q p{margin:0 0 8px;font-weight:600}
 .opts{display:grid;gap:6px}.opts.tf{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -192,6 +203,44 @@ svg .gl{stroke:var(--line);stroke-width:1}
 .sgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start;margin-top:20px}
 @media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 .chart{min-height:320px}
+.c.skip{background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px);border-color:var(--rule)}
+.lgskip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px);border:1px solid var(--rule)}
+.dfin{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;background:var(--hi);color:#17181c;padding:14px 16px;border-radius:12px}.dfin b{font-size:18px}
+.skpanel{max-width:500px;border-top:5px solid var(--red)}
+.skring{--p:0;width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0);display:grid;place-content:center;text-align:center;float:right;margin:0 0 10px 16px;position:relative}
+.skring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}.skring b,.skring span{position:relative}.skring b{font-size:22px}.skring span{font-size:12px;color:var(--mut)}
+.skl{margin:0 0 12px;padding-left:1.1em;display:grid;gap:8px}.skl li::marker{color:var(--red)}.skl span{display:block}
+.btn.hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;border-color:var(--red);color:var(--red)}
+.hold .fill{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.hold.on .fill{transform:scaleX(1);transition:transform 1.5s linear}.hold .hl{position:relative}.hold.on .hl{color:#fff}
+@media(max-width:560px){.skring{width:74px;height:74px}}
+.guide{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}@media(max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}}
+.gsteps{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}.gsteps li{display:grid;gap:3px;padding:12px 0;border-bottom:1px solid var(--rule)}.gsteps b{color:var(--red)}
+.lang{display:grid;gap:0;border-top:1px solid var(--line)}.lang div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}.lang b{font-weight:700}
+.crit2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.crit2 div{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}.crit2 b{font-size:16px}
+@media(max-width:560px){.crit2{grid-template-columns:minmax(0,1fr)}.lang div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.mdl{margin-top:14px}.mdl summary{cursor:pointer;font-weight:700;color:var(--red);padding:10px 0;list-style-position:inside}
+.mp{border-left:3px solid var(--rule);padding:2px 0 2px 14px;margin:12px 0}.mp p{margin:2px 0;font-size:17px;line-height:1.65}
+.ml{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.mn{display:block;font-size:14px;color:var(--mut);font-style:italic;margin-top:4px}
+.qtype{display:inline-block;background:var(--hi);color:#17181c;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px}
+.notes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px}.notes b{width:100%;font-size:14px}.notes span{font-size:14px;background:var(--soft);padding:3px 8px;border-radius:6px}
+.rlvs.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:560px){.rlvs.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.real{margin:4px 0 18px;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;background:var(--card)}.real summary{cursor:pointer;font-weight:700;padding:12px 0}.realb{padding-bottom:10px}.realb ol{padding-left:1.2em;display:grid;gap:6px}
+#view{zoom:var(--z,1)}
+.dlbl{font-size:14px;font-weight:700;color:var(--mut);margin:20px 0 8px}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sw{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
+.sw[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sw i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.sw-light i{background:linear-gradient(135deg,#ffffff 50%,#c1121f 50%)}.sw-grey i{background:linear-gradient(135deg,#e6e6e2 50%,#ad1520 50%)}.sw-sepia i{background:linear-gradient(135deg,#f3eadb 50%,#a8231b 50%)}.sw-dark i{background:linear-gradient(135deg,#111215 50%,#ff5c63 50%)}.sw-auto i{background:conic-gradient(#ffffff 0 25%,#e6e6e2 0 50%,#111215 0 75%,#f3eadb 0)}
+.zooms{display:flex;gap:6px}.zooms .btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+@media(max-width:420px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fbar{display:none}
+body.focus .top,body.focus .tabs,body.focus footer{display:none}
+body.focus .fbar{display:flex;position:fixed;top:10px;right:12px;z-index:40;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);padding:4px 4px 4px 14px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.1);font-size:14px}
+body.focus .fbar b{color:var(--red)}body.focus #view{padding-top:30px}
+.switch{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}.switch input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
 .ov{position:fixed;inset:0;background:rgba(10,10,12,.5);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:50;overflow:auto}
 .ov.open{display:flex}.panel{background:var(--bg);border-radius:16px;max-width:520px;width:100%;padding:24px;border:1px solid var(--line)}
 footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
@@ -207,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="panel">
     <div class="row sb"><h2 id="ovh">Journey settings</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
     <label>Your name<input id="s-name" type="text" autocomplete="given-name"></label>
-    <label>First day of the journey<input id="s-start" type="date"></label>
+    <label>Journey started on<input id="s-start" type="date"></label>
     <p class="small mut" style="margin:6px 0 0">Started earlier? Set your real first day so the day count, plan and grid line up.</p>
     <label>Exam date (optional)<input id="s-exam" type="date"></label>
     <label>Target band<select id="s-target"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select></label>
@@ -218,6 +267,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="row"><button class="btn ghost sm" data-act="backup">Copy backup</button><button class="btn ghost sm" data-act="restore">Restore backup</button><button class="btn ghost sm" data-act="reset" id="resetb">Reset all progress</button></div>
   </div>
 </div>
+<div class="ov" id="disp" role="dialog" aria-modal="true" aria-labelledby="dph"><div class="panel" id="dispb"></div></div>
+<div class="fbar" id="fbar"><b>IELTS Journey</b><span id="fday"></span><button class="btn ghost sm" data-act="focus">Exit focus</button></div>
+<div class="ov" id="skip" role="dialog" aria-modal="true" aria-labelledby="skh"><div class="panel skpanel" id="skipb"></div></div>
 <div class="ov" id="cpy" role="dialog" aria-modal="true" aria-labelledby="cph">
   <div class="panel"><div class="row sb"><h2 id="cph">Copy this text</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
   <p class="small mut">Select all, copy, then paste it into your Claude chat.</p><textarea id="cpyt" rows="10" readonly></textarea></div>
@@ -247,6 +299,7 @@ const roundHalf=x=>Math.round(x*2+1e-9)/2;
 const isKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||'');
 const TOTAL=210, NEWMAX=5, INT={1:1,2:2,3:4,4:8,5:16,6:32};
 const ICON={
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>',
@@ -354,6 +407,118 @@ const PART2=[
  {cue:'Describe an interesting piece of news you heard recently.',pts:['what the news was','where you heard or read it','why it caught your attention','and explain how people reacted to it']}
 ];
 const PART3=['Do you think people are losing important traditional skills today?','How has technology changed the way people learn new things?','Should schools focus more on practical skills or academic subjects?','Are some skills harder to learn as an adult? Why?','How does tourism change a place, for better or worse?','Should governments limit the number of tourists at popular sites?','Why do some people find it hard to ask for help?','Do apps make people more productive or more distracted?','What makes a good role model for young people?','Should employers be responsible for training their staff?','Why do people trust some news sources more than others?','How might the way we get news change in the next twenty years?'];
+/* ---------- writing & speaking guides and model answers (no AI needed) ---------- */
+const GUIDE={
+ t1:{steps:[
+  ['1 · Read the task (1 min)','Find what is measured (%, thousands, hours), the time period and the groups. These words go into your introduction.'],
+  ['2 · Find the big picture (2 min)','Look for the overall direction (up, down, mixed), the highest and lowest item, and one clear exception. This is your overview. Do not use numbers there.'],
+  ['3 · Group the details (2 min)','Split the data into two groups for two body paragraphs: for example, the items that rose and the items that fell, or the first year and the last year.'],
+  ['4 · Write four paragraphs (13 min)','Introduction (paraphrase the question, 1 sentence) → Overview (“Overall, …”, 2 sentences) → Details 1 → Details 2. Each detail sentence gives a number and compares it with something.'],
+  ['5 · Check (2 min)','At least 150 words? “The” with countries like the Netherlands? Numbers written 1,500 and 2.5%? Past tense for past years?']],
+  lang:[['Going up','rose · increased · climbed · grew · surged (very fast) · doubled'],['Going down','fell · declined · dropped · decreased · halved'],['How much','slightly · gradually · steadily · significantly · sharply · dramatically'],['Comparing','compared with · while · whereas · in contrast · far higher than · twice as many as'],['Numbers','just over half (52%) · almost a third · a mere 3% · reached a peak of · remained stable at']]},
+ t2:{steps:[
+  ['1 · Name the question type (1 min)','Opinion (agree/disagree), discuss both views, advantages/disadvantages, problem and solution, or a two-part question. Each type needs a different plan. Answer every part of the question.'],
+  ['2 · Decide your position (2 min)','Choose a clear answer before you write. A clear, consistent position is worth more than a balanced but vague one.'],
+  ['3 · Plan two body paragraphs (3 min)','One main idea for each paragraph. Write a reason and one specific example for each idea.'],
+  ['4 · Write (30 min)','Introduction: paraphrase the topic and state your position. Body 1 and 2: Point → Explain → Example → Link back. Conclusion: repeat your position in new words. No new ideas.'],
+  ['5 · Check (4 min)','At least 250 words? Does each paragraph start with a clear topic sentence? Check articles, plural -s and subject–verb agreement.']],
+  lang:[['Position','I strongly believe that… · While X has some merit, I would argue that…'],['Adding','Moreover, … · In addition, … · Not only… but also…'],['Contrast','However, … · Nevertheless, … · On the other hand, …'],['Examples','For instance, … · A clear example of this is… · This can be seen in…'],['Result','As a result, … · Consequently, … · This means that…']]},
+ s1:{steps:[['Answer directly','Start with a clear answer in the first sentence: “Yes, I do.” is fine, but don’t stop there.'],['Add one reason','“…mainly because…” or “The main reason is…”'],['Add one detail or example','A time, a place or a small story. Aim for 2–4 sentences, about 20–30 seconds.'],['Sound natural','Use contractions (I’m, it’s), and don’t memorise answers word for word; examiners notice.']]},
+ s2:{steps:[['Use the 1 minute to make notes','Write 4–6 key words, one line for each bullet point. Do not write full sentences.'],['Start straight away','“I’d like to talk about…” then follow the bullet points in order.'],['Tell it like a story','Most cue cards are about the past: use past tenses, add when, where, who, and what you felt.'],['Fill the 2 minutes','The last bullet (“explain why…”) is the longest part. If you finish early, add an example or what you learned.']]},
+ s3:{steps:[['Position','Give your view in the first sentence.'],['Reason','Explain why: “That’s mainly because…”'],['Example','A real or general example: “For instance, in Indonesia…”'],['Wider point','Look at society or the future: “In the long run…”, “On the other hand…”. About 45 seconds in total.']]}
+};
+const CRIT={
+ w:[['Task Achievement / Response','Do you answer every part of the question? Task 1: is there a clear overview? Task 2: is your position clear all the way through?','Jawab semua bagian soal; posisi harus jelas.'],
+  ['Coherence and Cohesion','One main idea per paragraph, logical order, linking words used naturally, not in every sentence.','Satu ide per paragraf, urutan logis.'],
+  ['Lexical Resource','A range of precise words, correct collocations (make a decision, not do a decision), correct spelling.','Kosakata tepat dan bervariasi.'],
+  ['Grammatical Range and Accuracy','A mix of simple and complex sentences, and most sentences free of errors: articles, plurals, tenses.','Campur kalimat sederhana dan kompleks, minim salah.']],
+ s:[['Fluency and Coherence','Can you keep talking without long pauses, and do your ideas connect?','Lancar, tidak banyak jeda panjang.'],
+  ['Lexical Resource','Do you use varied, precise words and some natural expressions?','Kosakata bervariasi dan alami.'],
+  ['Grammatical Range and Accuracy','Do you use different tenses and complex sentences correctly?','Tenses dan kalimat kompleks yang benar.'],
+  ['Pronunciation','Are you easy to understand? Word stress, sentence stress and clear endings (-s, -ed).','Mudah dipahami, akhiran jelas.']]
+};
+const W1M=[
+ [['Introduction','The line graph illustrates the proportion of adults in the Netherlands, Brazil and Indonesia who used online banking over a twenty-year period, from 2005 to 2025.','Paraphrase: “shows” → “illustrates”, “percentage” → “proportion”. No data yet.'],
+  ['Overview','Overall, online banking became more common in all three countries. The Netherlands had the highest rate throughout, while Indonesia saw by far the most dramatic growth, almost closing the gap with the other two by the end of the period.','The big picture: one trend for all, the highest line, the biggest change. No numbers.'],
+  ['Details 1','In 2005, just over half of Dutch adults (52%) banked online, compared with 18% in Brazil and a mere 3% in Indonesia. The Dutch figure then rose steadily, reaching 88% in 2020 and 93% in 2025, although the rate of growth slowed in the later years.','Starting points compared, then the leader’s trend.'],
+  ['Details 2','Brazil and Indonesia followed a similar upward pattern, but from a much lower base. Brazilian usage climbed gradually to 44% in 2015 before accelerating to 78% by 2025. Indonesia’s figure remained below 10% until 2010, but it then surged to 47% in 2020 and 71% in 2025, ending only seven percentage points behind Brazil.','The two other lines grouped together, with a final comparison.']],
+ [['Introduction','The bar chart compares the number of people who visited four attractions in one city in 2015 and 2024.','Paraphrase the task in one sentence.'],
+  ['Overview','Overall, the Science Museum was the most popular attraction in both years, and two of the four sites became busier over the period. The Old Fort saw the largest increase, while visitor numbers at the Art Gallery and the Botanic Garden fell.','Highest item, general direction, biggest change. No numbers.'],
+  ['Details 1','In 2015, the Science Museum attracted 420,000 visitors, well ahead of the Botanic Garden (310,000) and the Art Gallery (260,000). The Old Fort was the least visited site, with only 180,000, so the gap between the most and the least popular attraction was 240,000 visitors.','Group 1: the first year, in order from highest to lowest.'],
+  ['Details 2','By 2024, attendance at the Science Museum had risen to 610,000. The Old Fort’s figure almost doubled to 340,000, which moved it from last to second place. In contrast, the Art Gallery lost 50,000 visitors, falling to 210,000 and becoming the least popular attraction, while the Botanic Garden dipped only slightly, from 310,000 to 295,000. As a result, total visits to the four attractions rose from 1.17 million to 1.455 million.','Group 2: what changed by the second year. “had risen” = past perfect with “By 2024”.']],
+ [['Introduction','The table shows the average number of hours per week that university students in one country spent on five activities in 2004 and 2024.','Paraphrase the task in one sentence.'],
+  ['Overview','Overall, students’ time shifted noticeably towards social media and paid work, while time spent on sport, reading for pleasure and watching TV fell. The most striking change was in social media, which went from the least to the most time-consuming activity.','Two groups (up and down) plus the most striking change.'],
+  ['Details 1','Time on social media increased more than fivefold, from 2.1 hours to 11.4 hours a week. Paid work also took up more time, rising from 7.5 to 9.8 hours, so by 2024 these two activities together accounted for over 21 hours of a typical student’s week.','Group 1: the activities that rose.'],
+  ['Details 2','By contrast, the other three activities declined. Watching TV saw the sharpest fall, from 9.2 hours, the highest figure in 2004, to just 3.9 hours. Students also spent about two hours less per week on sport (down from 6.3 to 4.2) and on reading for pleasure, which almost halved from 4.8 to 2.6 hours.','Group 2: the activities that fell, biggest change first.']]
+];
+const W2M=[
+ {type:'Discuss both views + give your opinion',plan:'Body 1: the academic view. Body 2: the workplace view. Opinion in the introduction and the conclusion: both, but with a stronger link to work.',paras:[
+  ['Introduction','People disagree about the main purpose of higher education. Some feel that universities should concentrate purely on academic knowledge, whereas others believe they should also equip students for employment. In my view, universities should do both, but with a stronger link to the world of work than they have now.','Paraphrase both views, then your opinion.'],
+  ['Body 1 · first view','Those who favour a purely academic focus argue that universities exist to advance knowledge and train independent thinkers. Subjects such as philosophy or pure mathematics may have no obvious job attached, yet they develop the ability to analyse complex problems. If universities simply followed the demands of employers, they might abandon important fields of study that society needs in the long term. Moreover, many important discoveries, from vaccines to computers, began as academic research with no immediate commercial purpose.','Point → explain → example → why it matters.'],
+  ['Body 2 · second view','On the other hand, most students go to university in order to build a career, often at great expense to their families. Many graduates understand theory but struggle with practical tasks such as writing a report, working in a team or presenting to clients. Internships and project-based courses can close this gap without replacing academic content. For example, a chemistry student who completes a placement in a food laboratory learns how theory is applied in practice. Employers also report that graduates with work experience need less training, which benefits both the companies and the graduates themselves.','The second view, with a specific example.'],
+  ['Conclusion','In conclusion, academic depth and workplace preparation are not opposites. Universities should keep their academic core but build practical experience into every degree, so that graduates leave with both knowledge and the skills to use it. Such a balance would serve students, employers and society as a whole.','Repeat your opinion in new words. No new ideas.']]},
+ {type:'Problem and solution',plan:'Body 1: two problems (social trust and health). Body 2: two solutions (fair taxes and education).',paras:[
+  ['Introduction','In many parts of the world, the distance between the wealthiest and the poorest citizens is increasing. This essay will argue that the gap damages both social stability and public health, and that fairer taxation and better access to education are the most effective responses.','Paraphrase, then preview the problems and solutions.'],
+  ['Body 1 · problems','The first problem is a loss of trust. When a small group controls most of the wealth, ordinary people may feel that the system is unfair, which can lead to protests, crime and lower participation in elections. Children from poor families may also leave school early to work, which limits their future income. A second problem concerns health. People on low incomes often cannot afford nutritious food or regular medical care, so they suffer more illness and live shorter lives. This places extra pressure on public hospitals, which everyone pays for, and in extreme cases resentment between groups can threaten political stability.','Two problems, each with a result.'],
+  ['Body 2 · solutions','Governments can address these issues in two main ways. Firstly, a progressive tax system, in which the rich pay a higher percentage of their income, can fund services that benefit everyone, such as public transport and healthcare. Secondly, free or low-cost education gives children from poor families a realistic chance of better-paid work. Scholarships for students from rural areas, for instance, can help to break the cycle of poverty within a single generation. Affordable healthcare would also narrow the health gap described above.','Two solutions, each linked to a problem above.'],
+  ['Conclusion','To sum up, a widening wealth gap weakens trust and harms public health. Fairer taxes and wider access to education will not remove inequality completely, but they can reduce it to a level that a healthy society can sustain.','Summary plus a realistic final thought.']]},
+ {type:'Opinion: to what extent do you agree?',plan:'Mostly agree. Body 1: why renewables are urgent. Body 2: the value of space research (the other side), then why the balance still favours renewables.',paras:[
+  ['Introduction','It has been suggested that public money should go into renewable energy instead of space exploration. I largely agree with this view, although I believe that a small amount of space research is still worth funding. This is because the problems that renewable energy addresses are immediate and affect everyone.','Paraphrase, then a clear position: “largely agree”.'],
+  ['Body 1 · main reason','The main reason is urgency. Climate change is already causing floods, droughts and crop failures, and these problems will become more expensive the longer we wait. Investment in solar, wind and geothermal power creates local jobs, lowers the cost of electricity and reduces dependence on imported fuel. Moreover, once solar panels and wind turbines are installed, the energy they produce is almost free, which protects households from sudden rises in fuel prices. Indonesia, for example, has enormous geothermal potential that is still largely unused, and developing it would bring direct benefits to millions of people.','Your strongest argument with a specific example.'],
+  ['Body 2 · other side','Admittedly, space programmes are not a waste of money. Satellites help us to forecast storms, monitor deforestation and measure rising sea levels, so some space research actually supports the fight against climate change. Space research has also led to everyday technologies, including water filters and the camera sensors found in most phones. However, these benefits come from a relatively small part of the space budget. Crewed missions to other planets, by contrast, cost enormous sums and offer few immediate returns, and they could reasonably wait until the energy transition is further advanced.','Accept part of the other view, then explain why it does not change your position.'],
+  ['Conclusion','In conclusion, while useful satellite research deserves continued support, governments facing limited budgets should give clear priority to renewable energy, because its benefits are both urgent and widely shared.','Repeat your position with the condition.']]},
+ {type:'Advantages vs disadvantages: which outweighs?',plan:'Advantages outweigh. Body 1: advantages (time, cost, focus). Body 2: disadvantages (isolation, boundaries) and how they can be managed.',paras:[
+  ['Introduction','Since the pandemic, many employees have started working from home for part or all of the week. Although this arrangement has some drawbacks, I believe its advantages are greater, especially when companies organise it well.','Paraphrase, then say which side is stronger.'],
+  ['Body 1 · advantages','The most obvious benefit is the time saved on commuting. In large cities such as Jakarta, a worker may spend three hours a day in traffic, time that could be used for rest, family or exercise. Remote work also reduces costs for both sides: employees spend less on transport and lunch, and companies can rent smaller offices. Companies also gain access to a wider pool of talent, because they can hire skilled people who live far from the office. Furthermore, many people find it easier to concentrate at home, away from the interruptions of an open-plan office.','Three advantages with a local example.'],
+  ['Body 2 · disadvantages','Nevertheless, working from home can be isolating. Junior staff in particular may miss the informal learning that happens when they sit next to experienced colleagues. There is also a risk that work spreads into evenings and weekends when there is no clear boundary between the office and the living room. Communication can also slow down, since quick questions that take seconds in person may need a scheduled video call. However, these problems can be reduced through regular team days in the office and clear rules about working hours.','Disadvantages, then show they can be managed.'],
+  ['Conclusion','Overall, the time, money and focus gained through remote work outweigh its disadvantages, provided that employers take steps to keep staff connected and to protect their personal time. For most office-based jobs, a hybrid model seems to offer the best of both worlds.','Your verdict plus the condition.']]},
+ {type:'Two-part question: reasons + solutions',plan:'Body 1: reasons (phones and short content, exam pressure). Body 2: solutions (school libraries and choice, parents as models).',paras:[
+  ['Introduction','In a number of countries, young people are reading fewer books than previous generations did. This essay will explain why this is happening and suggest some practical ways to encourage reading. Although the trend is worrying, it is not irreversible.','Paraphrase, then tell the reader both parts will be answered.'],
+  ['Body 1 · reasons','The main reason is competition from smartphones. Social media and video platforms offer short, constant entertainment, and many teenagers find it difficult to concentrate on a long text after hours of scrolling. Another factor is pressure at school. When students spend most of their time preparing for exams, reading is seen as a duty connected with textbooks rather than as a pleasure. In addition, books compete with a huge choice of free entertainment, while new books can be relatively expensive for many families.','Two reasons, each explained.'],
+  ['Body 2 · solutions','Schools can help by giving students free choice. If young people are allowed to read comics, novels or non-fiction about their own interests, they are more likely to develop a habit. Well-stocked school libraries and short daily reading periods, even of fifteen minutes, can make reading a normal part of the school day. Parents also play an important role: children who see adults reading at home are more likely to pick up a book themselves. Authors and publishers could also reach young readers where they already are, for example by sharing short extracts or audiobooks on social media.','Two solutions with examples.'],
+  ['Conclusion','In summary, digital entertainment and exam pressure have pushed books aside for many young people. Giving them freedom to choose what they read, and showing them that adults value reading, are simple steps that could reverse this trend.','Summary of both parts.']]},
+ {type:'Opinion: to what extent do you agree?',plan:'Partly agree: harm is real but manageable. Body 1: harms (crowds, prices, culture). Body 2: benefits (jobs, preservation) plus management.',paras:[
+  ['Introduction','Some people claim that international tourism does more damage than good. I only partly agree: tourism can certainly harm local communities and the environment, but when it is well managed, its benefits are greater than its costs.','Paraphrase, then a nuanced but clear position.'],
+  ['Body 1 · harms','There is no doubt that mass tourism causes problems. Popular destinations such as Bali suffer from traffic, rising water use and piles of plastic waste. Housing becomes more expensive when homes are rented to visitors instead of local families, and traditional ceremonies can turn into performances for cameras rather than meaningful events. Coral reefs and beaches can also be damaged when visitor numbers grow faster than the infrastructure to support them, and in some places local businesses are replaced by international chains.','The other side first, with specific examples.'],
+  ['Body 2 · benefits','On the other hand, tourism provides income for millions of people, from hotel staff to farmers who supply restaurants. In many rural areas it is one of the few industries that offer jobs to young people, which allows them to stay in their villages. Entrance fees can also pay for the protection of historic sites and natural parks. Tourism also encourages cultural exchange, as visitors and residents learn about each other’s ways of life. The key is management: limits on visitor numbers, taxes that fund waste collection and rules that protect housing for residents.','Your side, plus how to reduce the harm.'],
+  ['Conclusion','In conclusion, international tourism has real costs, but they are mostly the result of poor planning rather than tourism itself. With sensible controls, it can bring more benefit than harm to the places people visit. Bhutan, which charges visitors a daily fee to fund conservation and public services, shows that other models are possible.','Restate the partly-agree position clearly.']]}
+];
+const S1M=[
+ 'I’m from Bandung, a city in the mountains of West Java. What I like most is the weather; it’s much cooler than Jakarta, so it’s really pleasant to walk around in the evening. There are also lots of creative cafés and small clothing shops.',
+ 'I’m a student at the moment. I finished my degree recently, and now I’m preparing for IELTS because I’d like to do a master’s abroad. In the meantime, I also help a friend with a small online business.',
+ 'It depends on how busy my week has been. If I’m tired, I usually stay at home, catch up on sleep and maybe watch a film. But if I have energy, I like to go cycling with friends early on Sunday morning, before it gets too hot.',
+ 'I’d say I prefer films, mainly because they’re easier to enjoy after a long day. A good film can tell a whole story in two hours. Having said that, when I’m on holiday I really enjoy getting lost in a novel.',
+ 'I enjoy cool, slightly cloudy weather the most. In Indonesia it’s often very hot and humid, so when the air is fresh after the rain, I feel much more energetic. Heavy storms are a different story, though, because the traffic becomes terrible.',
+ 'Yes, quite a lot. When I was a teenager, I mostly listened to pop music because my friends did. These days I’m more into acoustic music and some jazz, probably because it helps me concentrate when I’m studying.',
+ 'My mornings are fairly simple. I usually get up at around six, drink a glass of water and have a quick breakfast, normally fried rice or toast. Then I check my schedule and spend about twenty minutes reviewing vocabulary before I start studying.',
+ 'Probably too often, to be honest. I check it several times a day, mostly Instagram and YouTube. I use it to follow some educational accounts, but I’m trying to limit myself to an hour a day because it’s easy to waste time.',
+ 'Yes, I do, although I’m not a great cook. I like making simple Indonesian dishes like fried rice or chicken soup, because they don’t take long. Cooking is also a nice break from studying, since it uses a completely different part of my brain.',
+ 'Most people use motorbikes, because they’re cheap and you can get through traffic quite quickly. Online ride-hailing apps have also become really popular. Public transport is improving, but in many areas it’s still not very convenient.',
+ 'When I want to relax, I usually go to a quiet café near my house. I order a coffee, read something light or just watch people passing by. Sometimes I go to a park instead, because being around trees helps me clear my head.',
+ 'Yes, I’d love to learn Japanese one day. I’ve always been interested in Japanese culture, especially the food and the design. It would also be useful if I ever wanted to work for a Japanese company, since there are quite a few in Indonesia.'
+];
+const S2M=[
+ {notes:['data analysis (Python)','jobs need it, decisions from data','online course + small projects','career: research or government'],text:'I’d like to talk about a skill that I really want to learn in the next year or so, which is data analysis using a programming language called Python.\n\nThe main reason I want to learn it is that almost every job nowadays involves data. Whether you work in a company, a government office or a research institute, people make decisions based on numbers, and someone needs to turn those numbers into clear information. At the moment I can use Excel quite well, but I know it has its limits.\n\nAs for how I would learn it, I’m planning to take an online course, probably one with weekly assignments, because I need deadlines to stay motivated. I also think the best way to learn is by doing, so I’d like to start a small project, for example analysing the prices of rice in different provinces, and share it on my profile.\n\nI think this skill could change my life quite a lot. First of all, it would make me much more competitive when I apply for jobs or scholarships. Secondly, it would change the way I think: instead of guessing, I’d be able to check things with evidence. And finally, I imagine it would give me more confidence, because I’d have something practical to offer, not just a degree. So yes, it’s definitely at the top of my list.'},
+ {notes:['Yogyakarta, Central Java','visited with family, school trip','temples, Malioboro, food','culture + friendly + cheap'],text:'The place I’d recommend to anyone visiting Indonesia is Yogyakarta, a city in Central Java, about an hour by plane from Jakarta.\n\nI first went there on a school trip when I was around fifteen, and since then I’ve been back with my family a few times, so I feel I know it quite well.\n\nThere’s a lot for visitors to do there. The most famous attractions are the temples: Borobudur, which is a huge Buddhist temple, and Prambanan, which is Hindu. I’d recommend going to Borobudur very early in the morning, when it’s cooler and less crowded. In the city itself, visitors can walk along Malioboro Street, buy batik, and try the local food, especially gudeg, which is a sweet jackfruit dish.\n\nThe reason I’d recommend it is that it gives you a real sense of Javanese culture without feeling too commercial. People there are very friendly and polite, and it’s much more relaxed than Jakarta. It’s also quite affordable, so students and backpackers can enjoy it without spending too much. Honestly, every time I go, I find something new, whether it’s a small art gallery or a new place to eat, and I think that’s what makes a place worth recommending.'},
+ {notes:['my neighbour, Pak Anton','last year, rainy season','flood: moved furniture, called family','tired but proud, closer'],text:'I’d like to describe a time when I helped my neighbour, an elderly man called Pak Anton, who lives alone next to my parents’ house.\n\nIt happened last year during the rainy season. One night there was a very heavy storm, and the water in our street rose much higher than usual. My family’s house is slightly higher, so we were fine, but I noticed that his lights were still on and I was worried, so I went over to check.\n\nWhen I got there, water was already coming into his living room. He was trying to lift a heavy cupboard by himself, which wasn’t safe at all. So I helped him move his furniture and important documents upstairs, and then I called his daughter, who lives in another city, to let her know what was happening. We sat together until the water started to go down, which took about three hours.\n\nAs for how I felt, honestly, I was exhausted the next day, but I also felt really proud. It made me realise that small actions can matter a lot to someone. Since then we’ve become much closer. He often invites me for tea and tells me stories about the neighbourhood in the past, so in a way, I think I gained more than I gave.'},
+ {notes:['Anki (flashcard app)','friend recommended, university','vocabulary, 20 min a day','spaced repetition, progress'],text:'The app I want to talk about is called Anki. It’s a flashcard app that I use almost every day.\n\nI found out about it through a friend at university who was studying medicine. She had to memorise thousands of terms, and she told me that Anki was the only thing that worked for her, so I decided to try it.\n\nThese days I mainly use it for English vocabulary. Every day I spend about twenty minutes reviewing cards. Each card has a word on one side and the meaning and an example sentence on the other. When I add a new word, I also try to write my own sentence, because it helps me remember how the word is actually used.\n\nThe reason it’s so useful is that it uses something called spaced repetition. If I remember a word easily, the app shows it to me again after a longer gap, maybe a week or a month. If I forget it, it comes back the next day. That means I don’t waste time on words I already know. It also shows me statistics, so I can see my progress, which is really motivating. I’d say it has made a huge difference to my vocabulary, and I’d recommend it to anyone learning a language.'},
+ {notes:['my physics lecturer, Bu Rina','second year, research project','“ask better questions”','research + study abroad'],text:'I’d like to talk about one of my university lecturers, Bu Rina, who taught me physics and later supervised my final project.\n\nI got to know her in my second year, when she offered a few students the chance to join a small research project on renewable energy. I was quite shy at the time, but I applied, and that’s when I really started to talk to her.\n\nWhat influenced me most was not one thing she said but the way she worked. She always told us to ask better questions rather than just look for answers. When I made a mistake in my data, instead of criticising me, she sat down with me and showed me how to find the problem myself. She also told me about her own experience of studying abroad, including the difficult parts, like feeling lonely in the first winter.\n\nShe influenced my plans in a very direct way. Before I met her, I was planning to look for any job after graduating. Now I want to continue my studies with a master’s degree abroad and maybe work in research one day. That’s actually one of the main reasons I’m preparing for IELTS now. So I’m really grateful to her, and I hope I can do the same for younger students in the future.'},
+ {notes:['a city added traffic-free Sundays','news app on my phone','surprised: air quality improved','people positive, some shop owners worried'],text:'An interesting piece of news I heard recently was about a city that decided to close several main roads to cars every Sunday morning and turn them into spaces for walking, cycling and exercise.\n\nI read about it on a news app on my phone, and then I saw some short videos of it on social media, so I looked for more information.\n\nWhat caught my attention was the result. According to the article, air quality on those streets improved noticeably within a few hours, and many more families were going out together. I found that surprising, because I had assumed that one morning a week wouldn’t make much difference. It also made me think about my own city, where it’s almost impossible to walk comfortably because of the traffic.\n\nAs for how people reacted, most of the comments I saw were very positive. Parents said their children finally had a safe place to ride bikes, and older people liked having somewhere to walk. But not everyone was happy: some shop owners on those streets were worried about losing customers who usually come by car. I thought that was a fair point, and the article mentioned that the city was planning to review the scheme after six months. Personally, I hope it continues, and I’d love to see something similar where I live.'}
+];
+const S3M=[
+ 'Yes, to some extent I think we are. Position. Many young people today can’t cook a proper meal or repair simple things, because it’s easier to order food or buy something new. Reason. For example, my grandmother could make clothes by hand, but hardly anyone in my generation can. Example. That said, I think some skills are coming back through online videos, so in the long run they might not disappear completely; they’ll just be learned in a different way. Wider point.',
+ 'I’d say technology has made learning much more flexible. Position. These days you don’t need to be in a classroom; you can learn almost anything from videos or online courses, at your own pace. Reason. I’ve learned a lot of my English vocabulary through apps, for instance. Example. The downside is that it’s also easy to get distracted, so I think the real skill now is managing your attention, not finding information. Wider point.',
+ 'I think schools should strike a balance, but lean a little towards practical skills. Position. That’s mainly because many graduates know a lot of theory but struggle with everyday tasks like managing money or writing a CV. Reason. When I was at school, I studied a lot of formulas, but nobody showed me how to apply for a job. Example. In the long run, a more practical curriculum could make the move from school to work much smoother. Wider point.',
+ 'Yes, I think some skills are harder, especially languages and music. Position. Children seem to pick up pronunciation naturally, while adults have to work much harder to hear and copy new sounds. Reason. My younger cousin learned English mostly from cartoons and her accent is better than mine. Example. On the other hand, adults have advantages too, like better discipline and clearer goals, so it’s harder, but certainly not impossible. Wider point.',
+ 'It can work both ways. Position. On the positive side, tourism brings jobs and money, and it can encourage people to protect their local culture. Reason. In Bali, for example, many traditional dances are still performed partly because tourists want to see them. Example. But if there are too many visitors, prices rise and local people may be pushed out, so the key is careful planning rather than unlimited growth. Wider point.',
+ 'In some cases, yes, I think they should. Position. When a site is overcrowded, it gets damaged and nobody really enjoys the visit. Reason. Borobudur, for instance, now limits the number of people who can climb the temple itself, to protect the stones. Example. As long as the system is fair, for example with online booking, I think limits protect these places for future generations. Wider point.',
+ 'I think it’s mainly about pride. Position. Many people feel that asking for help shows weakness, or they’re worried about being a burden. Reason. I used to avoid asking lecturers questions because I didn’t want to look stupid, even when I was completely lost. Example. Over time, though, I’ve realised that asking for help usually saves time and builds relationships, so I think schools should teach this more openly. Wider point.',
+ 'I’d say it depends on the app and how you use it. Position. Some apps, like calendars or note-taking tools, clearly save time. Reason. But social media apps are designed to keep you scrolling, so they often make people less productive. Example. For me, turning off notifications made a huge difference. In the future, I think people will need to be more aware of how apps are designed to capture their attention. Wider point.',
+ 'I think a good role model is someone who is honest and works hard, not just someone who is famous. Position. Young people copy behaviour, so it matters more how a person treats others than how successful they look online. Reason. For example, a teacher who stays late to help struggling students can be more inspiring than a celebrity. Example. Ideally, every young person should have at least one role model in their real life, not only on a screen. Wider point.',
+ 'Yes, I believe they should take a large part of the responsibility. Position. Technology changes so quickly that what people learn at university becomes out of date within a few years. Reason. Many companies in Indonesia now run their own training programmes for new graduates, which seems to work well. Example. In the long run, it benefits employers too, because well-trained staff are more productive and more likely to stay. Wider point.',
+ 'I think trust usually comes from reputation and consistency. Position. If a news source has reported accurately for many years and corrects its mistakes openly, people learn to rely on it. Reason. My parents, for example, still trust one particular newspaper because it has been reliable for decades. Example. The problem is that some people simply trust sources that agree with their opinions, which is why media literacy is becoming so important. Wider point.',
+ 'I expect news will become even more personalised and more visual. Position. Artificial intelligence is already choosing which stories we see, and short videos are replacing long articles. Reason. Most of my friends get their news from short clips rather than newspapers. Example. This could be convenient, but there’s a risk that people only see one side of every story, so I hope schools will teach people how to check sources. Wider point.'
+];
 const BEATS=[['Position',"I'd say schools should strike a balance, but lean a little towards practical skills."],['Reason',"That's mainly because many graduates know the theory but struggle with everyday tasks."],['Example','For example, I studied a lot of physics formulas at school, but nobody showed me how to write a CV.'],['Wider point','In the long run, a more practical curriculum could make the move from school to work much smoother.']];
 const PHRASES=[
  ['Buying time',[["That's an interesting question. Let me think for a second.",'Pertanyaan menarik. Saya pikir sebentar.'],["I've never really thought about that, but…",'Saya belum pernah benar-benar memikirkannya, tapi…']]],
@@ -364,52 +529,163 @@ const PHRASES=[
  ['Widening the point',[['In the long run,…','Dalam jangka panjang,…'],['On a wider level,…','Dalam skala yang lebih luas,…']]]
 ];
 const READ=[
- {id:'bees',short:'Urban bees',title:'The Hidden Lives of Urban Bees',meta:'About 300 words · multiple choice',kind:'mc',
- text:`Cities are not, on first impression, places we associate with thriving wildlife. Yet beneath the noise of traffic and the shade of tall buildings, an unlikely population is flourishing: bees. Research from several European universities has shown that some species of wild bee actually fare better in urban environments than in rural ones, a finding that surprised even experienced entomologists.
+ {id:"bees",short:"Urban bees",title:"The Hidden Lives of Urban Bees",meta:"About 580 words · 30 questions",
+ text:`Cities are not, on first impression, places we associate with thriving wildlife. Yet beneath the noise of traffic and the shade of tall buildings, an unlikely population is flourishing: bees. Over the past two decades, researchers in several European countries have surveyed bees in town centres, suburbs, farmland and nature reserves, and some of their findings have surprised them. In a number of studies, cities supported a wider range of wild bee species than the intensively farmed countryside around them.
 
-The reason, scientists believe, lies in the variety of plants found in cities. Suburban gardens, public parks, balcony pots and roadside flowerbeds together form what one researcher has called a "patchwork meadow". Unlike modern farmland, which is often dominated by a single crop, urban areas offer dozens of species flowering in different seasons. For bees, this means a more reliable food supply throughout the year.
+The reason, scientists believe, lies in the variety of plants found in cities. Suburban gardens, public parks, balcony pots, allotments and roadside flowerbeds together form what one researcher has called a "patchwork meadow". Unlike modern farmland, which is often dominated by a single crop that flowers for only a few weeks, urban areas offer a mix of native and ornamental plants that bloom at different times. As a result, food is available from early spring until late autumn. Cities are also slightly warmer than the surrounding land, an effect known as the urban heat island, and in some places this allows flowers to open earlier and bees to remain active for longer.
 
-However, urban bee populations are not uniformly healthy. Honeybees, kept by hobbyist beekeepers in increasing numbers, may be outcompeting solitary wild bees for the limited resources cities provide. Several studies have raised concerns that the popularity of urban beekeeping, while well-intentioned, could threaten the very biodiversity it appears to support.
+It is easy to forget how many kinds of bee there are. The honeybee, which lives in large colonies and is kept for its honey, is only one species among more than 20,000 worldwide. Most of the others are solitary: each female builds her own small nest, usually in bare soil or in hollow stems, and raises her young without help from a colony. Many solitary bees fly for only a few weeks each year and visit a narrow range of flowers, which makes them particularly sensitive to changes in their surroundings.
 
-Conservation organisations now recommend a more nuanced approach. Rather than installing more hives, they suggest planting native wildflowers, leaving small "untidy" corners in gardens and reducing pesticide use. These small actions, multiplied across millions of gardens, may do more for pollinators than any single large project.`,
- qs:[{q:'What surprised researchers about urban bee populations?',o:['They were declining faster than rural bees','Some species do better in cities than in the countryside','They were active only at night','They lived longer than honeybees'],a:1,x:'Paragraph 1: some wild bees “fare better in urban environments than in rural ones”.'},
- {q:'What does “patchwork meadow” refer to?',o:['A single large farm','An organised public garden','A varied mix of small green spaces','A protected nature reserve'],a:2,x:'Paragraph 2 lists gardens, parks, balcony pots and flowerbeds combining into one varied food source.'},
- {q:'What concern do scientists have about urban beekeeping?',o:['Honeybees may compete with wild bees for food','City honey is of lower quality','Pesticides harm honeybees more than wild bees','Urban bees cannot find water'],a:0,x:'Paragraph 3: honeybees “may be outcompeting solitary wild bees for the limited resources”.'},
- {q:'Which action do conservation organisations recommend?',o:['Installing more hives','Removing wildflowers','Using stronger pesticides','Planting native wildflowers'],a:3,x:'Paragraph 4 recommends native wildflowers, untidy corners and fewer pesticides.'},
- {q:"The writer's overall view is best described as…",o:['pessimistic','critical of all human intervention','cautiously optimistic','strongly opposed to beekeeping'],a:2,x:'The passage balances success and concern, then ends with practical hope.'}]},
- {id:'trains',short:'Night trains',title:'The Return of the Sleeper Train',meta:'About 320 words · True / False / Not Given',kind:'tfng',
- text:`For much of the twentieth century, overnight trains were an ordinary way to cross Europe. Passengers boarded in the evening, slept in a narrow bunk and woke up in another country. By the early 2000s, however, the network was shrinking. Low-cost airlines could carry travellers between capitals in two hours for a fraction of the price, and many rail operators decided that sleeper services, with their high staff costs and carriages that stood empty all day, were no longer worth running.
+Urban bee populations, however, are not uniformly healthy. Honeybees, kept by hobbyist beekeepers in increasing numbers, may be outcompeting solitary wild bees for the limited nectar and pollen that cities provide. A single hive can contain tens of thousands of workers, and in districts where hives are crowded together, studies have recorded fewer visits by wild pollinators to the same flowers. Several researchers have therefore raised concerns that the popularity of urban beekeeping, while well-intentioned, could harm the very insects it is meant to protect.
 
-The decline was not total. In 2016, when Germany's national operator withdrew its own night trains, Austria's state railway took over several of the routes and relaunched them under a new brand. The decision was widely seen as a gamble, but demand proved stronger than many expected, and new connections were added in the years that followed.
+Nesting sites are a second problem. Paved yards, artificial lawns and neatly edged flowerbeds leave little bare ground, and dead wood is usually removed for the sake of tidiness. "Bee hotels", bundles of hollow tubes fixed to a wall, have become popular as a solution, but they are used only by species that nest in cavities. Ground-nesting bees, which make up the majority of solitary species in many regions, need patches of undisturbed, sunny soil instead.
 
-Several factors explain the revival. Growing concern about the carbon emissions of short flights has led some travellers to look for alternatives, and a night train saves the cost of a hotel as well as a day of travel. Some governments have also offered support, arguing that rail is a cleaner way to link major cities.
+Conservation organisations now recommend a more nuanced approach. Rather than installing more hives, they suggest planting native wildflowers, leaving small "untidy" corners in gardens and reducing pesticide use. Some councils have stopped mowing road verges so often, and campaigns encourage householders to leave their lawns uncut for a month in spring so that low-growing flowers can bloom. These small actions, multiplied across millions of gardens, may do more for pollinators than any single large project.
 
-Yet the sector faces real obstacles. Sleeping cars are expensive to build, and operators often wait years for new trains to be delivered. Tickets are frequently more expensive than a flight on the same route, and a single delayed connection can leave passengers stranded far from their destination. Critics argue that without long-term investment, the current enthusiasm may fade as quickly as it arrived.
+None of this means that cities can replace the countryside. Many rare species still depend on habitats such as heathland and chalk grassland that no city can provide. But as farmland becomes more uniform, the patchwork of urban green space may become an increasingly important refuge, and the choices made by ordinary gardeners may matter more than they realise.`,
+ lv:{
+ e:[
+  {"k":"mc","q":"What did some studies find about cities?","o":["They had no solitary bees at all","They had fewer bee species than nature reserves","They were too noisy for most bees","They supported more wild bee species than intensively farmed land"],"a":3,"x":"Paragraph A: cities “supported a wider range of wild bee species than the intensively farmed countryside”. Nature reserves are mentioned, but not compared."},
+  {"k":"mc","q":"What has one researcher called the mix of green spaces in a city?","o":["A green desert","A heat island","A patchwork meadow","A bee hotel"],"a":2,"x":"Paragraph B: gardens, parks, pots and flowerbeds “form what one researcher has called a ‘patchwork meadow’”."},
+  {"k":"mc","q":"Why is food available for bees over a long season in cities?","o":["Farmers plant extra flowers in autumn","City plants bloom at different times","Bees store more honey in cities","Cities get more rain than farmland"],"a":1,"x":"Paragraph B: city plants “bloom at different times. As a result, food is available from early spring until late autumn.”"},
+  {"k":"mc","q":"What is the “urban heat island”?","o":["The fact that cities are slightly warmer than the land around them","A hot area where bees cannot survive","A type of flowering plant","A large park in the city centre"],"a":0,"x":"Paragraph B: “Cities are also slightly warmer than the surrounding land, an effect known as the urban heat island”."},
+  {"k":"mc","q":"How many bee species are there in the world, according to the passage?","o":["Only one","About 2,000","About 10,000","More than 20,000"],"a":3,"x":"Paragraph C: the honeybee “is only one species among more than 20,000 worldwide”."},
+  {"k":"mc","q":"How does a solitary bee raise its young?","o":["Each female builds her own nest","Inside a beekeeper’s hive","Only inside bee hotels","With the help of a large colony"],"a":0,"x":"Paragraph C: “each female builds her own small nest… and raises her young without help from a colony”."},
+  {"k":"mc","q":"What problem can honeybees cause in some districts?","o":["They spread pesticides","They may take food that wild bees need","They damage flowerbeds","They sting people in parks"],"a":1,"x":"Paragraph D: honeybees “may be outcompeting solitary wild bees for the limited nectar and pollen”."},
+  {"k":"mc","q":"Which bees use “bee hotels”?","o":["All solitary bees","Species that nest in cavities","Honeybees","Ground-nesting bees"],"a":1,"x":"Paragraph E: bee hotels “are used only by species that nest in cavities”."},
+  {"k":"mc","q":"What have some councils done to help bees?","o":["Mowed road verges less often","Planted a single crop","Banned private gardens","Built new hives on roofs"],"a":0,"x":"Paragraph F: “Some councils have stopped mowing road verges so often”."},
+  {"k":"mc","q":"What does the writer say in the final paragraph?","o":["Farmland is becoming more varied","Gardeners have no real influence","Some rare bees still need habitats that cities cannot provide","Cities can fully replace the countryside"],"a":2,"x":"Paragraph G: “Many rare species still depend on habitats… that no city can provide.”"}
+ ],
+ m:[
+  {"k":"tfng","q":"Researchers have studied bees in both urban and rural areas.","a":"T","x":"Paragraph A lists town centres and suburbs (urban) as well as farmland and nature reserves (rural)."},
+  {"k":"tfng","q":"All of the plants in city gardens are native species.","a":"F","x":"Paragraph B: cities offer “a mix of native and ornamental plants”, so not all are native."},
+  {"k":"tfng","q":"Crops on modern farmland often flower for only a short period.","a":"T","x":"Paragraph B: farmland is dominated by “a single crop that flowers for only a few weeks”."},
+  {"k":"tfng","q":"The urban heat island effect has been shown to increase honey production.","a":"NG","x":"Paragraph B says the warmth lets flowers open earlier and bees stay active longer. Honey production is never mentioned."},
+  {"k":"tfng","q":"Most solitary bees live in colonies of several thousand.","a":"F","x":"Paragraph C: a solitary female raises her young “without help from a colony”."},
+  {"k":"tfng","q":"Some solitary bees are active for only part of the year.","a":"T","x":"Paragraph C: “Many solitary bees fly for only a few weeks each year”."},
+  {"k":"tfng","q":"The number of hobbyist beekeepers in cities has fallen in recent years.","a":"F","x":"Paragraph D: beekeepers keep honeybees “in increasing numbers”."},
+  {"k":"tfng","q":"Bee hotels were first designed by a conservation charity.","a":"NG","x":"Paragraph E describes bee hotels but never says who designed them."},
+  {"k":"tfng","q":"In many regions, most solitary bee species nest in the ground.","a":"T","x":"Paragraph E: ground-nesting bees “make up the majority of solitary species in many regions”."},
+  {"k":"tfng","q":"Campaigns ask householders to cut their lawns more often in spring.","a":"F","x":"Paragraph F: campaigns ask people “to leave their lawns uncut for a month in spring”."}
+ ],
+ h:[
+  {"k":"gap","q":"Unlike farmland planted with one crop, cities offer native and ______ plants that flower at different times.","a":["ornamental"],"x":"Paragraph B: “a mix of native and ornamental plants that bloom at different times”."},
+  {"k":"gap","q":"Because many solitary bees rely on a narrow range of flowers, they are especially ______ to changes in their environment.","a":["sensitive"],"x":"Paragraph C: “particularly sensitive to changes in their surroundings”."},
+  {"k":"gap","q":"Where hives are densely packed, wild pollinators make fewer ______ to the same flowers.","a":["visits"],"x":"Paragraph D: “studies have recorded fewer visits by wild pollinators to the same flowers”."},
+  {"k":"gap","q":"Gardeners often take away ______ because they want their gardens to look neat.","a":["dead wood","deadwood"],"x":"Paragraph E: “dead wood is usually removed for the sake of tidiness”."},
+  {"k":"gap","q":"Bees that nest in the ground need sunny patches of ______ soil.","a":["undisturbed"],"x":"Paragraph E: “patches of undisturbed, sunny soil”."},
+  {"k":"gap","q":"Some rare species rely on heathland and ______, habitats that cities cannot offer.","a":["chalk grassland"],"x":"Paragraph G: “habitats such as heathland and chalk grassland”."},
+  {"k":"gap","q":"As farmland grows more ______, urban green space may become a more important refuge.","a":["uniform"],"x":"Paragraph G: “as farmland becomes more uniform, the patchwork of urban green space may become an increasingly important refuge”."},
+  {"k":"mc","q":"Why does the writer mention that a single hive can contain tens of thousands of workers?","o":["To suggest that hives should be made bigger","To show how productive urban beekeeping is","To compare honeybees with bumblebees","To explain why honeybees can use up a large share of the food"],"a":3,"x":"Paragraph D: the size of a hive explains how honeybees can outcompete wild bees for “limited nectar and pollen”."},
+  {"k":"mc","q":"What is the writer’s view of bee hotels?","o":["They should replace wildflower planting","They harm ground-nesting bees","They are the best way to help all solitary bees","They are useful, but they help only some species"],"a":3,"x":"Paragraph E: they are popular, “but they are used only by species that nest in cavities”, so ground-nesting bees still need bare soil."},
+  {"k":"mc","q":"What is the main purpose of the passage?","o":["To prove that cities are better than the countryside for all wildlife","To describe how honey is produced","To explain why cities can help bees, and what limits that help","To argue that people should stop keeping honeybees"],"a":2,"x":"The passage explains the benefits (B, C), the problems (D, E), the solutions (F) and the limits (G). It never says beekeeping should stop."}
+ ]}},
 
-For now, though, the image of the overnight train has changed. Once regarded as old-fashioned, it is increasingly presented as a modern, low-carbon way to travel.`,
- qs:[{q:'Low-cost airlines were one reason sleeper services declined.',a:'T',x:'Paragraph 1 says airlines could carry travellers faster and more cheaply.'},
- {q:"Germany's national operator stopped running its own night trains in 2016.",a:'T',x:'Paragraph 2: “In 2016, when Germany’s national operator withdrew its own night trains…”'},
- {q:"Austria's relaunched night trains made a profit in their first year.",a:'NG',x:'Demand was “stronger than many expected”, but profit is never mentioned.'},
- {q:'Night train tickets are always cheaper than flights on the same route.',a:'F',x:'Paragraph 4: tickets are “frequently more expensive than a flight”.'},
- {q:'New sleeping cars can usually be delivered quickly.',a:'F',x:'Paragraph 4: operators “often wait years for new trains”.'},
- {q:'Most night train passengers are business travellers.',a:'NG',x:'The passage never describes who the passengers are.'}]},
- {id:'sleep',short:'Sleep and memory',title:'Why Sleep Helps You Remember',meta:'About 300 words · sentence completion',kind:'gap',
- text:`Students preparing for exams often sacrifice sleep to study for longer. Research on memory suggests this may be a poor trade. During sleep, the brain does not simply rest; it appears to reorganise the information gathered during the day, strengthening some memories and allowing others to fade.
+ {id:"trains",short:"Night trains",title:"The Return of the Sleeper Train",meta:"About 500 words · 30 questions",
+ text:`For much of the twentieth century, overnight trains were an ordinary way to cross Europe. Passengers boarded in the evening, slept in a narrow bunk and woke up in another country. By the early 2000s, however, the network was shrinking. Low-cost airlines could carry travellers between capitals faster and often more cheaply, new high-speed lines shortened many daytime journeys, and ageing sleeping cars were expensive to maintain. One by one, national operators withdrew their overnight services.
 
-A key role is played by the hippocampus, a small structure deep in the brain that helps to form new memories. While we are awake, it records experiences quickly but only temporarily. During deep sleep, also known as slow-wave sleep, the hippocampus seems to replay recent experiences, and this activity is thought to help transfer them to the cortex, where they can be stored for longer. Scientists sometimes compare the process to moving files from a temporary folder into a permanent archive.
+The decline was not total. In December 2016, when Germany's national operator stopped running its own night trains, Austria's state railway took over several of the routes and relaunched them under a new brand, Nightjet. The decision was widely seen as a gamble, but demand proved stronger than many expected, and new connections were added in the years that followed. Smaller companies also entered the market: in 2023 a start-up began running a night train linking Brussels and Amsterdam with Berlin.
 
-Different stages of sleep may support different kinds of learning. Deep sleep has been linked to remembering facts and events, while REM sleep, the stage most associated with vivid dreams, may help the brain find connections between ideas and consolidate skills.
+Several factors explain the revival. Growing concern about the carbon emissions of short flights has led some travellers to look for alternatives; in Sweden, the idea even gained its own word, flygskam, or "flight shame". A night train also saves the cost of a hotel and a day of travel, because passengers arrive in a city centre in the morning rather than at an airport on the edge of town. Some governments have offered support, arguing that rail is a cleaner way to connect European cities, and France, for example, reopened its overnight service between Paris and Nice in 2021.
 
-The practical lesson for learners is straightforward. Studying in shorter sessions spread over several days, with a full night's sleep in between, tends to produce more lasting memories than a single long session the night before a test. Some studies have also found that reviewing material shortly before sleep can improve recall the next morning.
+Yet the sector faces real obstacles. Sleeping cars are expensive to build, and because only a few manufacturers produce them, operators often wait years for new trains to be delivered. A train that runs only at night is used for one journey a day, while a daytime train can make several, so each carriage earns less. Operators must also pay a separate charge for using the tracks in every country they cross, and maintenance work on the lines is often carried out at night, which can force long detours or cancellations.
 
-None of this means that sleep can replace practice. But for anyone trying to learn a large amount of vocabulary, as IELTS candidates must, a regular sleep schedule may be one of the simplest study tools available.`,
- qs:[{q:'The ______ helps to form new memories but holds them only temporarily.',a:['hippocampus'],x:'Paragraph 2: “the hippocampus, a small structure… that helps to form new memories”.'},
- {q:'Deep sleep is also known as ______ sleep.',a:['slow-wave','slow wave'],x:'Paragraph 2: “deep sleep, also known as slow-wave sleep”.'},
- {q:'Recent experiences are thought to move to the ______ for longer storage.',a:['cortex'],x:'Paragraph 2: “transfer them to the cortex, where they can be stored for longer”.'},
- {q:'Vivid dreams are most associated with ______.',a:['rem sleep','rem'],x:'Paragraph 3: “REM sleep, the stage most associated with vivid dreams”.'},
- {q:'Studying in ______ spread over several days produces more lasting memories.',a:['shorter sessions','short sessions'],x:'Paragraph 4: “Studying in shorter sessions spread over several days”.'}]}
+Prices reflect these costs. Tickets are frequently more expensive than a flight on the same route, especially for a private compartment. A single delayed connection can leave passengers stranded far from their destination, and when problems occur, the companies involved in a cross-border journey do not always agree on who is responsible.
+
+Supporters argue that the answer lies in cooperation rather than competition. They propose shared booking systems, so that a journey across three countries can be bought in one transaction, and long-term contracts that would give manufacturers the confidence to build sleeping cars in larger numbers. Critics reply that public money might be better spent on faster daytime trains, which carry far more passengers.
+
+For now, though, the image of the overnight train has changed. Once regarded as old-fashioned, it is increasingly presented as a modern, low-carbon way to travel, even if, for many passengers, the decision to book one still depends on the price.`,
+ lv:{
+ e:[
+  {"k":"mc","q":"How did people travel on overnight trains in the twentieth century?","o":["They stood for most of the night","They travelled only in daylight","They slept in a narrow bunk","They changed to a plane halfway"],"a":2,"x":"Paragraph A: passengers “slept in a narrow bunk and woke up in another country”."},
+  {"k":"mc","q":"Which of these is given as a reason for the decline of night trains?","o":["Low-cost airlines","Higher fuel prices","Bad weather","Strikes by railway workers"],"a":0,"x":"Paragraph A: “Low-cost airlines could carry travellers between capitals faster and often more cheaply”."},
+  {"k":"mc","q":"When did Germany’s national operator stop running its own night trains?","o":["In 2000","In 2016","In 2021","In 2023"],"a":1,"x":"Paragraph B: “In December 2016, when Germany’s national operator stopped running its own night trains…”"},
+  {"k":"mc","q":"What was the name of the brand used by Austria’s state railway?","o":["Flygskam","Nightjet","Sleeper Express","EuroNight"],"a":1,"x":"Paragraph B: the routes were relaunched “under a new brand, Nightjet”."},
+  {"k":"mc","q":"Which cities did the start-up’s night train link in 2023?","o":["Stockholm and Berlin","Vienna and Hamburg","Brussels and Amsterdam with Berlin","Paris and Nice"],"a":2,"x":"Paragraph B: “a night train linking Brussels and Amsterdam with Berlin”."},
+  {"k":"mc","q":"What does the Swedish word flygskam mean?","o":["Cheap flight","Flight shame","Train ticket","Night travel"],"a":1,"x":"Paragraph C: “flygskam, or ‘flight shame’”."},
+  {"k":"mc","q":"Where do night train passengers usually arrive?","o":["At their hotel","At an airport outside the city","At a national border","In a city centre"],"a":3,"x":"Paragraph C: they “arrive in a city centre in the morning rather than at an airport on the edge of town”."},
+  {"k":"mc","q":"Which overnight route did France reopen in 2021?","o":["Paris to Brussels","Paris to Vienna","Paris to Nice","Paris to Berlin"],"a":2,"x":"Paragraph C: France “reopened its overnight service between Paris and Nice in 2021”."},
+  {"k":"mc","q":"Why do operators often wait years for new sleeping cars?","o":["Governments do not allow new trains","Only a few manufacturers build them","The tracks are too old","Passengers prefer old trains"],"a":1,"x":"Paragraph D: “because only a few manufacturers produce them, operators often wait years”."},
+  {"k":"mc","q":"What do supporters of night trains propose?","o":["Ending all government support","Smaller trains","More short flights","Shared booking systems"],"a":3,"x":"Paragraph F: “They propose shared booking systems”."}
+ ],
+ m:[
+  {"k":"tfng","q":"Low-cost airlines were one reason sleeper services declined.","a":"T","x":"Paragraph A gives low-cost airlines as one of the reasons for the shrinking network."},
+  {"k":"tfng","q":"Faster daytime trains had no effect on the demand for sleeper services.","a":"F","x":"Paragraph A: new high-speed lines “shortened many daytime journeys”, one of the reasons night services were withdrawn."},
+  {"k":"tfng","q":"Austria’s relaunched night trains made a profit in their first year.","a":"NG","x":"Paragraph B says demand was “stronger than many expected”, but profit is never mentioned."},
+  {"k":"tfng","q":"Most people expected the Austrian relaunch to succeed.","a":"F","x":"Paragraph B: the decision “was widely seen as a gamble”, and demand was stronger “than many expected”."},
+  {"k":"tfng","q":"Travelling by night train can save passengers the cost of accommodation.","a":"T","x":"Paragraph C: “A night train also saves the cost of a hotel”."},
+  {"k":"tfng","q":"The Paris–Nice night train carries more passengers than any other French train.","a":"NG","x":"Paragraph C only says the service was reopened in 2021. Passenger numbers are not given."},
+  {"k":"tfng","q":"A daytime train can make more journeys in a day than a night train.","a":"T","x":"Paragraph D: a night train “is used for one journey a day, while a daytime train can make several”."},
+  {"k":"tfng","q":"Night trains pay a single track charge that covers the whole of Europe.","a":"F","x":"Paragraph D: operators pay “a separate charge for using the tracks in every country they cross”."},
+  {"k":"tfng","q":"Night train tickets are always cheaper than flights on the same route.","a":"F","x":"Paragraph E: tickets are “frequently more expensive than a flight on the same route”."},
+  {"k":"tfng","q":"Most night train passengers are business travellers.","a":"NG","x":"The passage never says who the passengers are."}
+ ],
+ h:[
+  {"k":"gap","q":"Because sleeping cars are made by only a few ______, new trains can take years to arrive.","a":["manufacturers"],"x":"Paragraph D: “because only a few manufacturers produce them, operators often wait years”."},
+  {"k":"gap","q":"Since ______ on the lines often happens at night, trains may have to take long detours.","a":["maintenance work","maintenance"],"x":"Paragraph D: “maintenance work on the lines is often carried out at night, which can force long detours”."},
+  {"k":"gap","q":"Prices are highest for passengers who want a ______.","a":["private compartment"],"x":"Paragraph E: tickets are more expensive than flying, “especially for a private compartment”."},
+  {"k":"gap","q":"When something goes wrong on a cross-border trip, the companies do not always agree on who is ______.","a":["responsible"],"x":"Paragraph E: the companies “do not always agree on who is responsible”."},
+  {"k":"gap","q":"Supporters want ______ that would give manufacturers the confidence to build more sleeping cars.","a":["long-term contracts","long term contracts"],"x":"Paragraph F: “long-term contracts that would give manufacturers the confidence to build sleeping cars in larger numbers”."},
+  {"k":"gap","q":"Critics think public money would be better spent on faster ______.","a":["daytime trains"],"x":"Paragraph F: “public money might be better spent on faster daytime trains”."},
+  {"k":"gap","q":"For many travellers, booking a night train still depends on the ______.","a":["price"],"x":"Paragraph G: “the decision to book one still depends on the price”."},
+  {"k":"mc","q":"Why does the writer point out that a daytime train “can make several” journeys a day?","o":["To explain why each sleeping car earns less money","To argue that daytime trains are more comfortable","To suggest that night trains should run during the day","To show that night trains are slower"],"a":0,"x":"Paragraph D: because a night train makes only one journey a day, “each carriage earns less”."},
+  {"k":"mc","q":"In paragraph B, the word “gamble” suggests that the decision was…","o":["risky","cheap","popular","illegal"],"a":0,"x":"A gamble is a risky decision. The next clause confirms it: demand was stronger “than many expected”."},
+  {"k":"mc","q":"Which statement best summarises the writer’s overall position?","o":["Night trains have no future in Europe","Night trains are now cheaper than flying","Governments should stop supporting night trains","Night trains are popular again but still face serious problems"],"a":3,"x":"The passage describes the revival (B, C, G) and the obstacles (D, E, F) without taking an extreme side."}
+ ]}},
+
+ {id:"sleep",short:"Sleep and memory",title:"Why Sleep Helps You Remember",meta:"About 510 words · 30 questions",
+ text:`Students preparing for exams often sacrifice sleep to study for longer. Research on memory suggests this may be a poor trade. During sleep, the brain does not simply rest; it appears to reorganise the information gathered during the day, strengthening some memories and allowing others to fade. Scientists call this process consolidation.
+
+A key role is played by the hippocampus, a small structure deep in the brain that helps to form new memories. While we are awake, it records experiences quickly but only temporarily, rather like a notebook with limited space. During deep sleep, also known as slow-wave sleep, the hippocampus seems to replay recent experiences, and this activity may help to transfer them to the cortex, the brain's outer layer, where they can be stored for longer. In experiments with rats, cells that fired in a particular order while an animal ran through a maze have been observed firing in a similar order while it slept afterwards.
+
+Different stages of sleep may support different kinds of learning. A night's sleep moves through several cycles, each lasting roughly ninety minutes. Deep sleep is concentrated in the first half of the night and has been linked to remembering facts and events. REM sleep, the stage most associated with vivid dreams, becomes longer towards morning and may help the brain find connections between ideas and consolidate skills, such as playing an instrument. This means that cutting a night short by waking very early may remove a disproportionate amount of REM sleep.
+
+Sleep before learning matters as well as sleep afterwards. In studies where volunteers were kept awake all night and then asked to learn new material, they generally remembered less than volunteers who had slept normally. Some researchers compare a tired brain to a full inbox: until it has been cleared, new messages are hard to file.
+
+The practical lesson for learners is straightforward. Studying in shorter sessions spread over several days, with a full night's sleep in between, tends to produce more lasting memories than a single long session the night before a test. This idea, known as the spacing effect, was first described more than a century ago, long before scientists could observe the sleeping brain. Some studies have also found that reviewing material shortly before going to bed can be particularly effective, although the evidence for this is less consistent.
+
+Habits during the day can protect sleep. Caffeine can stay in the body for several hours, so a late-afternoon coffee may delay sleep or make it lighter. Bright screens late in the evening can also make it harder to fall asleep, and an irregular schedule, going to bed at very different times on weekdays and at weekends, can disturb the body's internal clock.
+
+None of this means that sleep can replace practice. A brain cannot consolidate what it never learned in the first place. But for anyone trying to learn a large amount of vocabulary, as IELTS candidates must, a regular sleep schedule may be one of the simplest and cheapest study tools available.`,
+ lv:{
+ e:[
+  {"k":"mc","q":"What do many students do before exams, according to paragraph A?","o":["Stop studying completely","Drink less coffee","Give up sleep to study for longer","Sleep more than usual"],"a":2,"x":"Paragraph A: “Students preparing for exams often sacrifice sleep to study for longer.”"},
+  {"k":"mc","q":"What do scientists call the process of strengthening and reorganising memories during sleep?","o":["The spacing effect","REM","Replay","Consolidation"],"a":3,"x":"Paragraph A: “Scientists call this process consolidation.”"},
+  {"k":"mc","q":"Where is the hippocampus?","o":["In the spine","Behind the eyes","On the outer layer of the brain","Deep in the brain"],"a":3,"x":"Paragraph B: “a small structure deep in the brain”."},
+  {"k":"mc","q":"What is deep sleep also called?","o":["Dream sleep","Slow-wave sleep","Light sleep","REM sleep"],"a":1,"x":"Paragraph B: “deep sleep, also known as slow-wave sleep”."},
+  {"k":"mc","q":"Which animals were used in the maze experiments?","o":["Mice","Monkeys","Rats","Birds"],"a":2,"x":"Paragraph B: “In experiments with rats…”"},
+  {"k":"mc","q":"About how long does each sleep cycle last?","o":["30 minutes","60 minutes","90 minutes","3 hours"],"a":2,"x":"Paragraph C: “several cycles, each lasting roughly ninety minutes”."},
+  {"k":"mc","q":"Which stage of sleep is most associated with vivid dreams?","o":["Slow-wave sleep","REM sleep","Deep sleep","The first cycle"],"a":1,"x":"Paragraph C: “REM sleep, the stage most associated with vivid dreams”."},
+  {"k":"mc","q":"What happened to volunteers who were kept awake all night before learning?","o":["They generally remembered less","They learned faster","They could not learn anything","They remembered more"],"a":0,"x":"Paragraph D: “they generally remembered less than volunteers who had slept normally”."},
+  {"k":"mc","q":"What is the “spacing effect”?","o":["Studying in one long session","Sleeping in a larger room","Leaving space between words in notes","Remembering more when study is spread over several days"],"a":3,"x":"Paragraph E: shorter sessions “spread over several days… This idea, known as the spacing effect”."},
+  {"k":"mc","q":"What can a late-afternoon coffee do?","o":["Delay sleep or make it lighter","Replace a night’s sleep","Improve memory","Increase REM sleep"],"a":0,"x":"Paragraph F: “a late-afternoon coffee may delay sleep or make it lighter”."}
+ ],
+ m:[
+  {"k":"tfng","q":"The brain is inactive while we sleep.","a":"F","x":"Paragraph A: “the brain does not simply rest; it appears to reorganise the information”."},
+  {"k":"tfng","q":"The hippocampus records experiences quickly, but only for a short time.","a":"T","x":"Paragraph B: “it records experiences quickly but only temporarily”."},
+  {"k":"tfng","q":"The cortex lies deep inside the brain.","a":"F","x":"Paragraph B: the cortex is “the brain’s outer layer”."},
+  {"k":"tfng","q":"The rats learned the maze faster after a night’s sleep.","a":"NG","x":"Paragraph B only says cells fired in a similar order during sleep. Learning speed is not mentioned."},
+  {"k":"tfng","q":"Most deep sleep happens in the second half of the night.","a":"F","x":"Paragraph C: deep sleep “is concentrated in the first half of the night”."},
+  {"k":"tfng","q":"Waking up very early may cut REM sleep more than deep sleep.","a":"T","x":"Paragraph C: REM sleep “becomes longer towards morning”, so waking early “may remove a disproportionate amount of REM sleep”."},
+  {"k":"tfng","q":"The spacing effect was discovered with modern brain scans.","a":"F","x":"Paragraph E: it was described “more than a century ago, long before scientists could observe the sleeping brain”."},
+  {"k":"tfng","q":"All studies agree that reviewing before bed is effective.","a":"F","x":"Paragraph E: “the evidence for this is less consistent”."},
+  {"k":"tfng","q":"Teenagers need more sleep than adults.","a":"NG","x":"The passage never compares teenagers and adults."},
+  {"k":"tfng","q":"Going to bed at very different times on weekdays and weekends can affect the body’s internal clock.","a":"T","x":"Paragraph F: an irregular schedule “can disturb the body’s internal clock”."}
+ ],
+ h:[
+  {"k":"gap","q":"While we are awake, the hippocampus works rather like a ______ with limited space.","a":["notebook"],"x":"Paragraph B: “rather like a notebook with limited space”."},
+  {"k":"gap","q":"During slow-wave sleep, the hippocampus appears to ______ recent experiences.","a":["replay"],"x":"Paragraph B: “the hippocampus seems to replay recent experiences”."},
+  {"k":"gap","q":"REM sleep may help the brain to see ______ between ideas.","a":["connections"],"x":"Paragraph C: REM sleep “may help the brain find connections between ideas”."},
+  {"k":"gap","q":"A tired brain has been compared to a full ______.","a":["inbox"],"x":"Paragraph D: “Some researchers compare a tired brain to a full inbox”."},
+  {"k":"gap","q":"Spreading study over several days, with a full night’s sleep in between, tends to produce more ______ memories.","a":["lasting"],"x":"Paragraph E: it “tends to produce more lasting memories than a single long session”."},
+  {"k":"gap","q":"Bright ______ late in the evening can make it harder to fall asleep.","a":["screens"],"x":"Paragraph F: “Bright screens late in the evening can also make it harder to fall asleep”."},
+  {"k":"gap","q":"An irregular sleep schedule can disturb the body’s ______.","a":["internal clock"],"x":"Paragraph F: it “can disturb the body’s internal clock”."},
+  {"k":"mc","q":"Why does the writer describe the experiments with rats?","o":["To show that rats dream like humans","To explain how mazes are built","To give evidence that the brain may replay experiences during sleep","To prove that rats need more sleep than people"],"a":2,"x":"Paragraph B: the rats’ cells fired in the same order during sleep, which supports the idea that the hippocampus replays experiences."},
+  {"k":"mc","q":"What does the writer mean by “A brain cannot consolidate what it never learned in the first place”?","o":["Sleep strengthens learning, but it cannot create it","Sleep is more important than practice","Learning is impossible without dreams","Practice is only useful just before sleep"],"a":0,"x":"Paragraph G: “None of this means that sleep can replace practice.” Sleep can only strengthen what you have already studied."},
+  {"k":"mc","q":"Who is the passage mainly written for?","o":["People who drink a lot of coffee","Learners who want to study more effectively","Doctors who treat sleep problems","Scientists who study rats"],"a":1,"x":"The passage opens with students before exams (A), gives a practical lesson for learners (E) and ends with IELTS candidates (G)."}
+ ]}}
 ];
-const INSTR={mc:'Choose the correct answer.',tfng:'Do the statements agree with the passage? Choose TRUE, FALSE or NOT GIVEN.',gap:'Complete the sentences. Write NO MORE THAN TWO WORDS from the passage.'};
+const INSTR={"mc":"Choose the correct letter, A, B, C or D.","tfng":"Do the statements agree with the information in the passage? Choose TRUE, FALSE or NOT GIVEN.","gap":"Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."};
 const DICT=[
  {say:"My surname is Hartley. That's H, A, R, T, L, E, Y.",show:'Surname: {0}',a:[['hartley']]},
  {say:'You can reach me on oh seven seven nine four, three five two, six one eight.',show:'Phone: {0}',a:[['07794352618']],tight:1},
@@ -422,8 +698,24 @@ const DICT=[
  {say:'Around fifteen percent of the budget is spent on public transport.',show:'{0}% on public transport',a:[['15']]},
  {say:'Please bring a recent photograph and a copy of your passport.',show:'Bring a recent {0}',a:[['photograph','photo']]}
 ];
-const SEC1={title:'Booking a swimming course',lines:[['R','Good morning, Riverside Leisure Centre. How can I help you?'],['C',"Hi. I'd like to book my son onto the beginners' swimming course."],['R','Of course. Can I take your surname, please?'],['C',"Yes, it's Fernandez. That's F, E, R, N, A, N, D, E, Z."],['R','Thank you. And a contact number?'],['C',"It's oh seven nine one two, four four six, three oh eight."],['R',"Lovely. The beginners' course runs on Saturday mornings, starting on the ninth of March."],['C',"Is that at nine o'clock?"],['R',"No, the nine o'clock group is for advanced swimmers. Beginners start at ten thirty."],['C','Ah, right. And how much does it cost?'],['R',"It's eighty-five pounds for eight weeks. Members get ten percent off, so for them it's seventy-six fifty."],['C',"We're not members, so eighty-five is fine."],['R',"Great. He'll need to bring goggles and a swimming hat."],['C','Goggles and a swimming hat. Got it. Thanks very much.']],
- gaps:[['Surname',['fernandez']],['Phone number',['07912446308'],1],['First lesson: Saturday ___ March',['9','ninth']],['Start time',['10.30','10:30','1030','ten thirty']],['Price for non-members (£)',['85','85.00']],['Bring: goggles and a ___',['swimming hat','hat','swim hat']]]};
+/* ---------- listening: four sections, rising difficulty like the real test ---------- */
+const LSEC=[
+ {n:1,lv:'Easy',title:'Booking a swimming course',type:'Two speakers · everyday conversation · form completion',instr:'Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.',
+ lines:[['A','Good morning, Riverside Leisure Centre. How can I help you?'],['B',"Hi. I'd like to book my son onto the beginners' swimming course."],['A','Of course. Can I take your surname, please?'],['B',"Yes, it's Fernandez. That's F, E, R, N, A, N, D, E, Z."],['A',"Thank you. And your son's first name?"],['B',"It's Mateo. M, A, T, E, O."],['A','And how old is he?'],['B',"He's seven. Well, he turned seven last month."],['A','Fine. And a contact number?'],['B',"It's oh seven nine one two, four four six, three oh eight."],['A',"Lovely. The beginners' course runs on Saturday mornings, starting on the ninth of March."],['B',"Is that at nine o'clock?"],['A',"No, the nine o'clock group is for advanced swimmers. Beginners start at ten thirty."],['B','Ah, right. How long does the course last?'],['A',"It's eight weeks, with one lesson a week."],['B','And how much does it cost?'],['A',"It's eighty-five pounds for the whole course. Members get ten percent off, so for them it's seventy-six fifty."],['B',"We're not members, so eighty-five is fine."],['A',"Great. He'll need to bring goggles and a swimming hat."],['B','Goggles and a swimming hat. Got it. Is there parking at the centre?'],['A','The front car park is closed for repairs at the moment, so please use the one on Mill Road, just behind the building.'],['B','Mill Road. Thanks very much.']],
+ qs:[{k:'gap',q:'Surname',a:['fernandez'],x:'Spelled out: F, E, R, N, A, N, D, E, Z.'},{k:'gap',q:'Child’s first name',a:['mateo'],x:'Spelled out: M, A, T, E, O.'},{k:'gap',q:'Age',a:['7','seven'],x:'“He turned seven last month.”'},{k:'gap',q:'Phone number',a:['07912446308'],tight:1,x:'“oh seven nine one two, four four six, three oh eight”. “Oh” means zero.'},{k:'gap',q:'First lesson: Saturday ___ March',a:['9','9th','ninth'],x:'“starting on the ninth of March”.'},{k:'gap',q:'Start time',a:['10.30','10:30','1030','ten thirty'],x:'The nine o’clock group is a distractor. Beginners start at ten thirty.'},{k:'gap',q:'Length of course: ___ weeks',a:['8','eight'],x:'“It’s eight weeks, with one lesson a week.”'},{k:'gap',q:'Price for non-members (£)',a:['85','85.00','eighty-five'],x:'£76.50 is the members’ price, a distractor.'},{k:'gap',q:'Bring: goggles and a ___',a:['swimming hat','hat','swim hat'],x:'“goggles and a swimming hat”.'},{k:'gap',q:'Parking: car park on ___ Road',a:['mill'],x:'The front car park is closed, so the answer is Mill Road.'}]},
+
+ {n:2,lv:'Medium',title:'The Harbour Festival',type:'One speaker · radio talk · multiple choice and note completion',instr:'Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: write ONE WORD AND/OR A NUMBER.',
+ lines:[['B',"Good morning, and thanks for having me on the programme. I'm Karen Walsh, one of the organisers of this year's Harbour Festival, which takes place over the weekend of the fourteenth and fifteenth of June."],['B',"This is actually the festival's tenth year. It started as a small fish market with a few music stalls, and last year we welcomed around twelve thousand visitors. This year we're expecting even more, so we've made a few changes."],['B',"The biggest change is the location of the main stage. In previous years it was next to the lighthouse, but the space there was simply too small. So this year the main stage will be in Victoria Park, which is a five-minute walk from the harbour. The food market, however, will stay where it has always been, along the harbour wall."],['B',"A lot of people have asked about tickets. Entry to the festival grounds is free, as always. The only events you need to pay for are the evening concerts. Tickets for those cost twelve pounds, or eight pounds if you book online before the end of May."],['B',"We know parking is always a problem. The town-centre car parks fill up very early, so we're running a free shuttle bus from the railway station. It leaves every twenty minutes, starting at nine in the morning."],['B',"For families, there's a children's area in the park with face painting and a puppet show. The puppet show was so popular last year that we've added a second performance, so it'll be on at eleven and again at two o'clock."],['B',"One new feature this year is a boat-building competition. Teams of up to four people have to build a boat using only recycled materials, and then race it across the harbour on Sunday afternoon. If you'd like to enter, you need to register by the first of June."],['B',"Finally, we're still looking for volunteers. We especially need people to help with litter picking, because we want this to be a zero-waste festival. Volunteers get a free T-shirt and a ticket to one evening concert. So, I hope to see lots of you there."]],
+ qs:[{k:'mc',q:'How many people visited the festival last year?',o:['10,000','12,000','14,000'],a:1,x:'“last year we welcomed around twelve thousand visitors”. Ten (tenth year) and fourteen (14th June) are distractors.'},{k:'mc',q:'Why has the main stage moved?',o:['The lighthouse is being repaired.','The old space was too small.','The park is closer to the station.'],a:1,x:'“the space there was simply too small”.'},{k:'mc',q:'Where will the food market be?',o:['in Victoria Park','next to the lighthouse','along the harbour wall'],a:2,x:'“The food market, however, will stay… along the harbour wall.” “However” signals the contrast.'},{k:'mc',q:'What do visitors have to pay for?',o:['entry to the festival grounds','the evening concerts','the shuttle bus'],a:1,x:'Entry is free and the shuttle bus is free. Only the evening concerts cost money.'},{k:'mc',q:'How often does the shuttle bus leave?',o:['every ten minutes','every twenty minutes','every thirty minutes'],a:1,x:'“It leaves every twenty minutes, starting at nine”.'},{k:'gap',q:'Concert ticket booked online before the end of May: £___',a:['8','8.00','eight'],x:'£12 is the normal price; online before the end of May it is £8.'},{k:'gap',q:'Puppet show: 11 a.m. and ___ p.m.',a:['2','2.00','2:00','two'],x:'“on at eleven and again at two o’clock”.'},{k:'gap',q:'Boat competition: boats made only from ___ materials',a:['recycled'],x:'“build a boat using only recycled materials”.'},{k:'gap',q:'Register for the competition by 1st ___',a:['june'],x:'“register by the first of June”. The festival itself is on 14–15 June.'},{k:'gap',q:'Volunteers needed especially for ___ picking',a:['litter'],x:'“people to help with litter picking”.'}]},
+
+ {n:3,lv:'Harder',title:'Planning a presentation on green roofs',type:'Two students · academic discussion · multiple choice and matching',instr:'Questions 1–5: choose the correct letter, A, B or C. Questions 6–10: who will do each task? Choose A (Maya), B (Tom) or C (both).',
+ lines:[['A',"So, Tom, we need to finalise the plan for our presentation on green roofs. Dr Hayes wants an outline by Friday."],['B',"Right. I've been thinking about the introduction. I know we said we'd start with a definition, but I think that might be a bit dull."],['A',"I agree. What about opening with a photo, like the one of Singapore with plants growing all over the buildings?"],['B',"That's a good idea, but everyone uses Singapore. Why don't we use the survey we did on campus instead? Only one building out of thirty has a green roof, which is quite surprising."],['A',"Yes, that's more original. Let's do that."],['A',"For the main section, I found a study showing that green roofs reduce the temperature of the building below by up to five degrees in summer."],['B',"Five degrees? I read it was closer to three in most cases."],['A',"Well, it depends on the type of plants and the depth of the soil. Maybe we should give a range rather than one number."],['B',"Fair enough. What about cost? That's the main argument against green roofs."],['A',"True. They cost more to install than a normal roof, but they last longer, because the plants protect the waterproof layer from the sun."],['B',"So in the long run they can actually be cheaper. I think that's our strongest point, actually, more than the temperature."],['A',"Mm, I'm not sure. For me, the effect on rainwater is more convincing. The roofs hold water during storms, which reduces flooding."],['B',"OK, let's present both and let the audience decide. Dr Hayes also said we need a limitation. Should we mention watering?"],['A',"Not really. If you choose local plants, they survive on rain. The real problem is weight. Older buildings often can't support the extra load of wet soil."],['B',"Yes, let's use that."],['A',"Now, who's doing what? I can make the slides, because I've got the photos from the survey."],['B',"Great, so I'll write the handout."],['A',"Actually, I've already started a draft of the handout, so I'll finish that too. Could you turn the survey data into a chart?"],['B',"Sure, I'm faster with spreadsheets anyway. And the conclusion?"],['A',"Let's write that together after we've practised once."],['B',"Good. And I'll email the outline to Dr Hayes, since you're doing so much."],['A',"Thanks, Tom."]],
+ qs:[{k:'mc',q:'How will the presentation begin?',o:['with a definition of green roofs','with a photo of Singapore','with results from their campus survey'],a:2,x:'Both other ideas are rejected: the definition is “dull” and “everyone uses Singapore”.'},{k:'mc',q:'What do they decide about the temperature figures?',o:['use the highest figure','give a range','leave them out'],a:1,x:'“Maybe we should give a range rather than one number.” “Fair enough.”'},{k:'mc',q:'Which argument does Tom think is strongest?',o:['lower temperatures','lower long-term costs','less flooding'],a:1,x:'“in the long run they can actually be cheaper. I think that’s our strongest point”.'},{k:'mc',q:'Which benefit does Maya find most convincing?',o:['cooling the building','saving money','holding rainwater'],a:2,x:'“For me, the effect on rainwater is more convincing.”'},{k:'mc',q:'Which limitation will they mention?',o:['the weight of the roofs','the need for watering','the cost of plants'],a:0,x:'Watering is rejected (“Not really”). “The real problem is weight.”'},{k:'mc',q:'Making the slides',o:['Maya','Tom','both'],a:0,x:'Maya: “I can make the slides”.'},{k:'mc',q:'Writing the handout',o:['Maya','Tom','both'],a:0,x:'Tom offers, but Maya changes it: “I’ve already started a draft… so I’ll finish that too.”'},{k:'mc',q:'Making a chart of the survey data',o:['Maya','Tom','both'],a:1,x:'Maya asks Tom, and he agrees: “Sure, I’m faster with spreadsheets”.'},{k:'mc',q:'Writing the conclusion',o:['Maya','Tom','both'],a:2,x:'“Let’s write that together”.'},{k:'mc',q:'Emailing the outline to Dr Hayes',o:['Maya','Tom','both'],a:1,x:'Tom: “I’ll email the outline to Dr Hayes”.'}]},
+
+ {n:4,lv:'Hard',title:'Lecture: why cities are hotter',type:'One speaker · academic lecture · note completion',instr:'Complete the notes. Write ONE WORD ONLY for each answer.',
+ lines:[['B',"Good afternoon. Today I'm going to talk about the urban heat island effect: the reason why cities are often warmer than the countryside around them, and what can be done about it."],['B',"Let's start with the causes. The first is the materials that cities are built from. Concrete, brick and asphalt absorb heat from the sun during the day and release it slowly at night. That's why the difference between a city and its surroundings is often greatest after sunset, rather than in the middle of the afternoon."],['B',"The second cause is the lack of vegetation. Plants cool the air through a process called evapotranspiration. Essentially, they release water vapour, and that uses energy from the surrounding air. When trees and grass are replaced by roads and buildings, this natural cooling is lost."],['B',"A third factor is the shape of the city itself. Tall buildings close together create what are called urban canyons. These trap heat and reduce wind, so warm air cannot escape easily. And finally, there's the heat produced by human activity: cars, factories and, ironically, air conditioners, which pump hot air out into the street."],['B',"So why does this matter? The most serious consequence is for health. During heatwaves, death rates in cities can rise sharply, and the elderly are particularly at risk. There's also an economic cost, because higher temperatures increase the demand for electricity for cooling."],['B',"Now let's turn to solutions. One of the simplest is to make surfaces lighter in colour. Light-coloured roofs reflect more sunlight, and some cities have experimented with painting roads a pale grey."],['B',"But the solution that most experts recommend is planting trees. A mature tree provides shade, and it also cools the air around it. Streets with a good tree canopy can be several degrees cooler than similar streets without trees. However, trees need space for their roots, and they take years to grow, so planning is essential."],['B',"Water can also help. Seoul is a well-known example: the city removed an elevated motorway and uncovered a stream called Cheonggyecheon, and the area around it is now noticeably cooler."],['B',"To finish, I'd like to stress that no single measure is enough. The cities that have made the most progress combine several strategies and, crucially, they collect data, using networks of sensors to identify the hottest neighbourhoods first."]],
+ qs:[{k:'gap',q:'Causes · Concrete and asphalt release heat slowly at ___.',a:['night'],x:'“absorb heat… during the day and release it slowly at night”.'},{k:'gap',q:'Causes · Plants cool the air by releasing water ___.',a:['vapour','vapor'],x:'“they release water vapour”.'},{k:'gap',q:'Causes · Tall buildings create urban ___ that trap heat.',a:['canyons'],x:'“create what are called urban canyons”.'},{k:'gap',q:'Causes · Heat also comes from cars, factories and air ___.',a:['conditioners'],x:'“and, ironically, air conditioners”.'},{k:'gap',q:'Effects · The ___ are most at risk during heatwaves.',a:['elderly'],x:'“the elderly are particularly at risk”.'},{k:'gap',q:'Effects · Demand for ___ rises because of cooling.',a:['electricity'],x:'“increase the demand for electricity for cooling”.'},{k:'gap',q:'Solutions · Light-coloured roofs ___ more sunlight.',a:['reflect'],x:'“Light-coloured roofs reflect more sunlight”.'},{k:'gap',q:'Solutions · Trees need space for their ___.',a:['roots'],x:'“trees need space for their roots”.'},{k:'gap',q:'Solutions · Seoul uncovered a ___ after removing a motorway.',a:['stream'],x:'“uncovered a stream called Cheonggyecheon”.'},{k:'gap',q:'Solutions · Successful cities use ___ to find the hottest areas.',a:['sensors'],x:'“using networks of sensors to identify the hottest neighbourhoods”.'}]}
+];
 const RES=[
  ['Daily listening',[['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english','Six-minute episodes with transcripts. Best in months 1–3.'],['TED Talks','https://www.ted.com/talks','Academic-style speakers. Subtitles on first, then off.'],['VOA Learning English','https://learningenglish.voanews.com/','Slower-paced news and lessons with text.']]],
  ['Official IELTS practice',[['British Council: Listening practice','https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening','Free sample tasks with audio, answers and transcripts.'],['IELTS.org: Sample test questions','https://ielts.org/take-a-test/preparation-resources/sample-test-questions','From the test makers. The most authentic free practice.'],['IELTS Liz: Listening lessons','https://ieltsliz.com/ielts-listening/','Free lessons on every listening question type.']]],
@@ -447,6 +739,7 @@ function norm(s){
  if(o.exam&&!isKey(o.exam)) o.exam='';
  o.target=Math.min(9,Math.max(4,+o.target||7.5));o.name=String(o.name||'').slice(0,40);
  o.scores=o.scores.filter(x=>x&&SKILL[x.skill]&&isKey(x.date)&&isFinite(+x.band));
+ if(o.plan&&(typeof o.plan!=='object'||!(+o.plan.n>=1)||!o.plan.L||typeof o.plan.L!=='object')) delete o.plan;else if(o.plan) o.plan.n=Math.floor(+o.plan.n);
  return o;
 }
 function loadLocal(){
@@ -455,7 +748,7 @@ function loadLocal(){
  return norm(s);
 }
 let S=loadLocal();
-const U={wt:1,t1:0,t2:0,sp:1,p1:0,p2:0,p3:0,rp:0,ra:{},rs:{},flip:false,deck:'all',di:0,dg:{},dc:false,sg:{},sc:false,sshow:false,rate:1,reset:false,busy:false};
+const U={rl:{},ls:0,la:{},lc:{},lt:false,wt:1,t1:0,t2:0,sp:1,p1:0,p2:0,p3:0,rp:0,ra:{},rs:{},flip:false,deck:'all',di:0,dg:{},dc:false,sg:{},sc:false,sshow:false,rate:1,reset:false,busy:false};
 let ref=null,writing=false,again=false,dirty=false,saveT=0,syncState='local';
 const cap={sample:null,dict:null,tts:null};let ttsState='idle',dictOn=false;
 
@@ -479,6 +772,9 @@ function merge(r,l){
  for(const [k,v] of Object.entries(l.fb)) if(!o.fb[k]||(v.at||0)>(o.fb[k].at||0)) o.fb[k]=v;
  for(const [k,v] of Object.entries(l.reads)) if(!o.reads[k]||(v.best||0)>(o.reads[k].best||0)) o.reads[k]=v;
  if(l.newLog.d===o.newLog.d) o.newLog.n=Math.max(o.newLog.n,l.newLog.n); else if(l.newLog.d>o.newLog.d) o.newLog=l.newLog;
+ if(l.plan&&!o.plan) o.plan=JSON.parse(JSON.stringify(l.plan));
+ else if(l.plan&&o.plan){o.plan.n=Math.max(o.plan.n,l.plan.n);for(const [n,b] of Object.entries(l.plan.L)){const a=o.plan.L[n];if(!a){o.plan.L[n]=b;continue}
+  for(const k of DK) a[k]=+(!!(a[k]||b[k]));a.d=a.d&&b.d?(a.d<b.d?a.d:b.d):(a.d||b.d||'');a.k=Math.max(+a.k||0,+b.k||0);a.s=a.s&&b.s?(a.s<b.s?a.s:b.s):(a.s||b.s||'')}}
  o.updated=Math.max(+r.updated||0,+l.updated||0);return o;
 }
 const SYNC={local:['','Saved on this device only'],connecting:['','Connecting to your account…'],synced:['ok','Synced to your Claude account, on every device'],slow:['warn',"Can't reach your account yet. Saved on this device."],error:['warn','Sync paused. Saved on this device.'],full:['warn','Account storage is full. Saved on this device.']};
@@ -487,17 +783,30 @@ function setSync(s){syncState=s;const [c,t]=SYNC[s]||SYNC.local;const h=`<i clas
 /* ---------- derived ---------- */
 const DK=['r','l','p','v'];
 const full=d=>!!(d&&d.r&&d.l&&d.p&&d.v);
-const dayNum=()=>diffDays(S.start,todayK())+1;
+/* Days follow progress, not the calendar: a day ends when all four parts are ticked,
+   and the next visit opens the next day. Skipping ahead needs a hold-to-confirm. */
+const prec=n=>{const L=S.plan.L;return L[n]||(L[n]={s:todayK(),d:'',k:0})};
+const dayNum=()=>S.plan.n;
 const monthOf=dn=>Math.min(7,Math.max(1,Math.ceil(dn/30)));
+function ensurePlan(){
+ if(S.plan&&S.plan.n>=1) return;
+ /* first run of this version: replay the old date-based ticks in order */
+ const L={};let n=1;
+ for(const k of Object.keys(S.days).filter(isKey).sort()){const t=S.days[k],on=DK.filter(x=>t&&t[x]);if(!on.length) continue;
+  const R=L[n]||(L[n]={s:k,d:'',k:0});on.forEach(x=>R[x]=1);if(full(R)){R.d=k;n++}}
+ S.plan={n,L};prec(n);save();
+}
+function startDay(n){S.plan.n=n;prec(n).s=todayK();save()}
+function rollDay(){const n=S.plan.n,R=prec(n);if(R.d&&!R.k){startDay(n+1);U.dayMsg=`Day ${n} is done. Day ${n+1} starts now.`;return true}return false}
+function checkDay(quiet){const n=S.plan.n,R=prec(n);if(full(R)&&!R.d){R.d=todayK();if(!quiet) toast(`All four done. Day ${n} is complete. Day ${n+1} opens on your next visit.`);return true}if(!full(R)&&R.d) R.d='';return false}
 function streaks(){
- const k=todayK();let cur=0,d=full(S.days[k])?k:addDays(k,-1),guard=0;
- while(full(S.days[d])&&guard++<2000){cur++;d=addDays(d,-1)}
- let best=0,run=0,prev=null;
- for(const x of Object.keys(S.days).filter(x=>full(S.days[x])).sort()){run=prev&&diffDays(prev,x)===1?run+1:1;best=Math.max(best,run);prev=x}
+ const ds=new Set(Object.values(S.plan.L).filter(r=>r.d&&isKey(r.d)).map(r=>r.d)),k=todayK();
+ let cur=0,d=ds.has(k)?k:addDays(k,-1),guard=0;while(ds.has(d)&&guard++<2000){cur++;d=addDays(d,-1)}
+ let best=0,run=0,prev=null;for(const x of [...ds].sort()){run=prev&&diffDays(prev,x)===1?run+1:1;best=Math.max(best,run);prev=x}
  return {cur,best:Math.max(best,cur)};
 }
 function latest(){const o={};for(const s of [...S.scores].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0))) o[s.skill]=s;return o}
-function tick(k,msg){const t=todayK();const d=S.days[t]||(S.days[t]={});if(!d[k]){d[k]=1;if(msg) toast(msg)}}
+function tick(k,msg){const d=prec(S.plan.n);if(!d[k]){d[k]=1;if(!checkDay()&&msg) toast(msg.replace('today’s checklist',`the Day ${S.plan.n} checklist`))}}
 function vqueue(deck){
  const k=todayK(),pool=VOCAB.filter(w=>deck==='all'||w.deck===deck);
  const due=pool.filter(w=>S.vocab[w.w]&&S.vocab[w.w].due<=k).sort((a,b)=>{const A=S.vocab[a.w],B=S.vocab[b.w];return A.due<B.due?-1:A.due>B.due?1:(A.t||0)-(B.t||0)});
@@ -544,9 +853,9 @@ function tasksFor(dn,m){
 function gridHTML(dn){
  let h='';
  for(let m=0;m<7;m++){h+=`<span class="gm">${m+1}</span>`;
-  for(let c=0;c<30;c++){const i=m*30+c,k=addDays(S.start,i),d=S.days[k],n=d?DK.filter(x=>d[x]).length:0;
-   let cls=i+1>dn?'fut':n===4?'done':n?'part':'miss';if(i+1===dn) cls+=' now';
-   h+=`<i class="c ${cls}" title="Day ${i+1} · ${fmtDate(k)}${n?` · ${n} of 4 done`:''}"></i>`}}
+  for(let c=0;c<30;c++){const i=m*30+c,d=S.plan.L[i+1],n=d?DK.filter(x=>d[x]).length:0;
+   let cls=i+1>dn?'fut':d&&d.k?'skip':n===4?'done':n?'part':'miss';if(i+1===dn) cls+=' now';
+   h+=`<i class="c ${cls}" title="Day ${i+1}${d&&d.d?' · done '+fmtDate(d.d):d&&d.k?' · skipped':i+1===dn?' · today':''}${n&&n<4?` · ${n} of 4 done`:''}"></i>`}}
  return h;
 }
 function trfHTML(big){
@@ -555,24 +864,26 @@ function trfHTML(big){
  return `<div class="trf${big?' big':''}">${ks.map((k,i)=>{const v=vals[i];return `<div><span>${SKILL[k]}</span><b>${v!=null?v.toFixed(1):'–'}</b><em class="${v!=null&&v>=S.target?'okt':''}">${v==null?'no score yet':v>=S.target?'on target':(S.target-v).toFixed(1)+' to go'}</em></div>`}).join('')}<div><span>Overall</span><b>${ov!=null?ov.toFixed(1):'–'}</b><em>target ${S.target.toFixed(1)}</em></div></div>`;
 }
 function vToday(){
- const k=todayK(),dn=dayNum(),m=monthOf(dn),M=ROADMAP[m-1],t=S.days[k]||{},st=streaks(),done=DK.filter(x=>t[x]).length;
+ const k=todayK(),dn=dayNum(),m=monthOf(dn),M=ROADMAP[m-1],t=prec(dn),st=streaks(),done=DK.filter(x=>t[x]).length,isDone=!!t.d;
  const h=new Date().getHours(),greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
- const fullDays=Object.values(S.days).filter(full).length,examIn=S.exam?diffDays(k,S.exam):null;
- const title=dn<1?`Day 1 is in ${1-dn} day${1-dn===1?'':'s'}`:dn>TOTAL?`Day ${dn}: beyond the plan`:`Day ${dn} of ${TOTAL}`;
+ const fullDays=Object.values(S.plan.L).filter(full).length,skipped=Object.values(S.plan.L).filter(r=>r.k).length,examIn=S.exam?diffDays(k,S.exam):null;
+ const title=dn>TOTAL?`Day ${dn}: beyond the plan`:`Day ${dn} of ${TOTAL}`;
  const tip=TIPS[((Math.max(dn,1)-1)%TIPS.length)];
  return `<section class="band"><div class="wrap hero">
   <div><p class="lbl">${greet}${S.name?', '+esc(S.name):''}.</p><h1>${title}</h1>
    <p class="lead">Month ${m}, <b>${M.title}</b>: ${M.focus.charAt(0).toLowerCase()+M.focus.slice(1)}. About an hour today, in four parts.</p>
    <div class="stats"><div class="stat"><b>${st.cur}</b>day streak</div><div class="stat"><b>${st.best}</b>best streak</div><div class="stat"><b>${fullDays}</b>full days</div>
-   ${examIn!=null&&examIn>=0?`<div class="stat"><b>${examIn}</b>days to exam</div>`:`<div class="stat"><b>${Math.max(0,TOTAL-Math.max(dn,0))}</b>days left</div>`}</div></div>
-  <div class="card"><div class="row sb"><h2>The 210 days</h2><span class="small mut">${fmtDate(S.start)} – ${fmtDate(addDays(S.start,TOTAL-1))}</span></div>
+   ${examIn!=null&&examIn>=0?`<div class="stat"><b>${examIn}</b>days to exam</div>`:`<div class="stat"><b>${Math.max(0,TOTAL-dn)}</b>days after this one</div>`}</div></div>
+  <div class="card"><div class="row sb"><h2>The 210 days</h2><span class="small mut">${fullDays} complete${skipped?` · ${skipped} skipped`:''}</span></div>
    <div class="grid" role="img" aria-label="${fullDays} of ${TOTAL} days completed">${gridHTML(dn)}</div>
-   <div class="legend"><span><i style="background:var(--red);border-color:var(--red)"></i>all four done</span><span><i style="background:var(--rule);border-color:var(--rule)"></i>partly done</span><span><i style="background:light-dark(#e9e7e6,#35363d);border-color:transparent"></i>missed</span><span><i style="outline:2px solid var(--ink);background:var(--hi)"></i>today</span></div>
+   <div class="legend"><span><i style="background:var(--red);border-color:var(--red)"></i>all four done</span><span><i style="background:var(--rule);border-color:var(--rule)"></i>partly done</span><span><i class="lgskip"></i>skipped</span><span><i style="outline:2px solid var(--ink);background:var(--hi)"></i>current day</span></div>
    <ol class="phases">${ROADMAP.map(r=>`<li class="${r.m===m?'cur':''}"><b>${r.m}</b> ${r.title}</li>`).join('')}</ol></div>
  </div></section>
  <section class="band soft"><div class="wrap two">
-  <div><div class="row sb"><h2>Today's session</h2><span class="small ${done===4?'okt':'mut'}">${done===4?'Day complete. Well done.':done+' of 4 done'}</span></div>
+  <div><div class="row sb"><h2>Day ${dn} session</h2><span class="small ${done===4?'okt':'mut'}">${done===4?'Day complete. Well done.':done+' of 4 done · about 65 min'}</span></div>
    <div class="sheet">${tasksFor(dn,m).map(x=>{const on=!!t[x.k];return `<div class="task${on?' done':''}"><button class="box" data-act="task" data-k="${x.k}" aria-pressed="${on}" aria-label="Mark ${esc(x.title)} as done">${on?ICON.check:''}</button><div><div class="tt">${x.title}</div><div class="small mut">${x.text}</div></div><button class="btn ghost sm" data-act="go" data-tab="${x.tab}" data-sub="${x.sub||''}">Open</button></div>`}).join('')}</div>
+   ${isDone?`<div class="dfin"><div><b>Day ${dn} complete.</b> <span>Day ${dn+1} opens next time you visit.</span></div><button class="btn red" data-act="dnext">Start Day ${dn+1} now</button></div>`
+   :`<div class="row sb" style="margin-top:14px"><span class="small mut">The day moves on only when all four parts are ticked.</span><button class="btn ghost sm" data-act="dskip">Go to Day ${dn+1}</button></div>`}
    <div class="tip"><span class="disp">Tip</span><p style="margin:0;font-size:18px">${tip}</p></div></div>
   <div><h2>Band card</h2>${trfHTML()}<p class="small mut" style="margin:8px 0 0">Latest practice score per section. <a href="#scores">Log a result</a></p>
    <h2 style="margin-top:28px">This month</h2><ul class="focus">${M.skills.map(s=>`<li>${s}</li>`).join('')}</ul></div>
@@ -583,9 +894,9 @@ function vToday(){
 function vPlan(){
  const dn=dayNum(),m=monthOf(dn);
  return `<section class="band"><div class="wrap"><h1>Seven months to Band ${S.target.toFixed(1)}</h1>
-  <p class="lead">Each month has one job. Daily practice does the work; the plan tells you where to aim it. You are in month ${m}.</p>
-  <div class="months">${ROADMAP.map(r=>{const a=addDays(S.start,(r.m-1)*30),b=addDays(S.start,r.m*30-1),cls=r.m===m?'cur':r.m<m?'past':'';
-   return `<div class="mon ${cls}"><div class="mnum">${r.m}</div><div><h3>${r.title}<span class="mut" style="font-weight:500"> · ${r.sub}</span></h3><p style="margin:6px 0 0">${r.focus}.</p><div class="chipset">${r.skills.map(s=>`<span>${s}</span>`).join('')}</div></div><div class="when">Days ${(r.m-1)*30+1}–${r.m*30}<br>${fmtDate(a)} – ${fmtDate(b)}${r.m===m?'<br><b class="okt">You are here</b>':r.m<m?'<br>Done':''}</div></div>`}).join('')}</div></div></section>
+  <p class="lead">Each month has one job. Daily practice does the work; the plan tells you where to aim it. You are in month ${m}. A day only counts once all four parts are done, so the dates below are estimates.</p>
+  <div class="months">${ROADMAP.map(r=>{const cls=r.m===m?'cur':r.m<m?'past':'',a=addDays(todayK(),(r.m-1)*30+1-dn),b=addDays(todayK(),r.m*30-dn);
+   return `<div class="mon ${cls}"><div class="mnum">${r.m}</div><div><h3>${r.title}<span class="mut" style="font-weight:500"> · ${r.sub}</span></h3><p style="margin:6px 0 0">${r.focus}.</p><div class="chipset">${r.skills.map(s=>`<span>${s}</span>`).join('')}</div></div><div class="when">Days ${(r.m-1)*30+1}–${r.m*30}<br>${r.m===m?`<b class="okt">You are on Day ${dn}</b>`:r.m<m?'Done':`From about ${fmtDate(a)}`}</div></div>`}).join('')}</div></div></section>
  <section class="band soft"><div class="wrap"><h2>The test at a glance (Academic)</h2>
   <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Section</th><th>Time</th><th>What you do</th></tr></thead><tbody>
   <tr><td>Listening</td><td>about 30 min</td><td>Four recordings, 40 questions. Each recording is played once.</td></tr>
@@ -638,6 +949,35 @@ function wChecks(){
  return out;
 }
 const checksHTML=()=>wChecks().map(([ok,l,h])=>`<li><span class="mk ${ok?'y':'n'}">${ok?'✓':'!'}</span><span><b>${esc(l)}</b>${h?` <span class="mut">${esc(h)}</span>`:''}</span></li>`).join('');
+
+/* guides & models */
+const stepsHTML=g=>`<ol class="gsteps">${g.steps.map(([h,t])=>`<li><b>${h}</b><span>${t}</span></li>`).join('')}</ol>`;
+const critHTML=k=>`<div class="crit2">${CRIT[k].map(([n,t,id])=>`<div><b>${n}</b><span>${t}</span><span class="idn">${id}</span></div>`).join('')}</div><p class="small mut" style="margin:8px 0 0">Each criterion counts for a quarter of the band. Use them as a checklist after you finish.</p>`;
+const S3P=s=>{const a=s.split(/\s*\b(Position|Reason|Example|Wider point)\.(?:\s+|$)/),o=[];for(let i=0;i+1<a.length;i+=2) o.push([a[i+1],a[i]]);return o};
+const mparas=ps=>ps.map(([l,t,n])=>`<div class="mp"><span class="ml">${l}</span><p>${esc(t)}</p>${n?`<span class="mn">${esc(n)}</span>`:''}</div>`).join('');
+function writeGuide(){
+ const one=U.wt===1,G=one?GUIDE.t1:GUIDE.t2,M=one?W1M[U.t1]:W2M[U.t2],ps=one?M:M.paras,words=ps.map(p=>p[1]).join(' ').split(/\s+/).length;
+ return `<section class="band soft"><div class="wrap guide">
+ <div><h2>How to write ${one?'Task 1':'Task 2'}</h2><p class="mut" style="margin:6px 0 0">${one?'20 minutes, four paragraphs. Describe only what the chart shows: no opinions, no reasons.':'40 minutes, four or five paragraphs. Task 2 counts twice as much as Task 1.'}</p>${stepsHTML(G)}
+  <h3 style="margin-top:22px">Useful language</h3><div class="lang">${G.lang.map(([h,t])=>`<div><b>${h}</b><span>${t}</span></div>`).join('')}</div></div>
+ <div><div class="card"><div class="row sb"><h2 style="margin:0">Model answer</h2><span class="small mut">${words} words · about Band 8</span></div>
+  ${one?'':`<p style="margin:10px 0 0"><span class="qtype">${M.type}</span></p><p class="small" style="margin:8px 0 0"><b>Plan:</b> ${esc(M.plan)}</p>`}
+  <details class="mdl"><summary>Try the task first, then show the model</summary>${mparas(ps)}<p class="small mut">Don’t copy it. Notice how each paragraph has one job, then rewrite your own answer.</p></details></div>
+  <h3 style="margin-top:22px">How the examiner marks it</h3>${critHTML('w')}</div>
+ </div></section>`;
+}
+function speakGuide(){
+ const p=U.sp,G=p===1?GUIDE.s1:p===2?GUIDE.s2:GUIDE.s3;let model,say;
+ if(p===1){model=`<div class="mp"><p>${esc(S1M[U.p1])}</p></div>`;say=S1M[U.p1]}
+ else if(p===2){const m=S2M[U.p2];model=`<div class="notes"><b>1-minute notes</b>${m.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div>${m.text.split('\n\n').map(t=>`<div class="mp"><p>${esc(t)}</p></div>`).join('')}`;say=m.text.replace(/\n\n/g,' ')}
+ else{const b=S3P(S3M[U.p3]);model=mparas(b.map(([l,t])=>[l,t,'']));say=b.map(x=>x[1]).join(' ')}
+ return `<section class="band soft"><div class="wrap guide">
+ <div><h2>How to answer Part ${p}</h2><p class="mut" style="margin:6px 0 0">${p===1?'Short, natural answers about you. 4–5 minutes, about 10–12 questions.':p===2?'One long turn. 1 minute to prepare, then talk for up to 2 minutes.':'A discussion of wider ideas. 4–5 minutes. Longer answers with reasons and examples.'}</p>${stepsHTML(G)}
+  <h3 style="margin-top:22px">How the examiner marks it</h3>${critHTML('s')}</div>
+ <div><div class="card"><div class="row sb"><h2 style="margin:0">Model answer</h2>${spkBtn(say,'Hear it')}</div><p class="small mut" style="margin:8px 0 0">For this question. About Band 8, said by a candidate from Indonesia.</p>
+  <details class="mdl"><summary>Answer it yourself first, then show the model</summary>${model}<p class="small mut">Say it aloud twice, then answer again in your own words. Change the details to your real life.</p></details></div></div>
+ </div></section>`;
+}
 function vWriting(){
  const one=U.wt===1,t=one?T1[U.t1]:null,q=one?t.q:T2[U.t2],key=wKey(),txt=S.drafts[key]||'';
  if(TM.ctx!==key) tmSet(key,one?1200:2400,()=>toast("Time's up. Finish your sentence, then check your work."));
@@ -651,9 +991,9 @@ function vWriting(){
   <label for="essay" class="small mut" style="font-weight:400">Your answer. Leave a blank line between paragraphs. Saved as you type.</label>
   <textarea id="essay" class="ruled" data-inp="essay" rows="15" style="margin-top:8px" placeholder="${one?'Introduction: paraphrase the question.&#10;&#10;Overall, …':'Introduction: paraphrase the question, then give your position.'}">${esc(txt)}</textarea>
   <ul class="checks" id="checks">${checksHTML()}</ul>
-  <div class="row"><button class="btn red needs-ai" data-act="wfb" ${U.busy?'disabled':''}>${ICON.spark}Get examiner feedback</button><button class="btn ghost" data-act="wcopy">${ICON.copy}Copy for Claude chat</button><button class="btn ghost needs-ai" data-act="wmodel" ${U.busy?'disabled':''}>Band 8 model</button></div>
+  <div class="row"><button class="btn red needs-ai" data-act="wfb" ${U.busy?'disabled':''}>${ICON.spark}Get examiner feedback</button><button class="btn ghost" data-act="wcopy">${ICON.copy}Copy for Claude chat</button><button class="btn ghost needs-ai" data-act="wmodel" ${U.busy?'disabled':''}>Another model (Claude)</button></div>
  </div></div>
- <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div><div id="mdl"></div></div></section>`;
+ <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div><div id="mdl"></div></div></section>${writeGuide()}`;
 }
 function fbHTML(f){
  if(!f||typeof f!=='object') return '';
@@ -753,7 +1093,7 @@ function vSpeaking(){
   <div class="beat">${BEATS.map(([b,s])=>`<b>${b}</b><span>${s}</span>`).join('')}</div>
   <div class="pb"><h2 style="margin-top:22px">Phrase bank</h2>${PHRASES.map(([g,items])=>`<h3>${g}</h3>${items.map(([e,id])=>`<p>${e} <span class="idn">· ${id}</span></p>`).join('')}`).join('')}</div>
  </div></div>
- <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div><div id="mdl"></div></div></section>`;
+ <div id="fbx">${S.fb[key]?fbHTML(S.fb[key]):''}</div><div id="mdl"></div></div></section>${speakGuide()}`;
 }
 /* vocabulary */
 function vVocab(){
@@ -779,39 +1119,73 @@ function vVocab(){
 /* reading */
 const nrm=s=>String(s||'').toLowerCase().replace(/[£$]/g,'').replace(/\b(the|of|a)\b/g,' ').replace(/(\d)(st|nd|rd|th)\b/g,'$1').replace(/[,;!?"“”]/g,' ').replace(/\s+/g,' ').trim().replace(/\.$/,'');
 function match(user,acc,o){o=o||{};let u=nrm(user);if(!u) return false;const f=x=>{x=nrm(x);if(o.tight) x=x.replace(/[\s-]/g,'');if(o.date) x=x.split(' ').sort().join(' ');return x};u=f(u);return acc.some(a=>f(a)===u)}
+const RLV=['e','m','h'],RLN={e:'Easy',m:'Medium',h:'Hard'},RPASS=8;
+const rkey=(P,lv)=>P.id+'.'+lv,rrec=(P,lv)=>S.reads[rkey(P,lv)]||null;
+const rpassed=(P,lv)=>{const r=rrec(P,lv);return !!r&&(r.best||0)>=RPASS};
+/* Medium opens after 8/10 on Easy, Hard after 8/10 on Medium. A level already tried stays open. */
+const ropen=(P,lv)=>lv==='e'||!!rrec(P,lv)||(lv==='m'?rpassed(P,'e'):rpassed(P,'m'));
+const rcur=P=>{const lv=U.rl[P.id]||'e';return ropen(P,lv)?lv:'e'};
+const rright=(q,a)=>q.k==='gap'?match(a,q.a):a===q.a;
 function vReading(){
- const P=READ[U.rp],ans=U.ra[P.id]||(U.ra[P.id]={}),sub=!!U.rs[P.id],rec=S.reads[P.id];
+ const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv],ans=U.ra[key]||(U.ra[key]={}),sub=!!U.rs[key],rec=rrec(P,lv);
  if(TM.ctx!=='rd'+U.rp) tmSet('rd'+U.rp,1200,()=>toast('20 minutes. In the exam you would move to the next passage now.'));
- const answered=P.qs.filter((q,i)=>ans[i]!=null&&String(ans[i]).trim()!=='').length;
- const correct=P.qs.reduce((a,q,i)=>a+(P.kind==='gap'?match(ans[i],q.a):ans[i]===q.a?1:0),0);
+ const answered=qs.filter((q,i)=>ans[i]!=null&&String(ans[i]).trim()!=='').length,correct=qs.reduce((a,q,i)=>a+(rright(q,ans[i])?1:0),0);
  const qh=(q,i)=>{let o;
-  if(P.kind==='mc') o=`<div class="opts">${q.o.map((x,j)=>`<button class="opt ${sub&&j===q.a?'right':sub&&ans[i]===j?'wrong':''}" data-act="rans" data-i="${i}" data-v="${j}" aria-pressed="${ans[i]===j}" ${sub?'disabled':''}>${'ABCD'[j]}. ${x}</button>`).join('')}</div>`;
-  else if(P.kind==='tfng') o=`<div class="opts tf">${[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']].map(([v,l])=>`<button class="opt ${sub&&v===q.a?'right':sub&&ans[i]===v?'wrong':''}" data-act="rans" data-i="${i}" data-v="${v}" aria-pressed="${ans[i]===v}" ${sub?'disabled':''}>${l}</button>`).join('')}</div>`;
-  else o=`<input type="text" id="rg${i}" data-inp="rgap" data-i="${i}" value="${esc(ans[i]||'')}" ${sub?'disabled':''} autocomplete="off" aria-label="Answer ${i+1}">${sub?`<div class="small ${match(ans[i],q.a)?'okt':''}" style="margin-top:4px">${match(ans[i],q.a)?'Correct':'Answer: '+q.a[0]}</div>`:''}`;
-  return `<div class="q"><p>${i+1}. ${esc(q.q)}</p>${o}${sub?`<div class="x">${q.x}</div>`:''}</div>`};
+  if(q.k==='mc') o=`<div class="opts">${q.o.map((x,j)=>`<button class="opt ${sub&&j===q.a?'right':sub&&ans[i]===j?'wrong':''}" data-act="rans" data-i="${i}" data-v="${j}" aria-pressed="${ans[i]===j}" ${sub?'disabled':''}>${'ABCD'[j]}. ${esc(x)}</button>`).join('')}</div>`;
+  else if(q.k==='tfng') o=`<div class="opts tf">${[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']].map(([v,l])=>`<button class="opt ${sub&&v===q.a?'right':sub&&ans[i]===v?'wrong':''}" data-act="rans" data-i="${i}" data-v="${v}" aria-pressed="${ans[i]===v}" ${sub?'disabled':''}>${l}</button>`).join('')}</div>`;
+  else o=`<input type="text" id="rg${i}" data-inp="rgap" data-i="${i}" value="${esc(ans[i]||'')}" ${sub?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}">${sub?`<div class="small ${match(ans[i],q.a)?'okt':''}" style="margin-top:4px">${match(ans[i],q.a)?'Correct':'Answer: '+esc(q.a[0])}</div>`:''}`;
+  const head=i===0||qs[i-1].k!==q.k?`<p class="lbl" style="margin:${i?'18px':'4px'} 0 2px">${INSTR[q.k]}</p>`:'';
+  return `${head}<div class="q"><p>${i+1}. ${esc(q.q)}</p>${o}${sub?`<div class="x">${esc(q.x)}</div>`:''}</div>`};
+ const tabs=RLV.map(l=>{const op=ropen(P,l),r=rrec(P,l);return `<button class="rlv ${rpassed(P,l)?'pass':''}" data-act="rlv" data-lv="${l}" aria-pressed="${l===lv}" ${op?'':'disabled aria-disabled="true"'}><b>${RLN[l]}${op?'':' '+ICON.lock}</b><span>${r?`best ${r.best}/10`:op?'10 questions':'locked'}</span></button>`}).join('');
+ const msg=!ropen(P,'m')?'Score 8 or more on Easy to unlock Medium.':!ropen(P,'h')?'Score 8 or more on Medium to unlock Hard.':RLV.every(l=>rpassed(P,l))?'All three levels passed for this passage.':'Pass each level with 8 or more out of 10.';
+ const nxt=lv==='e'?'m':lv==='m'?'h':null,nextOpen=sub&&nxt&&ropen(P,nxt);
  return `<section class="band"><div class="wrap">
- <div class="hd"><h1>Reading</h1>${seg('rp',READ.map((p,i)=>[i,p.short]),U.rp)}</div>
- <div class="rgrid"><article class="card passage"><p class="lbl">${P.meta}</p><h2>${P.title}</h2>${P.text.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}<p class="small mut">Practice passage written for this page.</p></article>
- <div class="qs"><div class="card row sb"><div class="row"><span class="timer disp" id="tm">${mmss(TM.left)}</span><button class="btn ghost sm" data-act="tm" id="tmb">Start</button></div><span class="small mut">${rec?`Best ${rec.best} / ${P.qs.length}`:'Not tried yet'}</span></div>
-  <div class="card"><p class="lbl">${INSTR[P.kind]}</p>${P.qs.map(qh).join('')}
-  ${sub?`<div class="row sb" style="margin-top:14px"><b class="disp" style="font-size:30px">${correct} / ${P.qs.length}</b><button class="btn ghost" data-act="rretry">Try again</button></div><p class="small mut">${correct===P.qs.length?'All correct.':'Read each explanation, then find the exact words in the passage.'}</p>`:`<button class="btn" id="rcheck" data-act="rcheck" style="margin-top:14px" ${answered<P.qs.length?'disabled':''}>Check answers</button>`}</div></div></div></div></section>`;
+ <div class="hd"><h1>Reading</h1>${seg('rp',READ.map((p,i)=>[i,`${p.short} <span class="rmk">${RLV.filter(l=>rpassed(p,l)).length}/3</span>`]),U.rp)}</div>
+ <div class="rgrid"><article class="card passage"><p class="lbl">${P.meta}</p><h2>${P.title}</h2>${P.text.split('\n\n').map((p,i)=>`<p><b class="plet">${'ABCDEFG'[i]}</b>${esc(p)}</p>`).join('')}<p class="small mut">Practice passage written for this page.</p></article>
+ <div class="qs"><div class="card row sb"><div class="row"><span class="timer disp" id="tm">${mmss(TM.left)}</span><button class="btn ghost sm" data-act="tm" id="tmb">Start</button></div><span class="small mut">${rec?`${RLN[lv]}: best ${rec.best} / ${qs.length}`:'Not tried yet'}</span></div>
+  <div class="card"><div class="rlvs" role="group" aria-label="Level">${tabs}</div><p class="small mut" style="margin:8px 0 4px">${msg}</p>${qs.map(qh).join('')}
+  ${sub?`<div class="row sb" style="margin-top:14px"><b class="disp" style="font-size:30px">${correct} / ${qs.length}</b><span class="row">${nextOpen?`<button class="btn red" data-act="rlv" data-lv="${nxt}">Go to ${RLN[nxt]}</button>`:''}<button class="btn ghost" data-act="rretry">Try again</button></span></div><p class="small mut">${correct>=RPASS?(correct===qs.length?'All correct.':'Passed. Read the explanations for the ones you missed.'):`You need ${RPASS} to pass. Read each explanation, then find the exact words in the passage.`}</p>`:`<button class="btn" id="rcheck" data-act="rcheck" style="margin-top:14px" ${answered<qs.length?'disabled':''}>Check answers <span class="small" style="opacity:.75">${answered}/${qs.length}</span></button>`}</div></div></div></div></section>`;
+}
+
+/* listening sections */
+const lkey=i=>'L'+(i+1),lrec=i=>S.reads[lkey(i)]||null,lpass=i=>{const r=lrec(i);return !!r&&(r.best||0)>=8};
+const lopen=i=>i===0||!!lrec(i)||lpass(i-1);
+const lright=(q,a)=>q.k==='gap'?match(a,q.a,{tight:q.tight}):a===q.a;
+function lrealHTML(){return `<details class="real"><summary>How hard is the real IELTS Listening?</summary><div class="realb">
+ <p>Harder than Section 1, and it gets harder as the test goes on. There are <b>4 sections, 40 questions, about 30 minutes</b>, and each recording is played <b>once</b>.</p>
+ <ol><li><b>Section 1</b>: an everyday conversation (booking, enquiry). Mostly names, numbers and dates. The easiest part.</li>
+ <li><b>Section 2</b>: one speaker on an everyday topic (a tour, a radio talk). Answers are paraphrased, not said word for word.</li>
+ <li><b>Section 3</b>: two to four people in an academic discussion. Speakers change their minds, so the first answer you hear is often wrong.</li>
+ <li><b>Section 4</b>: an academic lecture with no breaks, academic vocabulary and note completion.</li></ol>
+ <p>Speakers have British, Australian, American and other accents. For Band 7.5 you need about 32–34 of 40 correct. Do these four sections in order, then move on to the official practice tests in the list below.</p></div></details>`}
+function lsecHTML(){
+ const i=lopen(U.ls)?U.ls:0,L=LSEC[i],k=lkey(i),ans=U.la[k]||(U.la[k]={}),sub=!!U.lc[k],rec=lrec(i);
+ const sc=L.qs.reduce((a,q,j)=>a+(lright(q,ans[j])?1:0),0),answered=L.qs.filter((q,j)=>ans[j]!=null&&String(ans[j]).trim()!=='').length;
+ const tabs=LSEC.map((x,j)=>`<button class="rlv ${lpass(j)?'pass':''}" data-act="lsec" data-i="${j}" aria-pressed="${j===i}" ${lopen(j)?'':'disabled aria-disabled="true"'}><b>Section ${x.n}${lopen(j)?'':' '+ICON.lock}</b><span>${x.lv}${lrec(j)?` · best ${lrec(j).best}/10`:''}</span></button>`).join('');
+ const qh=(q,j)=>{const ok=sub?lright(q,ans[j]):null;let o;
+  if(q.k==='mc') o=`<div class="opts">${q.o.map((x,m)=>`<button class="opt ${sub&&m===q.a?'right':sub&&ans[j]===m?'wrong':''}" data-act="lans" data-i="${j}" data-v="${m}" aria-pressed="${ans[j]===m}" ${sub?'disabled':''}>${'ABC'[m]}. ${esc(x)}</button>`).join('')}</div>`;
+  else o=`<input type="text" id="lg${j}" data-inp="lg" data-i="${j}" value="${esc(ans[j]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${sub?'disabled':''} aria-label="Answer ${j+1}">${sub&&!ok?`<div class="ans bad">Answer: ${esc(q.a[0])}</div>`:''}`;
+  return `<div class="q"><p>${j+1}. ${esc(q.q)}</p>${o}${sub?`<div class="x">${ok?'✓ ':''}${esc(q.x)}</div>`:''}</div>`};
+ const msg=!lopen(i+1<LSEC.length?i+1:i)&&i+1<LSEC.length?`Score 8 or more to unlock Section ${i+2}.`:'';
+ return `<div class="card"><div class="rlvs four" role="group" aria-label="Section">${tabs}</div>
+  <p class="lbl" style="margin:16px 0 0">Section ${L.n} · ${L.type}</p><h2>${esc(L.title)}</h2>
+  <p class="small mut">${L.instr} Read the questions first, then play the recording once, like the real test.</p>
+  <div class="row"><button class="btn red needs-tts" data-act="lplay">${ICON.spk}Play recording</button>${seg('rate',[[0.85,'Slower'],[1,'Exam speed']],U.rate)}</div>
+  ${msg?`<p class="small mut" style="margin:8px 0 0">${msg}</p>`:''}
+  ${L.qs.map(qh).join('')}
+  <div class="row" style="margin-top:14px">${sub?`<b class="disp" style="font-size:28px">${sc} / ${L.qs.length}</b>${i+1<LSEC.length&&lopen(i+1)?`<button class="btn red" data-act="lsec" data-i="${i+1}">Go to Section ${i+2}</button>`:''}<button class="btn ghost" data-act="lretry">Try again</button><button class="btn ghost" data-act="ltrans">${U.lt?'Hide':'Show'} transcript</button>`:`<button class="btn" id="lcheck" data-act="lcheck" ${answered<L.qs.length?'disabled':''}>Check answers <span class="small" style="opacity:.75">${answered}/${L.qs.length}</span></button>`}</div>
+  ${sub&&U.lt?`<div class="howto">${L.lines.map(([sp,l])=>`<p style="margin:4px 0">${L.n===1?`<b>${sp==='A'?'Receptionist':'Caller'}:</b> `:L.n===3?`<b>${sp==='A'?'Maya':'Tom'}:</b> `:''}${esc(l)}</p>`).join('')}</div>`:''}
+ </div>`;
 }
 /* listening */
 function vListen(){
  const D=DICT[U.di],parts=D.show.split(/\{(\d)\}/);
  const dl=parts.map((s,i)=>i%2?`<input type="text" data-inp="dg" data-i="${s}" value="${esc(U.dg[s]||'')}" aria-label="Gap ${+s+1}" autocomplete="off" ${U.dc?'disabled':''}>`:esc(s)).join('');
  const dres=U.dc?D.a.map((acc,i)=>match(U.dg[i],acc,D)).every(Boolean):null;
- const scount=SEC1.gaps.filter((g,i)=>match(U.sg[i],g[1],{tight:g[2]})).length;
  return `<section class="band"><div class="wrap"><h1>Listening</h1>
- <p class="lead">Two drills for what IELTS tests first: catching names, numbers and spellings at full speed. Then use the real recordings below.</p>
+ <p class="lead">Four practice recordings that get harder, like the four sections of the real test, plus a quick drill for numbers and spellings.</p>${lrealHTML()}
  <p class="no-tts small" style="background:var(--hi);color:#17181c;padding:8px 12px;border-radius:8px;display:inline-block">Audio for these drills needs a browser that can read text aloud, such as Chrome, Edge or Safari, or the Claude app.</p>
- <div class="lgrid"><div class="card"><p class="lbl">Section 1 practice · ${SEC1.title}</p><h2>Complete the form</h2>
-  <p class="small mut">Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Listen once, like the real test.</p>
-  <div class="row"><button class="btn red needs-tts" data-act="sec1">${ICON.spk}Play conversation</button>${seg('rate',[[0.85,'Slower'],[1,'Exam speed']],U.rate)}</div>
-  <div class="form">${SEC1.gaps.map((g,i)=>{const ok=U.sc?match(U.sg[i],g[1],{tight:g[2]}):null;return `<div class="fr"><label for="sg${i}" style="margin:0;font-weight:600">${g[0]}</label><div><input type="text" id="sg${i}" data-inp="sg" data-i="${i}" value="${esc(U.sg[i]||'')}" autocomplete="off" ${U.sc?'disabled':''}>${U.sc&&!ok?`<div class="ans bad">Answer: ${esc(g[1][0])}</div>`:''}</div><span class="mk ${ok===null?'':ok?'y':'n'}" aria-hidden="true">${ok===null?'':ok?'✓':'!'}</span></div>`}).join('')}</div>
-  <div class="row" style="margin-top:14px">${U.sc?`<b class="disp" style="font-size:28px">${scount} / ${SEC1.gaps.length}</b><button class="btn ghost" data-act="sretry">Try again</button><button class="btn ghost" data-act="sshow">${U.sshow?'Hide':'Show'} transcript</button>`:`<button class="btn" data-act="scheck">Check answers</button>`}</div>
-  ${U.sc&&U.sshow?`<div class="howto">${SEC1.lines.map(([s,l])=>`<p style="margin:4px 0"><b>${s==='R'?'Receptionist':'Caller'}:</b> ${esc(l)}</p>`).join('')}<p class="small mut">Notice the distractors: the 9 o'clock group and the members' price.</p></div>`:''}
- </div>
+ <div class="lgrid">${lsecHTML()}
  <div class="card"><div class="row sb"><span class="lbl" style="margin:0">Numbers, names and spellings</span>${pager('dp',U.di,DICT.length)}</div><h2>Fill the gap</h2>
   <p class="small mut">Play the sentence, type what goes in each gap, then check. Use the English number format.</p>
   <div class="row">${`<button class="btn red needs-tts" data-act="dplay">${ICON.spk}Play sentence</button>`}</div>
@@ -879,11 +1253,11 @@ const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'today'};
 function paintHeader(){
  const dn=dayNum(),st=streaks();
  $('#logo').textContent=S.target.toFixed(1);$('#hsub').textContent=`Academic · target band ${S.target.toFixed(1)}`;
- $('#hday').textContent=dn<1?'Starts soon':`Day ${dn}`;$('#hstreak').textContent=`${st.cur}-day streak`;
+ $('#hday').textContent=`Day ${dn}`;$('#hstreak').textContent=`${st.cur}-day streak`;
  const e=$('#hexam');if(S.exam){const d=diffDays(todayK(),S.exam);e.hidden=false;e.textContent=d>0?`Exam in ${d} day${d===1?'':'s'}`:d===0?'Exam today':'Exam done'}else e.hidden=true;
 }
 function render(){
- const r=route();$('#view').innerHTML=VIEWS[r]();
+ const r=route();checkDay(true);$('#view').innerHTML=VIEWS[r]();
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+r) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  paintHeader();ro.disconnect();document.querySelectorAll('.fig>svg').forEach(s=>ro.observe(s));drawAll();tmPaint();
 }
@@ -892,7 +1266,13 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 
 /* ---------- actions ---------- */
 const ACT={
- task:b=>{const k=b.dataset.k,t=todayK(),d=S.days[t]||(S.days[t]={});d[k]=d[k]?0:1;save();render();if(full(d)) toast('All four done. The day is complete.')},
+ task:b=>{const k=b.dataset.k,d=prec(S.plan.n);d[k]=d[k]?0:1;checkDay();save();render()},
+ display:()=>dispOpen(),
+ dtheme:b=>{setTheme(b.dataset.v);$('#dispb').innerHTML=dispHTML()},
+ dzoom:b=>{DP.z=b.dataset.v;saveDP();applyZoom();$('#dispb').innerHTML=dispHTML()},
+ focus:()=>{if(document.body.classList.contains('focus')) focusOff();else{ACT.close();focusOn()}},
+ dnext:()=>{const n=S.plan.n;if(!prec(n).d){skipOpen();return}startDay(n+1);toast(`Day ${n+1} starts now.`);render();scrollTo(0,0)},
+ dskip:()=>{if(prec(S.plan.n).d) ACT.dnext();else skipOpen()},
  go:b=>{const t=b.dataset.tab,s=+b.dataset.sub;if(t==='writing'&&s) U.wt=s;if(t==='speaking'&&s) U.sp=s;location.hash=t},
  seg:b=>{const k=b.dataset.k,v=b.dataset.v;U[k]=/^[\d.]+$/.test(v)?+v:v;if(k==='deck'||k==='sp') U.flip=false;render()},
  wp:b=>{const d=+b.dataset.d;if(U.wt===1) U.t1=(U.t1+d+T1.length)%T1.length;else U.t2=(U.t2+d+T2.length)%T2.length;render()},
@@ -915,15 +1295,20 @@ const ACT={
   out.textContent='Checking…';
   try{await cap.sample(`A learner of English (first language Indonesian) wrote this sentence to practise the word "${w.w}" (${w.p}: ${w.d}). Reply in at most three short lines of plain text: first "Correct." or "Almost." or "Not quite."; then a corrected or more natural version; then one short tip. No other text.\nSentence: ${s}`,{modelTier:'quick',onText:({text})=>{if(text) out.textContent=text}})}
   catch(e){out.textContent=AIERR(e)}},
- rans:b=>{const P=READ[U.rp],i=+b.dataset.i,v=b.dataset.v;(U.ra[P.id]||(U.ra[P.id]={}))[i]=P.kind==='mc'?+v:v;render()},
- rcheck:()=>{const P=READ[U.rp],ans=U.ra[P.id]||{};U.rs[P.id]=1;const c=P.qs.reduce((a,q,i)=>a+(P.kind==='gap'?match(ans[i],q.a):ans[i]===q.a?1:0),0);
-  const r=S.reads[P.id];S.reads[P.id]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};tmPause();tick('r','Reading ticked on today’s checklist.');save();render()},
- rretry:()=>{const P=READ[U.rp];U.ra[P.id]={};U.rs[P.id]=0;tmSet('rd'+U.rp,1200,TM.base&&TM.base.end);render()},
- sec1:()=>{const t=cap.tts;if(!t) return;if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}
-  t.speak(SEC1.lines.map(([s,l])=>({text:l,voice:s==='R'?'airy':'rounded',language:'en',rate:U.rate}))).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}})},
- scheck:()=>{U.sc=true;tick('l','Listening ticked on today’s checklist.');save();render()},
- sretry:()=>{U.sc=false;U.sg={};U.sshow=false;render()},
- sshow:()=>{U.sshow=!U.sshow;render()},
+ rans:b=>{const P=READ[U.rp],key=rkey(P,rcur(P)),q=P.lv[rcur(P)][+b.dataset.i],v=b.dataset.v;(U.ra[key]||(U.ra[key]={}))[+b.dataset.i]=q.k==='mc'?+v:v;render()},
+ rcheck:()=>{const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv],ans=U.ra[key]||{};U.rs[key]=1;const c=qs.reduce((a,q,i)=>a+(rright(q,ans[i])?1:0),0);
+  const wasM=ropen(P,'m'),wasH=ropen(P,'h'),r=S.reads[key];S.reads[key]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};tmPause();
+  toast(!wasM&&ropen(P,'m')?`${c}/10. Medium is now unlocked.`:!wasH&&ropen(P,'h')?`${c}/10. Hard is now unlocked.`:`${c}/10. Reading is ticked on the Day ${S.plan.n} checklist.`);tick('r');save();render()},
+ rlv:b=>{const P=READ[U.rp];U.rl[P.id]=b.dataset.lv;render();const q=document.querySelector('.qs');if(q) q.scrollTop=0},
+ rretry:()=>{const P=READ[U.rp],key=rkey(P,rcur(P));U.ra[key]={};U.rs[key]=0;tmSet('rd'+U.rp,1200,TM.base&&TM.base.end);render()},
+ lplay:()=>{const t=cap.tts;if(!t) return;if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}const L=LSEC[lopen(U.ls)?U.ls:0];
+  t.speak(L.lines.map(([sp,l])=>({text:l,voice:sp==='A'?'airy':'rounded',language:'en',rate:U.rate}))).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}})},
+ lsec:b=>{U.ls=+b.dataset.i;U.lt=false;try{cap.tts&&cap.tts.stop()}catch(e){}render()},
+ lans:b=>{const k=lkey(U.ls);(U.la[k]||(U.la[k]={}))[+b.dataset.i]=+b.dataset.v;render()},
+ lcheck:()=>{const i=U.ls,L=LSEC[i],k=lkey(i),ans=U.la[k]||{};U.lc[k]=1;const c=L.qs.reduce((a,q,j)=>a+(lright(q,ans[j])?1:0),0),was=i+1<LSEC.length&&lopen(i+1),r=S.reads[k];
+  S.reads[k]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};toast(i+1<LSEC.length&&!was&&lopen(i+1)?`${c}/10. Section ${i+2} is now unlocked.`:`${c}/10. Listening is ticked on the Day ${S.plan.n} checklist.`);tick('l');save();render()},
+ lretry:()=>{const k=lkey(U.ls);U.la[k]={};U.lc[k]=0;U.lt=false;render()},
+ ltrans:()=>{U.lt=!U.lt;render()},
  dp:b=>{U.di=(U.di+(+b.dataset.d)+DICT.length)%DICT.length;U.dg={};U.dc=false;render()},
  dplay:()=>speak(DICT[U.di].say),
  dcheck:()=>{U.dc=true;render()},
@@ -946,16 +1331,60 @@ const ACT={
  reset:b=>{if(!U.reset){U.reset=true;b.textContent='Tap again to erase everything';return}const keepName=S.name;S=norm(blank());S.name=keepName;save();ACT.close();render();toast('Progress reset.')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled) return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') ACT.close();const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('vcard')){e.preventDefault();ACT.flip()}});
+
+/* ---------- display: themes, text size, focus mode, eye rest ---------- */
+const THK='ielts-journey:theme',DPK='ielts-journey:display',ROOT=document.documentElement,MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const THEMES=[['auto','Device'],['light','Light'],['grey','Calm grey'],['sepia','Sepia'],['dark','Dark']],ZOOMS=[['0.92','S'],['1','M'],['1.1','L'],['1.22','XL']];
+let hostTheme=window.__hostTheme||null,mine;
+let DP=(()=>{try{return Object.assign({z:'1',rest:false},JSON.parse(localStorage.getItem(DPK)||'{}'))}catch(e){return {z:'1',rest:false}}})();
+const themePref=()=>{try{const t=localStorage.getItem(THK);return THEMES.some(x=>x[0]===t&&t!=='auto')?t:'auto'}catch(e){return 'auto'}};
+function applyTheme(){const p=themePref();mine=p==='auto'?(hostTheme||null):p;if(mine) ROOT.setAttribute('data-theme',mine);else ROOT.removeAttribute('data-theme')}
+function setTheme(p){try{if(p==='auto') localStorage.removeItem(THK);else localStorage.setItem(THK,p)}catch(e){}applyTheme()}
+try{new MutationObserver(()=>{const a=ROOT.getAttribute('data-theme');if(a===mine) return;hostTheme=a;if(themePref()!=='auto'&&a!==themePref()) applyTheme()}).observe(ROOT,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+function saveDP(){try{localStorage.setItem(DPK,JSON.stringify(DP))}catch(e){}}
+function applyZoom(){ROOT.style.setProperty('--z',DP.z)}
+function dispHTML(){const t=themePref();
+ return `<div class="row sb"><h2 id="dph" style="margin:0">Display</h2><button class="btn ghost sm" data-act="close" aria-label="Close">Close</button></div>
+ <p class="small mut">Easier on the eyes: calm grey and sepia have softer contrast than pure white.</p>
+ <p class="dlbl">Theme</p><div class="swatches">${THEMES.map(([v,n])=>`<button class="sw sw-${v}" data-act="dtheme" data-v="${v}" aria-pressed="${t===v}"><i></i><span>${n}</span></button>`).join('')}</div>
+ <p class="dlbl">Text size</p><div class="zooms" role="group" aria-label="Text size">${ZOOMS.map(([v,n])=>`<button class="btn ghost sm" data-act="dzoom" data-v="${v}" aria-pressed="${DP.z===v}">${n}</button>`).join('')}</div>
+ <p class="dlbl">Focus mode</p><p class="small mut" style="margin-top:0">Hides the menu and opens full screen. Press Esc or “Exit focus” to leave.</p><button class="btn red" data-act="focus">Start focus mode</button>
+ <p class="dlbl">Eye rest</p><label class="switch"><input type="checkbox" data-chg="rest" ${DP.rest?'checked':''}><span>Every 20 minutes, remind me to look at something far away for 20 seconds</span></label>`}
+function dispOpen(){$('#dispb').innerHTML=dispHTML();$('#disp').classList.add('open')}
+function focusOn(){document.body.classList.add('focus');const f=$('#fday');if(f) f.textContent='Day '+S.plan.n;try{if(ROOT.requestFullscreen&&!document.fullscreenElement) ROOT.requestFullscreen().catch(()=>{})}catch(e){}}
+function focusOff(){document.body.classList.remove('focus');try{if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement) document.body.classList.remove('focus')});
+let restAt=Date.now();
+setInterval(()=>{if(document.hidden){restAt=Date.now();return}if(DP.rest&&Date.now()-restAt>=20*60*1000){restAt=Date.now();toast('Eye break: look at something about 6 metres away for 20 seconds.')}},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) restAt=Date.now()});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.chg==='rest'){DP.rest=t.checked;saveDP();restAt=Date.now();toast(t.checked?'Eye-rest reminders are on.':'Eye-rest reminders are off.')}});
+
+/* ---------- skip-ahead dialog (hold to confirm) ---------- */
+let holdT=0,holdOn=false;
+function skipOpen(){const n=S.plan.n,m=monthOf(n),t=prec(n),T=tasksFor(n,m),left=T.filter(x=>!t[x.k]),dn=T.length-left.length;
+ $('#skipb').innerHTML=`<p class="lbl" style="color:var(--red);margin:0">Day ${n} isn’t finished</p><h2 id="skh" style="margin:6px 0 16px">Are you sure you want to go to Day ${n+1}?</h2>
+ <div class="skring" style="--p:${dn*25}"><b>${dn}/4</b><span>done</span></div>
+ <p style="margin:0 0 6px">Still open on Day ${n}:</p><ul class="skl">${left.map(x=>`<li><b>${x.title}</b><span class="small mut">${x.text}</span></li>`).join('')}</ul>
+ <p class="small mut">Day ${n} will show as skipped on your 210-day grid, and it won’t count towards your streak.</p>
+ <div class="row" style="margin-top:16px"><button class="btn" data-act="close" id="skstay">Stay on Day ${n}</button><button class="btn ghost hold" id="skhold" aria-describedby="skhint"><span class="fill"></span><span class="hl">Hold to go to Day ${n+1}</span></button></div><p class="small mut" id="skhint" style="margin:8px 0 0">Press and hold for 1.5 seconds.</p>`;
+ $('#skip').classList.add('open');setTimeout(()=>{const b=$('#skstay');if(b) b.focus()},30)}
+function holdStart(e){if(holdOn) return;const b=$('#skhold');if(!b) return;if(e&&e.type==='pointerdown') try{b.setPointerCapture(e.pointerId)}catch(x){}holdOn=true;b.classList.add('on');holdT=setTimeout(()=>{holdOn=false;b.classList.remove('on');doSkip()},1500)}
+function holdStop(){if(!holdOn) return;holdOn=false;clearTimeout(holdT);const b=$('#skhold');if(b) b.classList.remove('on')}
+function doSkip(){const n=S.plan.n;prec(n).k=1;$('#skip').classList.remove('open');startDay(n+1);toast(`Day ${n} skipped. Day ${n+1} starts now.`);location.hash='#today';render();scrollTo(0,0)}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#skhold')){e.preventDefault();holdStart(e)}});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,e=>{if(holdOn&&(ev!=='pointerleave'||e.target.id==='skhold')) holdStop()},true));
+document.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&holdOn) holdStop()});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#skhold')) e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.id==='skhold'){e.preventDefault();holdStart();return}if(e.key==='Escape'){holdStop();if(document.body.classList.contains('focus')&&!document.querySelector('.ov.open')){focusOff();return}ACT.close()}const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('vcard')){e.preventDefault();ACT.flip()}});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o) ACT.close()}));
 let essayT=0;
 const INP={
  essay:t=>{S.drafts[wKey()]=t.value.slice(0,8000);$('#wc').textContent=wc(t.value)+' words';clearTimeout(essayT);essayT=setTimeout(()=>{const c=$('#checks');if(c) c.innerHTML=checksHTML();save()},500)},
  sans:t=>{S.drafts[spKey()]=t.value.slice(0,6000);clearTimeout(essayT);essayT=setTimeout(save,600)},
  vsent:t=>{U.vsent=t.value},
- rgap:t=>{const P=READ[U.rp];(U.ra[P.id]||(U.ra[P.id]={}))[+t.dataset.i]=t.value;const b=$('#rcheck');if(b) b.disabled=P.qs.some((q,i)=>!String(U.ra[P.id][i]||'').trim())},
+ rgap:t=>{const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv];(U.ra[key]||(U.ra[key]={}))[+t.dataset.i]=t.value;const b=$('#rcheck');if(b){const n=qs.filter((q,i)=>String(U.ra[key][i]??'').trim()!=='').length;b.disabled=n<qs.length;const sp=b.querySelector('span');if(sp) sp.textContent=n+'/'+qs.length}},
  dg:t=>{U.dg[t.dataset.i]=t.value},
- sg:t=>{U.sg[t.dataset.i]=t.value},
+ lg:t=>{const k=lkey(U.ls),L=LSEC[U.ls];(U.la[k]||(U.la[k]={}))[+t.dataset.i]=t.value;const b=$('#lcheck');if(b){const n=L.qs.filter((q,j)=>String(U.la[k][j]??'').trim()!=='').length;b.disabled=n<L.qs.length;const sp=b.querySelector('span');if(sp) sp.textContent=n+'/'+L.qs.length}},
  scval:t=>{const sk=$('#sc-skill').value,v=parseFloat(t.value),o=$('#sc-conv');if(!o) return;o.textContent=(sk==='L'||sk==='R')&&isFinite(v)&&v>=0&&v<=40?`About band ${raw2band(sk,Math.round(v)).toFixed(1)}`:''}
 };
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&INP[t.dataset.inp];if(f) f(t)});
@@ -1006,13 +1435,15 @@ async function boot(){
    const wasFirst=first;if(!cached){first=false;clearTimeout(timer)}
    if(!snap.exists){if(wasFirst&&!cached) flush();if(!cached) setSync('synced');return}
    const d=snap.data()||{};
-   if(wasFirst){const m=merge(d,S);const changed=JSON.stringify(m)!==JSON.stringify(norm(JSON.parse(JSON.stringify(d))));S=m;writeLocal();safeRender();if(changed&&!cached){S.updated=Date.now();writeLocal();flush()}}
-   else if((+d.updated||0)>S.updated&&!dirty){S=norm(JSON.parse(JSON.stringify(d)));writeLocal();safeRender()}
+   if(wasFirst){const m=merge(d,S);const changed=JSON.stringify(m)!==JSON.stringify(norm(JSON.parse(JSON.stringify(d))));S=m;ensurePlan();if(rollDay()) toast(U.dayMsg);writeLocal();safeRender();if(changed&&!cached){S.updated=Date.now();writeLocal();flush()}}
+   else if((+d.updated||0)>S.updated&&!dirty){S=norm(JSON.parse(JSON.stringify(d)));ensurePlan();writeLocal();safeRender()}
    if(!cached) setSync('synced');
   },()=>{clearTimeout(timer);setSync('error')});
  }catch(e){setSync('local')}
 }
+applyTheme();applyZoom();ensurePlan();rollDay();
 render();boot();
+if(U.dayMsg) setTimeout(()=>toast(U.dayMsg),400);
 if(firstRun&&!(window.claude&&typeof window.claude.use==='function')){ACT.settings();$('#ovh').textContent='Welcome! Set up your journey';$('#s-name').placeholder='Your name'}
 }
 </script>
