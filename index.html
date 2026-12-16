@@ -230,10 +230,10 @@ svg .gl{stroke:var(--line);stroke-width:1}
 #view{zoom:var(--z,1)}
 .dlbl{font-size:14px;font-weight:700;color:var(--mut);margin:20px 0 8px}
 .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.sw{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
-.sw[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-.sw i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
-.sw-light i{background:linear-gradient(135deg,#ffffff 50%,#c1121f 50%)}.sw-grey i{background:linear-gradient(135deg,#e6e6e2 50%,#ad1520 50%)}.sw-sepia i{background:linear-gradient(135deg,#f3eadb 50%,#a8231b 50%)}.sw-dark i{background:linear-gradient(135deg,#111215 50%,#ff5c63 50%)}.sw-auto i{background:conic-gradient(#ffffff 0 25%,#e6e6e2 0 50%,#111215 0 75%,#f3eadb 0)}
+.tsw{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
+.tsw[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.tsw i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.tsw-light i{background:linear-gradient(135deg,#ffffff 50%,#c1121f 50%)}.tsw-grey i{background:linear-gradient(135deg,#e6e6e2 50%,#ad1520 50%)}.tsw-sepia i{background:linear-gradient(135deg,#f3eadb 50%,#a8231b 50%)}.tsw-dark i{background:linear-gradient(135deg,#111215 50%,#ff5c63 50%)}.tsw-auto i{background:conic-gradient(#ffffff 0 25%,#e6e6e2 0 50%,#111215 0 75%,#f3eadb 0)}
 .zooms{display:flex;gap:6px}.zooms .btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 @media(max-width:420px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fbar{display:none}
@@ -1346,7 +1346,7 @@ function applyZoom(){ROOT.style.setProperty('--z',DP.z)}
 function dispHTML(){const t=themePref();
  return `<div class="row sb"><h2 id="dph" style="margin:0">Display</h2><button class="btn ghost sm" data-act="close" aria-label="Close">Close</button></div>
  <p class="small mut">Easier on the eyes: calm grey and sepia have softer contrast than pure white.</p>
- <p class="dlbl">Theme</p><div class="swatches">${THEMES.map(([v,n])=>`<button class="sw sw-${v}" data-act="dtheme" data-v="${v}" aria-pressed="${t===v}"><i></i><span>${n}</span></button>`).join('')}</div>
+ <p class="dlbl">Theme</p><div class="swatches">${THEMES.map(([v,n])=>`<button class="tsw tsw-${v}" data-act="dtheme" data-v="${v}" aria-pressed="${t===v}"><i></i><span>${n}</span></button>`).join('')}</div>
  <p class="dlbl">Text size</p><div class="zooms" role="group" aria-label="Text size">${ZOOMS.map(([v,n])=>`<button class="btn ghost sm" data-act="dzoom" data-v="${v}" aria-pressed="${DP.z===v}">${n}</button>`).join('')}</div>
  <p class="dlbl">Focus mode</p><p class="small mut" style="margin-top:0">Hides the menu and opens full screen. Press Esc or “Exit focus” to leave.</p><button class="btn red" data-act="focus">Start focus mode</button>
  <p class="dlbl">Eye rest</p><label class="switch"><input type="checkbox" data-chg="rest" ${DP.rest?'checked':''}><span>Every 20 minutes, remind me to look at something far away for 20 seconds</span></label>`}
