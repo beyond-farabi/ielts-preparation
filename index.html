@@ -82,12 +82,12 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
   <div class="wrap">
     <div class="logo" id="logo" aria-hidden="true">7.5</div>
     <div><div class="disp tl">IELTS Journey</div><div class="sub" id="hsub">Academic · target band 7.5</div></div>
-    <div class="chips"><span class="chip" id="hday">Day 1</span><span class="chip" id="hstreak">0-day streak</span><span class="chip" id="hexam" hidden></span></div>
+    <div class="chips"><a class="chip stchip" id="stchip" href="#today" hidden></a><span class="chip" id="hday">Day 1</span><span class="chip" id="hstreak">0-day streak</span><span class="chip" id="hexam" hidden></span></div>
     <div class="hbtns"><button class="icob" data-act="focus" aria-label="Focus mode (full screen)" title="Focus mode (full screen)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="icob" data-act="display" aria-label="Display: theme, text size, eye rest" title="Display: theme, text size, eye rest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button><button class="icob gear" data-act="settings" aria-label="Journey settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
 </header>
 <nav class="tabs" aria-label="Sections"><div class="pad"><div class="in" id="tabs">
-  <a href="#today">Today</a><a href="#plan">Plan</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#vocabulary">Vocabulary</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#scores">Scores</a>
+  <a href="#today">Today</a><a href="#plan">Plan</a><a href="#writing">Writing</a><a href="#speaking">Speaking</a><a href="#vocabulary">Vocabulary</a><a href="#reading">Reading</a><a href="#listening">Listening</a><a href="#review">Review <span class="mbadge" id="mbadge" hidden></span></a><a href="#scores">Scores</a>
 </div></div></nav>
 
 <style>
@@ -241,6 +241,24 @@ body.focus .top,body.focus .tabs,body.focus footer{display:none}
 body.focus .fbar{display:flex;position:fixed;top:10px;right:12px;z-index:40;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);padding:4px 4px 4px 14px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.1);font-size:14px}
 body.focus .fbar b{color:var(--red)}body.focus #view{padding-top:30px}
 .switch{display:flex;gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}.switch input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
+.dnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}.dnav .lbl{margin-right:4px!important}
+.dn{width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;position:relative}
+.dn:hover:not(:disabled){border-color:var(--ink)}.dn.td{border-color:var(--red)}.dn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dn.ok::after{content:"✓";position:absolute;right:-5px;top:-7px;width:17px;height:17px;border-radius:50%;background:var(--ok);color:var(--bg);font-size:11px;line-height:17px}
+.dn:disabled{cursor:not-allowed;color:var(--mut);opacity:.6;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--soft) 5px 10px)}
+.dbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-left:4px solid var(--red);background:var(--card);padding:10px 14px;margin:0 0 18px;font-size:16px}.dbar span{flex:1 1 260px}
+.apbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:0;background:var(--card);padding:8px 0;z-index:2}.howto .apbar{background:inherit}
+.apn{margin-left:auto}.aptx{font-size:17px;line-height:1.8}.apl{cursor:pointer;border-radius:4px;padding:2px 1px}.apl:hover{background:var(--soft)}.apl.on{background:var(--hi);color:#17181c}
+.aph{display:block;margin-top:10px}
+.mbadge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:var(--bg);font-size:12px;line-height:20px;text-align:center}.mbadge[hidden]{display:none}
+.mqs{display:grid;gap:14px;max-width:820px}.mqq{font-weight:600;font-size:18px;margin:4px 0 10px}.mq .lbl{margin:0}
+.stclock{font-size:clamp(48px,7vw,68px);line-height:1.05;margin:10px 0 8px;font-variant-numeric:tabular-nums}.stclock.run{color:var(--red)}
+.stl{height:4px;background:var(--line);margin-bottom:14px;border-radius:2px;overflow:hidden}.stl i{display:block;height:100%;background:var(--red)}
+.stp{gap:6px;margin-top:12px}.stp .btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}.stcu{gap:6px;margin-top:8px;flex-wrap:nowrap}.stcu input{flex:1;min-width:0;margin:0}
+.stw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:128px;position:relative;margin-top:12px}.stw>div:not(.stg){display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:12px;color:var(--mut)}
+.stw i{display:block;width:100%;max-width:32px;min-height:2px;background:var(--ink);border-radius:3px 3px 0 0}.stw .td i{background:var(--red)}.stw span{line-height:16px}.stw b{color:var(--ink)}
+.stg{position:absolute;left:0;right:0;border-top:1px dashed var(--red)}.stg span{position:absolute;left:0;top:-17px;font-size:12px;color:var(--red);background:var(--card);padding-right:4px}
+.stchip{color:inherit;text-decoration:none;background:rgba(255,255,255,.16);font-variant-numeric:tabular-nums}.stchip[hidden]{display:none}.fst{font-variant-numeric:tabular-nums}
 .ov{position:fixed;inset:0;background:rgba(10,10,12,.5);display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:50;overflow:auto}
 .ov.open{display:flex}.panel{background:var(--bg);border-radius:16px;max-width:520px;width:100%;padding:24px;border:1px solid var(--line)}
 footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
@@ -259,6 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <label>Journey started on<input id="s-start" type="date"></label>
     <p class="small mut" style="margin:6px 0 0">Started earlier? Set your real first day so the day count, plan and grid line up.</p>
     <label>Exam date (optional)<input id="s-exam" type="date"></label>
+    <label>Daily study goal (minutes)<input id="s-goal" type="number" min="10" max="480" step="5"></label>
     <label>Target band<select id="s-target"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select></label>
     <div class="row" style="margin-top:18px"><button class="btn" data-act="ssave">Save</button><button class="btn ghost" data-act="close">Cancel</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 14px">
@@ -268,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 <div class="ov" id="disp" role="dialog" aria-modal="true" aria-labelledby="dph"><div class="panel" id="dispb"></div></div>
-<div class="fbar" id="fbar"><b>IELTS Journey</b><span id="fday"></span><button class="btn ghost sm" data-act="focus">Exit focus</button></div>
+<div class="fbar" id="fbar"><b>IELTS Journey</b><span id="fday"></span><b id="fst" class="fst"></b><button class="btn ghost sm" data-act="focus">Exit focus</button></div>
 <div class="ov" id="skip" role="dialog" aria-modal="true" aria-labelledby="skh"><div class="panel skpanel" id="skipb"></div></div>
 <div class="ov" id="cpy" role="dialog" aria-modal="true" aria-labelledby="cph">
   <div class="panel"><div class="row sb"><h2 id="cph">Copy this text</h2><button class="icob dark" data-act="close" aria-label="Close">✕</button></div>
@@ -281,6 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="data/days.js?v=20261222-1"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -297,7 +317,7 @@ const mmss=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
 const wc=t=>{t=String(t||'').trim();return t?t.split(/\s+/).length:0};
 const roundHalf=x=>Math.round(x*2+1e-9)/2;
 const isKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||'');
-const TOTAL=210, NEWMAX=5, INT={1:1,2:2,3:4,4:8,5:16,6:32};
+const TOTAL=210, NEWMAX=8, INT={1:1,2:2,3:4,4:8,5:16,6:32};
 const ICON={
  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -716,6 +736,12 @@ const LSEC=[
  lines:[['B',"Good afternoon. Today I'm going to talk about the urban heat island effect: the reason why cities are often warmer than the countryside around them, and what can be done about it."],['B',"Let's start with the causes. The first is the materials that cities are built from. Concrete, brick and asphalt absorb heat from the sun during the day and release it slowly at night. That's why the difference between a city and its surroundings is often greatest after sunset, rather than in the middle of the afternoon."],['B',"The second cause is the lack of vegetation. Plants cool the air through a process called evapotranspiration. Essentially, they release water vapour, and that uses energy from the surrounding air. When trees and grass are replaced by roads and buildings, this natural cooling is lost."],['B',"A third factor is the shape of the city itself. Tall buildings close together create what are called urban canyons. These trap heat and reduce wind, so warm air cannot escape easily. And finally, there's the heat produced by human activity: cars, factories and, ironically, air conditioners, which pump hot air out into the street."],['B',"So why does this matter? The most serious consequence is for health. During heatwaves, death rates in cities can rise sharply, and the elderly are particularly at risk. There's also an economic cost, because higher temperatures increase the demand for electricity for cooling."],['B',"Now let's turn to solutions. One of the simplest is to make surfaces lighter in colour. Light-coloured roofs reflect more sunlight, and some cities have experimented with painting roads a pale grey."],['B',"But the solution that most experts recommend is planting trees. A mature tree provides shade, and it also cools the air around it. Streets with a good tree canopy can be several degrees cooler than similar streets without trees. However, trees need space for their roots, and they take years to grow, so planning is essential."],['B',"Water can also help. Seoul is a well-known example: the city removed an elevated motorway and uncovered a stream called Cheonggyecheon, and the area around it is now noticeably cooler."],['B',"To finish, I'd like to stress that no single measure is enough. The cities that have made the most progress combine several strategies and, crucially, they collect data, using networks of sensors to identify the hottest neighbourhoods first."]],
  qs:[{k:'gap',q:'Causes · Concrete and asphalt release heat slowly at ___.',a:['night'],x:'“absorb heat… during the day and release it slowly at night”.'},{k:'gap',q:'Causes · Plants cool the air by releasing water ___.',a:['vapour','vapor'],x:'“they release water vapour”.'},{k:'gap',q:'Causes · Tall buildings create urban ___ that trap heat.',a:['canyons'],x:'“create what are called urban canyons”.'},{k:'gap',q:'Causes · Heat also comes from cars, factories and air ___.',a:['conditioners'],x:'“and, ironically, air conditioners”.'},{k:'gap',q:'Effects · The ___ are most at risk during heatwaves.',a:['elderly'],x:'“the elderly are particularly at risk”.'},{k:'gap',q:'Effects · Demand for ___ rises because of cooling.',a:['electricity'],x:'“increase the demand for electricity for cooling”.'},{k:'gap',q:'Solutions · Light-coloured roofs ___ more sunlight.',a:['reflect'],x:'“Light-coloured roofs reflect more sunlight”.'},{k:'gap',q:'Solutions · Trees need space for their ___.',a:['roots'],x:'“trees need space for their roots”.'},{k:'gap',q:'Solutions · Seoul uncovered a ___ after removing a motorway.',a:['stream'],x:'“uncovered a stream called Cheonggyecheon”.'},{k:'gap',q:'Solutions · Successful cities use ___ to find the hottest areas.',a:['sensors'],x:'“using networks of sensors to identify the hottest neighbourhoods”.'}]}
 ];
+const IJX=window.IJX||{};
+READ.push(...(IJX.read||[]));LSEC.push(...(IJX.listen||[]));T1.push(...(IJX.t1||[]));W1M.push(...(IJX.w1m||[]));
+(IJX.vocab||[]).forEach(([day,w,p,d,e,id])=>{if(!VOCAB.some(x=>x.w===w)) VOCAB.push({w,p,d,e,id,deck:'day',day})});
+/* where to find the answer when the explanation does not quote the recording */
+Object.entries({'1#6':'Beginners start at ten thirty','1#8':'eighty-five pounds','1#10':'Mill Road, just behind','2#4':'Entry to the festival','2#6':'eight pounds if you book','5#8':'Friday at the same time','6#9':'Wednesday mornings','9#4':'I was in coach F','9#7':'there was a camera','9#8':'two hundred and twenty now'}).forEach(([k,v])=>{const [a,b]=k.split('#');if(LSEC[a-1]) LSEC[a-1].qs[b-1].s=v});
+const NP=Math.min(READ.length,LSEC.length),packOf=n=>(Math.max(1,n)-1)%NP;
 const RES=[
  ['Daily listening',[['BBC 6 Minute English','https://www.bbc.co.uk/learningenglish/english/features/6-minute-english','Six-minute episodes with transcripts. Best in months 1–3.'],['TED Talks','https://www.ted.com/talks','Academic-style speakers. Subtitles on first, then off.'],['VOA Learning English','https://learningenglish.voanews.com/','Slower-paced news and lessons with text.']]],
  ['Official IELTS practice',[['British Council: Listening practice','https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening','Free sample tasks with audio, answers and transcripts.'],['IELTS.org: Sample test questions','https://ielts.org/take-a-test/preparation-resources/sample-test-questions','From the test makers. The most authentic free practice.'],['IELTS Liz: Listening lessons','https://ieltsliz.com/ielts-listening/','Free lessons on every listening question type.']]],
@@ -729,13 +755,14 @@ const SKILL={L:'Listening',R:'Reading',W:'Writing',S:'Speaking'};
 /* ---------- state & storage ---------- */
 const LSK='ielts-journey:v2';
 let firstRun=false;
-const blank=()=>({v:2,name:'',start:todayK(),exam:'',target:7.5,days:{},vocab:{},newLog:{d:'',n:0},scores:[],drafts:{},fb:{},reads:{},updated:0});
+const blank=()=>({v:2,name:'',start:todayK(),exam:'',target:7.5,days:{},vocab:{},newLog:{d:'',n:0},scores:[],drafts:{},fb:{},reads:{},study:{},mist:{},goal:60,updated:0});
 function norm(s){
  const o=Object.assign(blank(),s&&typeof s==='object'?s:{});
- for(const k of ['days','vocab','drafts','fb','reads']) if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]={};
+ for(const k of ['days','vocab','drafts','fb','reads','study','mist']) if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k])) o[k]={};
  if(!Array.isArray(o.scores)) o.scores=[];
  if(!o.newLog||typeof o.newLog!=='object') o.newLog={d:'',n:0};
  if(!isKey(o.start)) o.start=todayK();
+ o.goal=Math.min(480,Math.max(10,Math.round(+o.goal)||60));
  if(o.exam&&!isKey(o.exam)) o.exam='';
  o.target=Math.min(9,Math.max(4,+o.target||7.5));o.name=String(o.name||'').slice(0,40);
  o.scores=o.scores.filter(x=>x&&SKILL[x.skill]&&isKey(x.date)&&isFinite(+x.band));
@@ -748,7 +775,7 @@ function loadLocal(){
  return norm(s);
 }
 let S=loadLocal();
-const U={rl:{},ls:0,la:{},lc:{},lt:false,wt:1,t1:0,t2:0,sp:1,p1:0,p2:0,p3:0,rp:0,ra:{},rs:{},flip:false,deck:'all',di:0,dg:{},dc:false,sg:{},sc:false,sshow:false,rate:1,reset:false,busy:false};
+const U={pn:0,ma:{},mc:{},rl:{},ls:0,la:{},lc:{},lt:false,wt:1,t1:0,t2:0,sp:1,p1:0,p2:0,p3:0,rp:0,ra:{},rs:{},flip:false,deck:'all',di:0,dg:{},dc:false,sg:{},sc:false,sshow:false,rate:1,reset:false,busy:false};
 let ref=null,writing=false,again=false,dirty=false,saveT=0,syncState='local';
 const cap={sample:null,dict:null,tts:null};let ttsState='idle',dictOn=false;
 
@@ -763,7 +790,7 @@ async function flush(){
 }
 function merge(r,l){
  const o=norm(JSON.parse(JSON.stringify(r)));
- if((+l.updated||0)>(+r.updated||0)){o.name=l.name;o.exam=l.exam;o.target=l.target}
+ if((+l.updated||0)>(+r.updated||0)){o.name=l.name;o.exam=l.exam;o.target=l.target;o.goal=l.goal;o.mist=JSON.parse(JSON.stringify(l.mist))}
  if(isKey(l.start)&&l.start<o.start&&Object.keys(l.days).length) o.start=l.start;
  for(const [d,t] of Object.entries(l.days)){const a=o.days[d]||{};o.days[d]={r:+(!!(a.r||t.r)),l:+(!!(a.l||t.l)),p:+(!!(a.p||t.p)),v:+(!!(a.v||t.v))}}
  for(const [w,v] of Object.entries(l.vocab)){if(!o.vocab[w]||(v.b||0)>(o.vocab[w].b||0)) o.vocab[w]=v}
@@ -771,6 +798,7 @@ function merge(r,l){
  for(const [k,v] of Object.entries(l.drafts)) if(String(v).length>String(o.drafts[k]||'').length) o.drafts[k]=v;
  for(const [k,v] of Object.entries(l.fb)) if(!o.fb[k]||(v.at||0)>(o.fb[k].at||0)) o.fb[k]=v;
  for(const [k,v] of Object.entries(l.reads)) if(!o.reads[k]||(v.best||0)>(o.reads[k].best||0)) o.reads[k]=v;
+ for(const [d,m] of Object.entries(l.study)) o.study[d]=Math.max(+o.study[d]||0,+m||0);
  if(l.newLog.d===o.newLog.d) o.newLog.n=Math.max(o.newLog.n,l.newLog.n); else if(l.newLog.d>o.newLog.d) o.newLog=l.newLog;
  if(l.plan&&!o.plan) o.plan=JSON.parse(JSON.stringify(l.plan));
  else if(l.plan&&o.plan){o.plan.n=Math.max(o.plan.n,l.plan.n);for(const [n,b] of Object.entries(l.plan.L)){const a=o.plan.L[n];if(!a){o.plan.L[n]=b;continue}
@@ -810,8 +838,10 @@ function tick(k,msg){const d=prec(S.plan.n);if(!d[k]){d[k]=1;if(!checkDay()&&msg
 function vqueue(deck){
  const k=todayK(),pool=VOCAB.filter(w=>deck==='all'||w.deck===deck);
  const due=pool.filter(w=>S.vocab[w.w]&&S.vocab[w.w].due<=k).sort((a,b)=>{const A=S.vocab[a.w],B=S.vocab[b.w];return A.due<B.due?-1:A.due>B.due?1:(A.t||0)-(B.t||0)});
- const used=S.newLog.d===k?S.newLog.n:0;
- const fresh=pool.filter(w=>!S.vocab[w.w]).slice(0,Math.max(0,NEWMAX-used));
+ const used=S.newLog.d===k?S.newLog.n:0,dn=S.plan?S.plan.n:1,un=pool.filter(w=>!S.vocab[w.w]&&(!w.day||w.day<=dn));
+ /* today's five words from the reading always come first; older words fill the rest of the daily limit */
+ const a=un.filter(w=>w.day===dn),b=un.filter(w=>!w.day),c=un.filter(w=>w.day&&w.day!==dn);
+ const fresh=[...a,...[...b.slice(0,3),...c,...b.slice(3)].slice(0,Math.max(0,NEWMAX-Math.max(used,5)))];
  return {due,fresh,q:[...due,...fresh]};
 }
 
@@ -826,7 +856,7 @@ function copyText(text){
  try{navigator.clipboard.writeText(text).then(()=>toast('Copied. Paste it into your Claude chat.'),show)}catch(e){show()}
 }
 function speak(text,opts){const t=cap.tts;if(!t) return;if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}
- t.speak(text,Object.assign({language:'en',rate:U.rate},opts||{})).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}else if(e&&e.code==='rate_limited') toast('Audio is busy. Try again in a moment.')})}
+ apStop();t.speak(text,Object.assign({language:'en',rate:U.rate},opts||{})).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}else if(e&&e.code==='rate_limited') toast('Audio is busy. Try again in a moment.')})}
 
 /* ---------- timer ---------- */
 const TM={id:0,left:0,run:false,ctx:'',end:null,base:null};
@@ -837,17 +867,30 @@ function tmPaint(){const a=$('#tm');if(a){a.textContent=mmss(TM.left);a.classLis
 const p2end=k=>()=>{tmSet(k+':talk',120,()=>toast('Two minutes. Stop there.'));tmRun();toast('Start talking now.')};
 
 /* ---------- views ---------- */
+/* the speaking or writing task of a day: four kinds in turn */
+function practice(n){const j=Math.floor((n-1)/4),r=(n-1)%4;
+ if(r===0){const a=[0,1,2].map(i=>(j*3+i)%PART1.length),c=j%PART2.length;return {tab:'speaking',sub:1,p1:a,p2:c,title:'Speaking Parts 1 and 2 · 15 min',text:`Part 1, questions ${a[0]+1}–${a[2]+1}, then the Part 2 card “${PART2[c].cue.replace(/^Describe /,'').replace(/\.$/,'')}”.`}}
+ if(r===1){const i=j%T1.length;return {tab:'writing',sub:1,t1:i,title:'Writing Task 1 · 20 min',text:`Chart ${i+1}: ${T1[i].title}. Write all four paragraphs, then compare with the model.`}}
+ if(r===2){const a=[0,1].map(i=>(j*2+i)%PART3.length);return {tab:'speaking',sub:3,p3:a,title:'Speaking Part 3 · 15 min',text:`Questions ${a[0]+1} and ${a[1]+1}: position, reason, example, wider point.`}}
+ const i=j%T2.length;return {tab:'writing',sub:2,t2:i,title:'Writing Task 2 · 20 min',text:`Essay ${i+1}, ${W2M[i].type.toLowerCase().replace(/\?$/,'')}. Plan it and write the introduction and one body paragraph.`}}
+/* point every tab at the material of the current day */
+function setDay(){const n=S.plan.n,i=packOf(n),q=practice(n);U.pn=n;U.rp=i;U.ls=i;U.lt=false;
+ if(q.tab==='writing'){U.wt=q.sub;if(q.t1!=null) U.t1=q.t1;if(q.t2!=null) U.t2=q.t2}else{U.sp=q.sub;if(q.p1){U.p1=q.p1[0];U.p2=q.p2}if(q.p3) U.p3=q.p3[0]}}
+const popen=i=>i<S.plan.n;
+function dayNav(k){const cur=k==='rp'?U.rp:U.ls,td=packOf(S.plan.n);let h='';
+ for(let i=0;i<NP;i++){const P=READ[i],open=k==='rp'?rdopen(i):lopen(i),ok=k==='rp'?rpassed(P,'m'):lpass(i),t=k==='rp'?P.title:LSEC[i].title;
+  h+=`<button class="dn ${ok?'ok':''} ${i===td?'td':''}" data-act="dpick" data-k="${k}" data-i="${i}" aria-pressed="${i===cur}" ${open?'':'disabled'} title="${open?`Day ${i+1}: ${esc(t)}`:`Opens on Day ${i+1}`}" aria-label="Day ${i+1}${open?': '+esc(t):', locked'}">${i+1}</button>`}
+ return `<div class="dnav"><span class="lbl" style="margin:0">Day</span>${h}</div>`}
+function dayBar(tab){const q=practice(S.plan.n),on=!!prec(S.plan.n).p;
+ if(q.tab!==tab) return `<p class="dbar"><span>Extra practice. Today’s task is <b>${q.title.split(' · ')[0]}</b>.</span><button class="btn ghost sm" data-act="go" data-tab="${q.tab}" data-sub="${q.sub}">Open it</button></p>`;
+ return `<p class="dbar"><span><b>Day ${S.plan.n}:</b> ${q.text}</span>${on?'<b class="okt">✓ Done</b>':'<button class="btn sm" data-act="pdone">Mark as done</button>'}</p>`}
 function tasksFor(dn,m){
- const rot=((dn%3)+3)%3,{due,fresh}=vqueue('all'),n=due.length+fresh.length;
- let p;
- if(rot===0) p={k:'p',title:'Writing Task 1 · 15 min',text:'Write the introduction and overview for one chart in the Writing tab. Overview first, no numbers in it.',tab:'writing',sub:1};
- else if(rot===1) p={k:'p',title:'Speaking · 15 min',text:'Answer three Part 1 questions out loud, then one Part 2 card with the timer.',tab:'speaking',sub:1};
- else p=m>=4?{k:'p',title:'Writing Task 2 · 15 min',text:'Plan one Task 2 essay: your position, two body-paragraph ideas, one example each.',tab:'writing',sub:2}:{k:'p',title:'Speaking Part 3 · 15 min',text:'Answer two Part 3 questions using the four beats: position, reason, example, wider point.',tab:'speaking',sub:3};
+ const {due,fresh}=vqueue('all'),n=due.length+fresh.length,i=packOf(dn),P=READ[i],L=LSEC[i],q=practice(dn),again=dn>NP?' Second round: beat your first score.':'';
  return [
-  {k:'r',title:'Read · 20 min',text:m<=2?'One article from BBC News, The Guardian or The Conversation. Note three useful phrases.':'One timed passage in the Reading tab or a Cambridge IELTS book.',tab:'reading'},
-  {k:'l',title:'Listen · 20 min',text:m<=2?'A 6 Minute English episode or a TED talk: subtitles on first, then off.':'One drill in the Listening tab, then one full Section 1–4 recording.',tab:'listening'},
-  p,
-  {k:'v',title:'Vocabulary · 10 min',text:n?`${due.length} card${due.length===1?'':'s'} to review and ${fresh.length} new. Say each word aloud and write one sentence.`:'Nothing due. Review your Task 1 phrases instead.',tab:'vocabulary'}
+  {k:'r',title:'Read · 25 min',text:`“${P.title}”. Pass Easy and Medium with 8/10. Hard is extra.${again}`,tab:'reading'},
+  {k:'l',title:'Listen · 12 min',text:`“${L.title}”, a Section ${L.n} recording with 10 questions.${again}`,tab:'listening'},
+  {k:'p',title:q.title,text:q.text,tab:q.tab,sub:q.sub},
+  {k:'v',title:'Vocabulary · 10 min',text:n?`${fresh.length} new (five from today’s reading) and ${due.length} to review. Say each word aloud.`:'All cards are done for today.',tab:'vocabulary'}
  ];
 }
 function gridHTML(dn){
@@ -880,12 +923,12 @@ function vToday(){
    <ol class="phases">${ROADMAP.map(r=>`<li class="${r.m===m?'cur':''}"><b>${r.m}</b> ${r.title}</li>`).join('')}</ol></div>
  </div></section>
  <section class="band soft"><div class="wrap two">
-  <div><div class="row sb"><h2>Day ${dn} session</h2><span class="small ${done===4?'okt':'mut'}">${done===4?'Day complete. Well done.':done+' of 4 done · about 65 min'}</span></div>
+  <div><div class="row sb"><h2>Day ${dn} session</h2><span class="small ${done===4?'okt':'mut'}">${done===4?'Day complete. Well done.':done+' of 4 done · about 60–70 min'}</span></div>
    <div class="sheet">${tasksFor(dn,m).map(x=>{const on=!!t[x.k];return `<div class="task${on?' done':''}"><button class="box" data-act="task" data-k="${x.k}" aria-pressed="${on}" aria-label="Mark ${esc(x.title)} as done">${on?ICON.check:''}</button><div><div class="tt">${x.title}</div><div class="small mut">${x.text}</div></div><button class="btn ghost sm" data-act="go" data-tab="${x.tab}" data-sub="${x.sub||''}">Open</button></div>`}).join('')}</div>
    ${isDone?`<div class="dfin"><div><b>Day ${dn} complete.</b> <span>Day ${dn+1} opens next time you visit.</span></div><button class="btn red" data-act="dnext">Start Day ${dn+1} now</button></div>`
    :`<div class="row sb" style="margin-top:14px"><span class="small mut">The day moves on only when all four parts are ticked.</span><button class="btn ghost sm" data-act="dskip">Go to Day ${dn+1}</button></div>`}
    <div class="tip"><span class="disp">Tip</span><p style="margin:0;font-size:18px">${tip}</p></div></div>
-  <div><h2>Band card</h2>${trfHTML()}<p class="small mut" style="margin:8px 0 0">Latest practice score per section. <a href="#scores">Log a result</a></p>
+  <div>${stHTML()}<h2 style="margin-top:28px">Band card</h2>${trfHTML()}<p class="small mut" style="margin:8px 0 0">Latest practice score per section. <a href="#scores">Log a result</a></p>
    <h2 style="margin-top:28px">This month</h2><ul class="focus">${M.skills.map(s=>`<li>${s}</li>`).join('')}</ul></div>
  </div></section>
  <section class="band"><div class="wrap"><h2>Your watchlist</h2><p class="mut" style="margin:6px 0 0">The patterns that cost you the most marks. Check them in every piece of writing.</p>
@@ -967,22 +1010,39 @@ function writeGuide(){
  </div></section>`;
 }
 function speakGuide(){
- const p=U.sp,G=p===1?GUIDE.s1:p===2?GUIDE.s2:GUIDE.s3;let model,say;
- if(p===1){model=`<div class="mp"><p>${esc(S1M[U.p1])}</p></div>`;say=S1M[U.p1]}
- else if(p===2){const m=S2M[U.p2];model=`<div class="notes"><b>1-minute notes</b>${m.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div>${m.text.split('\n\n').map(t=>`<div class="mp"><p>${esc(t)}</p></div>`).join('')}`;say=m.text.replace(/\n\n/g,' ')}
- else{const b=S3P(S3M[U.p3]);model=mparas(b.map(([l,t])=>[l,t,'']));say=b.map(x=>x[1]).join(' ')}
+ const p=U.sp,G=p===1?GUIDE.s1:p===2?GUIDE.s2:GUIDE.s3;let L=[],pre='';
+ if(p===1) L=sents(S1M[U.p1]);
+ else if(p===2){const m=S2M[U.p2];pre=`<div class="notes"><b>1-minute notes</b>${m.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`;L=m.text.split('\n\n').flatMap(t=>sents(t).map((x,i)=>i?x:Object.assign(x,{br:1})))}
+ else L=S3P(S3M[U.p3]).flatMap(([l,t])=>sents(t).map((x,i)=>i?x:Object.assign(x,{h:l})));
+ const id='m-'+spKey();
  return `<section class="band soft"><div class="wrap guide">
  <div><h2>How to answer Part ${p}</h2><p class="mut" style="margin:6px 0 0">${p===1?'Short, natural answers about you. 4–5 minutes, about 10–12 questions.':p===2?'One long turn. 1 minute to prepare, then talk for up to 2 minutes.':'A discussion of wider ideas. 4–5 minutes. Longer answers with reasons and examples.'}</p>${stepsHTML(G)}
   <h3 style="margin-top:22px">How the examiner marks it</h3>${critHTML('s')}</div>
- <div><div class="card"><div class="row sb"><h2 style="margin:0">Model answer</h2>${spkBtn(say,'Hear it')}</div><p class="small mut" style="margin:8px 0 0">For this question. About Band 8, said by a candidate from Indonesia.</p>
-  <details class="mdl"><summary>Answer it yourself first, then show the model</summary>${model}<p class="small mut">Say it aloud twice, then answer again in your own words. Change the details to your real life.</p></details></div></div>
+ <div><div class="card"><h2 style="margin:0">Model answer</h2><p class="small mut" style="margin:8px 0 0">For this question. About Band 8, said by a candidate from Indonesia.</p>
+  <details class="mdl" data-md="${id}" ${U.md===id?'open':''}><summary>Answer it yourself first, then show the model</summary>${pre}${player(id,L)}<p class="small mut">Say it aloud twice, then answer again in your own words. Change the details to your real life.</p></details></div></div>
  </div></section>`;
 }
+/* ---------- sentence player: go back, repeat, tap any line ---------- */
+const APL={},AP={id:'',i:0,on:false,tok:0};
+const sents=t=>(String(t).match(/[^.!?]+[.!?]+[”’"']*|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean).map(t=>({t}));
+function player(id,L){APL[id]=L;
+ return `<div class="ap" data-ap="${id}"><div class="apbar needs-tts"><button class="btn ghost sm" data-act="apback" aria-label="Back one sentence">‹ Back</button><button class="btn red sm" data-act="applay">Play</button><button class="btn ghost sm" data-act="aprep">Repeat</button><button class="btn ghost sm" data-act="apnext" aria-label="Next sentence">Next ›</button><button class="btn ghost sm" data-act="aprate">${U.rate}×</button><span class="small mut apn"></span></div>
+ <p class="small mut needs-tts" style="margin:6px 0 8px">Tap any sentence to hear it again.</p><div class="aptx">${L.map((l,i)=>`${l.h?`<span class="ml aph">${esc(l.h)}</span>`:l.br&&i?'<span class="aph"></span>':''}<span class="apl" role="button" tabindex="0" data-act="apline" data-i="${i}">${esc(l.t)}</span> `).join('')}</div></div>`}
+function apPaint(){document.querySelectorAll('.ap').forEach(b=>{const me=b.dataset.ap===AP.id;b.querySelectorAll('.apl').forEach((l,i)=>l.classList.toggle('on',me&&i===AP.i));
+ const p=b.querySelector('[data-act=applay]');if(p) p.textContent=me&&AP.on?'Pause':me&&AP.i>0?'Continue':'Play';const n=b.querySelector('.apn');if(n) n.textContent=`${me?AP.i+1:1} / ${(APL[b.dataset.ap]||[]).length}`;const r=b.querySelector('[data-act=aprate]');if(r) r.textContent=U.rate+'×'})}
+function apStop(){AP.tok++;if(AP.on){AP.on=false;try{cap.tts&&cap.tts.stop()}catch(e){}}apPaint()}
+async function apPlay(id,i,one){const t=cap.tts,L=APL[id];if(!t||!L) return;const was=AP.on;AP.tok++;const tok=AP.tok;if(was||ttsState==='speaking'){try{t.stop()}catch(e){}}
+ AP.id=id;AP.i=Math.max(0,Math.min(L.length-1,i));AP.on=true;apPaint();if(was) await new Promise(r=>setTimeout(r,60));
+ while(tok===AP.tok){const l=L[AP.i];
+  try{await t.speak([{text:l.t,voice:l.v||'airy',language:'en',rate:U.rate}],{language:'en',rate:U.rate})}catch(e){if(tok!==AP.tok) return;AP.on=false;apPaint();if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}else toast('The audio stopped. Press Continue to go on.');return}
+  if(tok!==AP.tok) return;
+  if(one||AP.i>=L.length-1){AP.on=false;if(!one) AP.i=0;apPaint();return}
+  AP.i++;apPaint();const el=document.querySelector('.apl.on');if(el){const r=el.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<60) el.scrollIntoView({block:'center',behavior:'smooth'})}}}
 function vWriting(){
  const one=U.wt===1,t=one?T1[U.t1]:null,q=one?t.q:T2[U.t2],key=wKey(),txt=S.drafts[key]||'';
  if(TM.ctx!==key) tmSet(key,one?1200:2400,()=>toast("Time's up. Finish your sentence, then check your work."));
  return `<section class="band"><div class="wrap">
- <div class="hd"><h1>Writing</h1>${seg('wt',[[1,'Task 1 · chart'],[2,'Task 2 · essay']],U.wt)}</div>
+ <div class="hd"><h1>Writing</h1>${seg('wt',[[1,'Task 1 · chart'],[2,'Task 2 · essay']],U.wt)}</div>${dayBar('writing')}
  <div class="wgrid"><div class="card"><div class="row sb"><span class="lbl" style="margin:0">${one?'About 20 minutes · at least 150 words':'About 40 minutes · at least 250 words'}</span>${pager('wp',one?U.t1:U.t2,one?T1.length:T2.length)}</div>
   <p class="qtext">${esc(q)}</p>
   ${one?`<p class="small mut" style="margin:0">${RUBRIC1}</p>${figHTML(t)}<p class="small mut">Practice data, invented for this exercise.</p><div class="howto"><b>Before the overview, find:</b><ul><li>the overall direction: up, down or mixed</li><li>the highest and the lowest item</li><li>one clear exception or crossing point</li></ul></div>`:`<p class="small mut" style="margin:0">Give reasons for your answer and include relevant examples from your own knowledge or experience.</p><div class="howto"><b>Four paragraphs:</b><ul><li>Introduction: paraphrase the question, then give your position</li><li>Body 1 and Body 2: one main idea each, explained and supported by an example</li><li>Conclusion: restate your position in new words</li></ul></div>`}
@@ -1077,7 +1137,7 @@ function vSpeaking(){
  const p=U.sp,q=curQ(),key=spKey(),ans=S.drafts[key]||'',i=p===1?U.p1:p===2?U.p2:U.p3,n=p===1?PART1.length:p===2?PART2.length:PART3.length;
  if(p===2&&!TM.ctx.startsWith(key)) tmSet(key,60,p2end(key));
  return `<section class="band"><div class="wrap">
- <div class="hd"><h1>Speaking</h1>${seg('sp',[[1,'Part 1'],[2,'Part 2'],[3,'Part 3']],p)}</div>
+ <div class="hd"><h1>Speaking</h1>${seg('sp',[[1,'Part 1'],[2,'Part 2'],[3,'Part 3']],p)}</div>${dayBar('speaking')}
  <div class="spgrid"><div class="card">
   <div class="row sb"><span class="lbl" style="margin:0">${p===1?'Part 1 · familiar topics · 2–4 sentences':p===2?'Part 2 · cue card · 1 min to prepare, up to 2 min to talk':'Part 3 · discussion · about 45 seconds'}</span>${pager('sq',i,n)}</div>
   <p class="bigq">${esc(q)}</p>
@@ -1097,24 +1157,24 @@ function vSpeaking(){
 }
 /* vocabulary */
 function vVocab(){
- const {due,fresh,q}=vqueue(U.deck),w=q[0],k=todayK();
- const st={n:0,l:0,m:0};VOCAB.forEach(x=>{const v=S.vocab[x.w];if(!v) st.n++;else if(v.b>=5) st.m++;else st.l++});
+ const {due,fresh,q}=vqueue(U.deck),w=q[0],k=todayK(),ALL=VOCAB.filter(x=>!x.day||x.day<=S.plan.n||S.vocab[x.w]);
+ const st={n:0,l:0,m:0};ALL.forEach(x=>{const v=S.vocab[x.w];if(!v) st.n++;else if(v.b>=5) st.m++;else st.l++});
  const lvl=x=>{const v=S.vocab[x.w];return !v?'New':v.b>=5?'Mastered':'Level '+v.b};
  let card;
  if(!w) card=`<div class="vcard" style="cursor:default;justify-content:center;text-align:center"><h2 style="font-size:40px">All done for today</h2><p class="mut">Come back tomorrow for your next reviews${U.deck!=='all'?', or switch deck':''}. Words you know well come back less often.</p></div>`;
  else {const isNew=!S.vocab[w.w];
   card=`<div class="vcard" data-act="flip" role="button" tabindex="0" aria-label="${U.flip?'Hide meaning':'Reveal meaning'}">
-   <div class="row sb"><span class="lv">${isNew?'New word':'Review · '+lvl(w)}</span><span class="small mut">${w.deck==='t1'?'Task 1 data language':'Academic'}</span></div>
+   <div class="row sb"><span class="lv">${isNew?'New word':'Review · '+lvl(w)}</span><span class="small mut">${w.deck==='t1'?'Task 1 data language':w.deck==='day'?`From the Day ${w.day} reading`:'Academic'}</span></div>
    <div><div class="vw">${esc(w.w)}</div><p class="mut" style="text-align:center;margin:0;font-style:italic">${w.p}</p></div>
    ${U.flip?`<div style="border-top:1px solid var(--rule);padding-top:14px;margin-top:14px"><p style="font-size:19px;margin:0"><b>${w.d}</b></p><p class="idn" style="margin:4px 0 10px">Bahasa Indonesia: ${w.id}</p><p style="margin:0">“<mark>${w.e}</mark>”</p></div>`:`<p class="mut small" style="text-align:center;margin:0">Say it aloud, guess the meaning, then tap to check</p>`}
   </div>
   <div class="row" style="margin-top:14px;justify-content:center">${spkBtn(w.w+'. '+w.e,'Hear it')}${U.flip?`<button class="btn ghost" data-act="grade" data-g="again">Again</button><button class="btn ghost" data-act="grade" data-g="hard">Hard</button><button class="btn red" data-act="grade" data-g="good">${ICON.check}Got it</button>`:`<button class="btn" data-act="flip">Reveal</button>`}</div>
   <div class="card" style="margin-top:16px"><label for="vsent" style="margin:0">Use it in your own sentence</label><input id="vsent" type="text" data-inp="vsent" style="margin-top:8px" placeholder="Write one sentence with “${esc(w.w)}”" value="${esc(U.vsent||'')}"><div class="row" style="margin-top:10px"><button class="btn ghost sm needs-ai" data-act="vcheck">${ICON.spark}Check my sentence</button></div><div class="model" id="vres"></div></div>`}
  return `<section class="band"><div class="wrap">
- <div class="hd"><div><h1>Vocabulary</h1><p class="mut" style="margin:8px 0 0">${due.length} to review · ${fresh.length} new today · ${st.m} mastered of ${VOCAB.length}</p></div>${seg('deck',[['all','All words'],['ac','Academic'],['t1','Task 1 data']],U.deck)}</div>
+ <div class="hd"><div><h1>Vocabulary</h1><p class="mut" style="margin:8px 0 0">${due.length} to review · ${fresh.length} new today · ${st.m} mastered of ${ALL.length}</p></div>${seg('deck',[['all','All words'],['day','From readings'],['ac','Academic'],['t1','Task 1 data']],U.deck)}</div>
  <div class="vgrid"><div>${card}</div>
- <div class="card"><h2>How the deck works</h2><p>New words come in five a day. “Got it” moves a word up a level, and each level waits longer before it returns: 1, 2, 4, 8, then 16 days. “Again” brings it back later today. Level 5 counts as mastered.</p>
- <details><summary class="small" style="cursor:pointer;font-weight:600">All ${VOCAB.length} words</summary><div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Indonesian</th><th>Level</th><th>Next review</th></tr></thead><tbody>${VOCAB.map(x=>{const v=S.vocab[x.w];return `<tr><td data-l="Word"><b>${esc(x.w)}</b></td><td data-l="Indonesian" class="idn">${x.id}</td><td data-l="Level"><span class="lv">${lvl(x)}</span></td><td data-l="Next">${v?(v.due<=k?'today':fmtDate(v.due)):''}</td></tr>`}).join('')}</tbody></table></div></details></div></div></div></section>`;
+ <div class="card"><h2>How the deck works</h2><p>Each new day brings five words from its reading and three from the general lists. “Got it” moves a word up a level, and each level waits longer before it returns: 1, 2, 4, 8, then 16 days. “Again” brings it back later today. Level 5 counts as mastered.</p>
+ <details><summary class="small" style="cursor:pointer;font-weight:600">All ${ALL.length} words so far</summary><div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Indonesian</th><th>Level</th><th>Next review</th></tr></thead><tbody>${ALL.map(x=>{const v=S.vocab[x.w];return `<tr><td data-l="Word"><b>${esc(x.w)}</b></td><td data-l="Indonesian" class="idn">${x.id}</td><td data-l="Level"><span class="lv">${lvl(x)}</span></td><td data-l="Next">${v?(v.due<=k?'today':fmtDate(v.due)):''}</td></tr>`}).join('')}</tbody></table></div></details></div></div></div></section>`;
 }
 /* reading */
 const nrm=s=>String(s||'').toLowerCase().replace(/[£$]/g,'').replace(/\b(the|of|a)\b/g,' ').replace(/(\d)(st|nd|rd|th)\b/g,'$1').replace(/[,;!?"“”]/g,' ').replace(/\s+/g,' ').trim().replace(/\.$/,'');
@@ -1126,7 +1186,9 @@ const rpassed=(P,lv)=>{const r=rrec(P,lv);return !!r&&(r.best||0)>=RPASS};
 const ropen=(P,lv)=>lv==='e'||!!rrec(P,lv)||(lv==='m'?rpassed(P,'e'):rpassed(P,'m'));
 const rcur=P=>{const lv=U.rl[P.id]||'e';return ropen(P,lv)?lv:'e'};
 const rright=(q,a)=>q.k==='gap'?match(a,q.a):a===q.a;
+const rdopen=i=>popen(i)||RLV.some(l=>rrec(READ[i],l));
 function vReading(){
+ if(!rdopen(U.rp)) U.rp=packOf(S.plan.n);
  const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv],ans=U.ra[key]||(U.ra[key]={}),sub=!!U.rs[key],rec=rrec(P,lv);
  if(TM.ctx!=='rd'+U.rp) tmSet('rd'+U.rp,1200,()=>toast('20 minutes. In the exam you would move to the next passage now.'));
  const answered=qs.filter((q,i)=>ans[i]!=null&&String(ans[i]).trim()!=='').length,correct=qs.reduce((a,q,i)=>a+(rright(q,ans[i])?1:0),0);
@@ -1140,7 +1202,7 @@ function vReading(){
  const msg=!ropen(P,'m')?'Score 8 or more on Easy to unlock Medium.':!ropen(P,'h')?'Score 8 or more on Medium to unlock Hard.':RLV.every(l=>rpassed(P,l))?'All three levels passed for this passage.':'Pass each level with 8 or more out of 10.';
  const nxt=lv==='e'?'m':lv==='m'?'h':null,nextOpen=sub&&nxt&&ropen(P,nxt);
  return `<section class="band"><div class="wrap">
- <div class="hd"><h1>Reading</h1>${seg('rp',READ.map((p,i)=>[i,`${p.short} <span class="rmk">${RLV.filter(l=>rpassed(p,l)).length}/3</span>`]),U.rp)}</div>
+ <div class="hd"><h1>Reading</h1></div>${dayNav('rp')}
  <div class="rgrid"><article class="card passage"><p class="lbl">${P.meta}</p><h2>${P.title}</h2>${P.text.split('\n\n').map((p,i)=>`<p><b class="plet">${'ABCDEFG'[i]}</b>${esc(p)}</p>`).join('')}<p class="small mut">Practice passage written for this page.</p></article>
  <div class="qs"><div class="card row sb"><div class="row"><span class="timer disp" id="tm">${mmss(TM.left)}</span><button class="btn ghost sm" data-act="tm" id="tmb">Start</button></div><span class="small mut">${rec?`${RLN[lv]}: best ${rec.best} / ${qs.length}`:'Not tried yet'}</span></div>
   <div class="card"><div class="rlvs" role="group" aria-label="Level">${tabs}</div><p class="small mut" style="margin:8px 0 4px">${msg}</p>${qs.map(qh).join('')}
@@ -1149,7 +1211,7 @@ function vReading(){
 
 /* listening sections */
 const lkey=i=>'L'+(i+1),lrec=i=>S.reads[lkey(i)]||null,lpass=i=>{const r=lrec(i);return !!r&&(r.best||0)>=8};
-const lopen=i=>i===0||!!lrec(i)||lpass(i-1);
+const lopen=i=>popen(i)||!!lrec(i);
 const lright=(q,a)=>q.k==='gap'?match(a,q.a,{tight:q.tight}):a===q.a;
 function lrealHTML(){return `<details class="real"><summary>How hard is the real IELTS Listening?</summary><div class="realb">
  <p>Harder than Section 1, and it gets harder as the test goes on. There are <b>4 sections, 40 questions, about 30 minutes</b>, and each recording is played <b>once</b>.</p>
@@ -1157,24 +1219,23 @@ function lrealHTML(){return `<details class="real"><summary>How hard is the real
  <li><b>Section 2</b>: one speaker on an everyday topic (a tour, a radio talk). Answers are paraphrased, not said word for word.</li>
  <li><b>Section 3</b>: two to four people in an academic discussion. Speakers change their minds, so the first answer you hear is often wrong.</li>
  <li><b>Section 4</b>: an academic lecture with no breaks, academic vocabulary and note completion.</li></ol>
- <p>Speakers have British, Australian, American and other accents. For Band 7.5 you need about 32–34 of 40 correct. Do these four sections in order, then move on to the official practice tests in the list below.</p></div></details>`}
+ <p>Speakers have British, Australian, American and other accents. For Band 7.5 you need about 32–34 of 40 correct. Each day here has one recording: Section 1, 2, 3 or 4 in turn. Add official practice tests from the list below for a full test.</p></div></details>`}
+const LNAMES={0:['Receptionist','Caller'],2:['Maya','Tom']};
+const lplines=L=>{const nm=L.names||LNAMES[LSEC.indexOf(L)];let last='';return L.lines.flatMap(([sp,l])=>{const a=sents(l).map(x=>Object.assign(x,{v:sp==='A'?'airy':'rounded'}));if(a[0]){if(nm&&sp!==last) a[0].h=nm[sp==='A'?0:1];else if(!nm) a[0].br=1}last=sp;return a})};
 function lsecHTML(){
- const i=lopen(U.ls)?U.ls:0,L=LSEC[i],k=lkey(i),ans=U.la[k]||(U.la[k]={}),sub=!!U.lc[k],rec=lrec(i);
+ const i=lopen(U.ls)?U.ls:(U.ls=packOf(S.plan.n)),L=LSEC[i],k=lkey(i),ans=U.la[k]||(U.la[k]={}),sub=!!U.lc[k],rec=lrec(i);
  const sc=L.qs.reduce((a,q,j)=>a+(lright(q,ans[j])?1:0),0),answered=L.qs.filter((q,j)=>ans[j]!=null&&String(ans[j]).trim()!=='').length;
- const tabs=LSEC.map((x,j)=>`<button class="rlv ${lpass(j)?'pass':''}" data-act="lsec" data-i="${j}" aria-pressed="${j===i}" ${lopen(j)?'':'disabled aria-disabled="true"'}><b>Section ${x.n}${lopen(j)?'':' '+ICON.lock}</b><span>${x.lv}${lrec(j)?` · best ${lrec(j).best}/10`:''}</span></button>`).join('');
  const qh=(q,j)=>{const ok=sub?lright(q,ans[j]):null;let o;
   if(q.k==='mc') o=`<div class="opts">${q.o.map((x,m)=>`<button class="opt ${sub&&m===q.a?'right':sub&&ans[j]===m?'wrong':''}" data-act="lans" data-i="${j}" data-v="${m}" aria-pressed="${ans[j]===m}" ${sub?'disabled':''}>${'ABC'[m]}. ${esc(x)}</button>`).join('')}</div>`;
   else o=`<input type="text" id="lg${j}" data-inp="lg" data-i="${j}" value="${esc(ans[j]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${sub?'disabled':''} aria-label="Answer ${j+1}">${sub&&!ok?`<div class="ans bad">Answer: ${esc(q.a[0])}</div>`:''}`;
   return `<div class="q"><p>${j+1}. ${esc(q.q)}</p>${o}${sub?`<div class="x">${ok?'✓ ':''}${esc(q.x)}</div>`:''}</div>`};
- const msg=!lopen(i+1<LSEC.length?i+1:i)&&i+1<LSEC.length?`Score 8 or more to unlock Section ${i+2}.`:'';
- return `<div class="card"><div class="rlvs four" role="group" aria-label="Section">${tabs}</div>
-  <p class="lbl" style="margin:16px 0 0">Section ${L.n} · ${L.type}</p><h2>${esc(L.title)}</h2>
+ return `<div class="card">${dayNav('ls')}
+  <p class="lbl" style="margin:16px 0 0">Section ${L.n} (${L.lv.toLowerCase()}) · ${L.type}${rec?` · best ${rec.best}/10`:''}</p><h2>${esc(L.title)}</h2>
   <p class="small mut">${L.instr} Read the questions first, then play the recording once, like the real test.</p>
   <div class="row"><button class="btn red needs-tts" data-act="lplay">${ICON.spk}Play recording</button>${seg('rate',[[0.85,'Slower'],[1,'Exam speed']],U.rate)}</div>
-  ${msg?`<p class="small mut" style="margin:8px 0 0">${msg}</p>`:''}
   ${L.qs.map(qh).join('')}
-  <div class="row" style="margin-top:14px">${sub?`<b class="disp" style="font-size:28px">${sc} / ${L.qs.length}</b>${i+1<LSEC.length&&lopen(i+1)?`<button class="btn red" data-act="lsec" data-i="${i+1}">Go to Section ${i+2}</button>`:''}<button class="btn ghost" data-act="lretry">Try again</button><button class="btn ghost" data-act="ltrans">${U.lt?'Hide':'Show'} transcript</button>`:`<button class="btn" id="lcheck" data-act="lcheck" ${answered<L.qs.length?'disabled':''}>Check answers <span class="small" style="opacity:.75">${answered}/${L.qs.length}</span></button>`}</div>
-  ${sub&&U.lt?`<div class="howto">${L.lines.map(([sp,l])=>`<p style="margin:4px 0">${L.n===1?`<b>${sp==='A'?'Receptionist':'Caller'}:</b> `:L.n===3?`<b>${sp==='A'?'Maya':'Tom'}:</b> `:''}${esc(l)}</p>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:14px">${sub?`<b class="disp" style="font-size:28px">${sc} / ${L.qs.length}</b><button class="btn ghost" data-act="lretry">Try again</button><button class="btn ghost" data-act="ltrans">${U.lt?'Hide':'Show'} transcript and replay</button>`:`<button class="btn" id="lcheck" data-act="lcheck" ${answered<L.qs.length?'disabled':''}>Check answers <span class="small" style="opacity:.75">${answered}/${L.qs.length}</span></button>`}</div>
+  ${sub&&U.lt?`<div class="howto">${player('l-'+k,lplines(L))}</div>`:''}
  </div>`;
 }
 /* listening */
@@ -1183,7 +1244,7 @@ function vListen(){
  const dl=parts.map((s,i)=>i%2?`<input type="text" data-inp="dg" data-i="${s}" value="${esc(U.dg[s]||'')}" aria-label="Gap ${+s+1}" autocomplete="off" ${U.dc?'disabled':''}>`:esc(s)).join('');
  const dres=U.dc?D.a.map((acc,i)=>match(U.dg[i],acc,D)).every(Boolean):null;
  return `<section class="band"><div class="wrap"><h1>Listening</h1>
- <p class="lead">Four practice recordings that get harder, like the four sections of the real test, plus a quick drill for numbers and spellings.</p>${lrealHTML()}
+ <p class="lead">One new recording for each day, in the order of the real test: Section 1, 2, 3, 4, then round again. There is also a quick drill for numbers and spellings.</p>${lrealHTML()}
  <p class="no-tts small" style="background:var(--hi);color:#17181c;padding:8px 12px;border-radius:8px;display:inline-block">Audio for these drills needs a browser that can read text aloud, such as Chrome, Edge or Safari, or the Claude app.</p>
  <div class="lgrid">${lsecHTML()}
  <div class="card"><div class="row sb"><span class="lbl" style="margin:0">Numbers, names and spellings</span>${pager('dp',U.di,DICT.length)}</div><h2>Fill the gap</h2>
@@ -1247,8 +1308,54 @@ function drawScores(s){
 const ro=new ResizeObserver(()=>drawAll());
 function drawAll(){const a=$('#t1fig');if(a&&U.wt===1&&T1[U.t1].kind==='line') drawLine(a,T1[U.t1]);const b=$('#chart');if(b) drawScores(b)}
 
+/* ---------- mistakes ---------- */
+function logMist(key,qs,ans,right){qs.forEach((q,i)=>{const id=key+'#'+i;if(!right(q,ans[i])) S.mist[id]={ok:0,due:todayK()}})}
+function mget(id){const m=/^(.+)#(\d+)$/.exec(id);if(!m) return null;const r=/^L(\d+)$/.exec(m[1]);
+ if(r){const i=+r[1]-1,L=LSEC[i],q=L&&L.qs[+m[2]];return q?{q,right:lright,src:L.title,kind:'Listening',L,go:'ls:'+i}:null}
+ const [pid,lv]=m[1].split('.'),i=READ.findIndex(p=>p.id===pid),q=i>=0&&READ[i].lv[lv]&&READ[i].lv[lv][+m[2]];return q?{q,right:rright,src:READ[i].title,kind:'Reading · '+RLN[lv],P:READ[i],go:'rp:'+i}:null}
+const mistDue=()=>Object.keys(S.mist).filter(id=>mget(id)&&(S.mist[id].due||'')<=todayK());
+/* the lines of a recording that hold the answer: found from the quote in the explanation */
+function mlines(L,q){const f=s=>s.toLowerCase().replace(/[’']/g,"'"),qs=[...q.x.matchAll(/“([^”]+)”/g)].map(m=>f(m[1].split('…')[0]).replace(/[.,]$/,'').trim()),A=lplines(L),sp=/: ([A-Z](?:, [A-Z])+)/.exec(q.x);if(sp) qs.push(f(sp[1]));if(q.s) qs.unshift(f(q.s));
+ const T=L.lines.map(x=>f(x[1])),k=T.findIndex(t=>qs.some(z=>z&&t.includes(z)));if(k<0) return null;const from=Math.max(0,L.lines.length>12?k-2:k);let c=0,st=0,en=0;L.lines.forEach((x,i)=>{const n=sents(x[1]).length;if(i===from) st=c;c+=n;if(i===k) en=c});return A.slice(st,en)}
+function vReview(){
+ const all=Object.keys(S.mist).filter(mget),due=mistDue();if(!U.mq) U.mq=due.slice(0,10);const list=U.mq.filter(mget);
+ const item=(id,n)=>{const M=mget(id),q=M.q,st=U.mc[id],v=U.ma[id];let o;
+  if(q.k==='gap') o=`<input type="text" data-inp="mans" data-q="${esc(id)}" value="${esc(v||'')}" ${st?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${n+1}">`;
+  else{const os=q.k==='mc'?q.o.map((x,i)=>[i,'ABCD'[i]+'. '+x]):[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']];o=`<div class="opts ${q.k==='mc'?'':'tf'}">${os.map(([a,l])=>`<button class="opt ${st&&String(a)===String(q.a)?'right':st===2&&String(a)===String(v)?'wrong':''}" data-act="mans" data-q="${esc(id)}" data-v="${a}" aria-pressed="${String(a)===String(v)}" ${st?'disabled':''}>${esc(l)}</button>`).join('')}</div>`}
+  let ctx='';if(M.P){const ls=[...new Set([...q.x.matchAll(/Paragraph ([A-G])/g)].map(m=>m[1]))],ps=M.P.text.split('\n\n');if(ls.length) ctx=`<details><summary class="small">Show paragraph ${ls.join(' and ')}</summary>${ls.map(l=>`<p class="small" style="line-height:1.65">${esc(ps[l.charCodeAt(0)-65]||'')}</p>`).join('')}</details>`}
+  else{const A=mlines(M.L,q);if(A&&A.length) ctx=st?player('r-'+id,A):`<button class="btn ghost sm needs-tts" data-act="mhear" data-q="${esc(id)}">${ICON.spk}Hear this part</button>`}
+  return `<div class="card mq"><p class="lbl">${M.kind} · ${esc(M.src)}</p><p class="mqq">${esc(q.q)}</p>${o}<div class="row" style="margin-top:10px">${st?`<b class="${st===1?'okt':''}">${st===1?(S.mist[id]?'Correct. It comes back once more tomorrow.':'Correct twice. It has left your list.'):`Not yet. Answer: ${esc(q.k==='gap'?q.a[0]:q.k==='mc'?q.o[q.a]:{T:'TRUE',F:'FALSE',NG:'NOT GIVEN'}[q.a])}`}</b>`:`<button class="btn sm" data-act="mchk" data-q="${esc(id)}">Check</button>`}<button class="btn ghost sm" data-act="mgo" data-go="${M.go}">Open the ${M.P?'passage':'recording'}</button></div>${st?`<div class="x">${esc(q.x)}</div>`:''}${ctx}</div>`};
+ return `<section class="band"><div class="wrap"><h1>Review</h1><p class="lead">Every Reading and Listening question you miss is saved here. Answer it correctly on two different days and it leaves the list.</p>
+ <p class="mut">${all.length} on your list · ${due.length} ready today</p>
+ ${list.length?`<div class="mqs">${list.map((id,n)=>item(id,n)).join('')}</div><button class="btn" data-act="mnext" style="margin-top:18px">Next questions</button>`:`<div class="card"><h2>${all.length?'Nothing more today':'Your list is empty'}</h2><p class="mut">${all.length?'The other questions come back tomorrow.':'Do a Reading or Listening set. Missed questions will appear here.'}</p></div>`}</div></section>`;
+}
+
+/* ---------- study timer ---------- */
+const STK='ielts-journey:timer';
+let ST=(()=>{let t=null;try{t=JSON.parse(localStorage.getItem(STK)||'null')}catch(e){}return Object.assign({dur:3600,end:null,left:null,done:false},t||{})})(),actx=null;
+function stSet(t){ST=t;try{localStorage.setItem(STK,JSON.stringify(t))}catch(e){}}
+function stAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.resume) actx.resume()}catch(e){}}
+const stRem=()=>ST.end?Math.max(0,Math.round((ST.end-Date.now())/1000)):ST.left!=null?ST.left:ST.dur;
+const p2=x=>String(x).padStart(2,'0'),fmtST=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}:${p2(m)}:${p2(s%60)}`:`${p2(m)}:${p2(s%60)}`},hmin=m=>m<60?m+' min':m%60?`${Math.floor(m/60)} h ${m%60} min`:m/60+' h';
+function stLog(sec){const m=Math.round(sec/60);if(m<1) return 0;const t=todayK();S.study[t]=(+S.study[t]||0)+m;save();return m}
+function stBeep(){try{if(!actx) return;const now=actx.currentTime;[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,now+d);g.gain.exponentialRampToValueAtTime(.25,now+d+.02);g.gain.exponentialRampToValueAtTime(.0001,now+d+.28);o.connect(g).connect(actx.destination);o.start(now+d);o.stop(now+d+.3)})}catch(e){}}
+function stFinish(silent){const m=stLog(ST.dur);stSet(Object.assign({},ST,{end:null,left:null,done:true}));if(silent){if(m) setTimeout(()=>toast(`Your timer finished while you were away: ${m} minutes added.`),500)}else{stBeep();toast(`Time’s up. ${m} minutes added to your week.`)}}
+function stHTML(){const rem=stRem(),run=!!ST.end,pause=!ST.end&&ST.left!=null,busy=run||pause,fin=ST.done&&!busy;
+ return `<div class="card stc" id="stp"><div class="row sb"><h2>Study timer</h2><span class="small mut">${run?'running':pause?'paused':fin?'finished':'ready'}</span></div>
+ <div class="stclock disp ${run?'run':''}" id="stclock">${fmtST(fin?0:rem)}</div><div class="stl"><i id="stline" style="width:${fin?100:Math.min(100,100-rem/ST.dur*100)}%"></i></div>
+ <div class="row">${run?`<button class="btn" data-act="tpause">Pause</button><button class="btn ghost" data-act="tadd">+5 min</button>`:pause?`<button class="btn red" data-act="tresume">Resume</button>`:`<button class="btn red" data-act="tstart">${ST.done?'Start again':'Start'} · ${hmin(Math.round(ST.dur/60))}</button>`}${busy?`<button class="btn ghost" data-act="tstop">Stop and log</button>`:''}</div>
+ <div class="row stp" role="group" aria-label="Timer length">${[30,45,60,90,120].map(m=>`<button class="btn ghost sm" data-act="tpreset" data-m="${m}" aria-pressed="${ST.dur===m*60}" ${busy?'disabled':''}>${m<60?m+' min':m/60+' h'}</button>`).join('')}</div>
+ <div class="row stcu"><input type="number" id="tcustom" min="5" max="300" step="5" placeholder="Custom, e.g. 75" aria-label="Custom minutes" ${busy?'disabled':''}><button class="btn ghost sm" data-act="tcustom" ${busy?'disabled':''}>Set</button></div>
+ <p class="small mut" style="margin:10px 0 0">It keeps running when you change page. Time is added to your week when it ends or when you press “Stop and log”.</p>${weekHTML()}</div>`}
+function weekHTML(){const t=todayK(),days=[...Array(7)].map((_,i)=>addDays(t,i-6)),vals=days.map(d=>+S.study[d]||0),mx=Math.max(S.goal,...vals,1),tot=vals.reduce((a,b)=>a+b,0);
+ return `<div class="row sb" style="margin-top:18px"><h3 style="margin:0">Last seven days</h3><span class="small mut">${hmin(tot)} total</span></div><div class="stw" role="img" aria-label="Study minutes for the last seven days"><div class="stg" style="bottom:${(22+S.goal/mx*76).toFixed(0)}px"><span>goal ${S.goal}</span></div>${days.map((d,i)=>`<div class="${d===t?'td':''}"><b>${vals[i]||''}</b><i style="height:${(vals[i]/mx*76).toFixed(0)}px"></i><span>${new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short'})}</span></div>`).join('')}</div>`}
+function paintST(full){const run=!!ST.end,pause=!run&&ST.left!=null,rem=stRem(),fin=ST.done&&!run&&!pause,c=$('#stchip');
+ if(c){c.hidden=!(run||pause||fin);c.textContent=fin?'Time’s up':(pause?'❚❚ ':'')+fmtST(rem)}const f=$('#fst');if(f) f.textContent=run||pause?fmtST(rem):'';
+ if(full&&$('#stp')){$('#stp').outerHTML=stHTML();return}const k=$('#stclock');if(k&&run){k.textContent=fmtST(rem);const l=$('#stline');if(l) l.style.width=Math.min(100,100-rem/ST.dur*100)+'%'}}
+setInterval(()=>{if(!ST.end) return;if(Date.now()>=ST.end){stFinish(false);paintST(true);document.title='IELTS Journey';return}paintST(false);document.title=fmtST(stRem())+' · IELTS Journey'},1000);
+
 /* ---------- render & routing ---------- */
-const VIEWS={today:vToday,plan:vPlan,writing:vWriting,speaking:vSpeaking,vocabulary:vVocab,reading:vReading,listening:vListen,scores:vScores};
+const VIEWS={today:vToday,plan:vPlan,writing:vWriting,speaking:vSpeaking,vocabulary:vVocab,reading:vReading,listening:vListen,review:vReview,scores:vScores};
 const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'today'};
 function paintHeader(){
  const dn=dayNum(),st=streaks();
@@ -1257,12 +1364,12 @@ function paintHeader(){
  const e=$('#hexam');if(S.exam){const d=diffDays(todayK(),S.exam);e.hidden=false;e.textContent=d>0?`Exam in ${d} day${d===1?'':'s'}`:d===0?'Exam today':'Exam done'}else e.hidden=true;
 }
 function render(){
- const r=route();checkDay(true);$('#view').innerHTML=VIEWS[r]();
+ if(U.pn!==S.plan.n) setDay();const r=route();checkDay(true);$('#view').innerHTML=VIEWS[r]();
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+r) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- paintHeader();ro.disconnect();document.querySelectorAll('.fig>svg').forEach(s=>ro.observe(s));drawAll();tmPaint();
+ paintHeader();ro.disconnect();document.querySelectorAll('.fig>svg').forEach(s=>ro.observe(s));drawAll();tmPaint();if(AP.id&&AP.on&&!document.querySelector(`[data-ap="${AP.id}"]`)) apStop();else apPaint();paintST(false);const mb=$('#mbadge'),mn=mistDue().length;if(mb){mb.hidden=!mn;mb.textContent=mn}
 }
 function safeRender(){const a=document.activeElement;if(a&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&$('#view').contains(a)) return;render()}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{apStop();if(route()!=='review'){U.mq=null;U.ma={};U.mc={}}render();window.scrollTo(0,0)});
 
 /* ---------- actions ---------- */
 const ACT={
@@ -1298,15 +1405,36 @@ const ACT={
  rans:b=>{const P=READ[U.rp],key=rkey(P,rcur(P)),q=P.lv[rcur(P)][+b.dataset.i],v=b.dataset.v;(U.ra[key]||(U.ra[key]={}))[+b.dataset.i]=q.k==='mc'?+v:v;render()},
  rcheck:()=>{const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv],ans=U.ra[key]||{};U.rs[key]=1;const c=qs.reduce((a,q,i)=>a+(rright(q,ans[i])?1:0),0);
   const wasM=ropen(P,'m'),wasH=ropen(P,'h'),r=S.reads[key];S.reads[key]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};tmPause();
-  toast(!wasM&&ropen(P,'m')?`${c}/10. Medium is now unlocked.`:!wasH&&ropen(P,'h')?`${c}/10. Hard is now unlocked.`:`${c}/10. Reading is ticked on the Day ${S.plan.n} checklist.`);tick('r');save();render()},
+  logMist(key,qs,ans,rright);const td=U.rp===packOf(S.plan.n),fin=td&&lv!=='e'&&c>=RPASS;
+  toast(!wasM&&ropen(P,'m')?`${c}/10. Medium is now unlocked.`:fin?`${c}/10. Reading is done for Day ${S.plan.n}.${lv==='m'?' Hard is open if you want more.':''}`:!wasH&&ropen(P,'h')?`${c}/10. Hard is now unlocked.`:c>=RPASS?`${c}/10. Passed.`:`${c}/10. You need 8 to pass.`);if(fin) tick('r');save();render()},
  rlv:b=>{const P=READ[U.rp];U.rl[P.id]=b.dataset.lv;render();const q=document.querySelector('.qs');if(q) q.scrollTop=0},
  rretry:()=>{const P=READ[U.rp],key=rkey(P,rcur(P));U.ra[key]={};U.rs[key]=0;tmSet('rd'+U.rp,1200,TM.base&&TM.base.end);render()},
- lplay:()=>{const t=cap.tts;if(!t) return;if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}const L=LSEC[lopen(U.ls)?U.ls:0];
+ dpick:b=>{const i=+b.dataset.i;apStop();try{cap.tts&&cap.tts.stop()}catch(e){}if(b.dataset.k==='rp') U.rp=i;else{U.ls=i;U.lt=false}render()},
+ pdone:()=>{tick('p');save();render();if(!prec(S.plan.n).d) toast('Practice is ticked for today.')},
+ applay:b=>{const id=b.closest('.ap').dataset.ap;if(AP.id===id&&AP.on) apStop();else apPlay(id,AP.id===id?AP.i:0)},
+ apback:b=>{const id=b.closest('.ap').dataset.ap;apPlay(id,(AP.id===id?AP.i:0)-1)},
+ apnext:b=>{const id=b.closest('.ap').dataset.ap;apPlay(id,(AP.id===id?AP.i:0)+1)},
+ aprep:b=>{const id=b.closest('.ap').dataset.ap;apPlay(id,AP.id===id?AP.i:0,true)},
+ apline:b=>apPlay(b.closest('.ap').dataset.ap,+b.dataset.i),
+ aprate:()=>{U.rate=U.rate>=1?0.7:U.rate>=0.85?1:0.85;apPaint()},
+ mans:b=>{const q=b.dataset.q;U.ma[q]=b.dataset.v;b.parentNode.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)))},
+ mhear:b=>{const M=mget(b.dataset.q),A=mlines(M.L,M.q);if(!cap.tts||!A) return;apStop();cap.tts.speak(A.map(l=>({text:l.t,voice:l.v,language:'en',rate:U.rate}))).catch(()=>{})},
+ mchk:b=>{const id=b.dataset.q,M=mget(id);if(!M) return;const v=U.ma[id];if(v==null||String(v).trim()===''){toast('Answer first.');return}const ok=M.right(M.q,M.q.k==='mc'?+v:v),m=S.mist[id];U.mc[id]=ok?1:2;
+  if(ok){m.ok=(m.ok||0)+1;m.due=addDays(todayK(),1);if(m.ok>=2) delete S.mist[id]}else{m.ok=0;m.due=todayK()}save();render()},
+ mgo:b=>{const [k,i]=b.dataset.go.split(':');if(k==='rp') U.rp=+i;else U.ls=+i;location.hash=k==='rp'?'reading':'listening'},
+ mnext:()=>{U.ma={};U.mc={};U.mq=null;render();window.scrollTo(0,0)},
+ tpreset:b=>{stSet(Object.assign({},ST,{dur:+b.dataset.m*60,done:false,left:null,end:null}));paintST(true)},
+ tcustom:()=>{const v=Math.round(+$('#tcustom').value);if(!(v>=5&&v<=300)){toast('Choose between 5 and 300 minutes.');return}stSet(Object.assign({},ST,{dur:v*60,done:false,left:null,end:null}));paintST(true)},
+ tstart:()=>{stAudio();stSet(Object.assign({},ST,{end:Date.now()+ST.dur*1000,left:null,done:false}));paintST(true)},
+ tpause:()=>{stSet(Object.assign({},ST,{left:stRem(),end:null}));paintST(true)},
+ tresume:()=>{stAudio();stSet(Object.assign({},ST,{end:Date.now()+(ST.left||0)*1000,left:null}));paintST(true)},
+ tadd:()=>{stSet(Object.assign({},ST,{end:ST.end+300000,dur:ST.dur+300}));paintST(true)},
+ tstop:()=>{const m=stLog(ST.dur-stRem());stSet(Object.assign({},ST,{end:null,left:null,done:false}));toast(m?`${m} minutes added to your week.`:'Timer stopped.');if(route()==='today') render();else paintST(true)},
+ lplay:()=>{const t=cap.tts;if(!t) return;apStop();if(ttsState==='speaking'||ttsState==='paused'){try{t.stop()}catch(e){}return}const L=LSEC[lopen(U.ls)?U.ls:0];
   t.speak(L.lines.map(([sp,l])=>({text:l,voice:sp==='A'?'airy':'rounded',language:'en',rate:U.rate}))).catch(e=>{if(e&&e.code==='not_granted'){cap.tts=null;document.body.classList.remove('tts')}})},
- lsec:b=>{U.ls=+b.dataset.i;U.lt=false;try{cap.tts&&cap.tts.stop()}catch(e){}render()},
  lans:b=>{const k=lkey(U.ls);(U.la[k]||(U.la[k]={}))[+b.dataset.i]=+b.dataset.v;render()},
- lcheck:()=>{const i=U.ls,L=LSEC[i],k=lkey(i),ans=U.la[k]||{};U.lc[k]=1;const c=L.qs.reduce((a,q,j)=>a+(lright(q,ans[j])?1:0),0),was=i+1<LSEC.length&&lopen(i+1),r=S.reads[k];
-  S.reads[k]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};toast(i+1<LSEC.length&&!was&&lopen(i+1)?`${c}/10. Section ${i+2} is now unlocked.`:`${c}/10. Listening is ticked on the Day ${S.plan.n} checklist.`);tick('l');save();render()},
+ lcheck:()=>{const i=U.ls,L=LSEC[i],k=lkey(i),ans=U.la[k]||{};U.lc[k]=1;const c=L.qs.reduce((a,q,j)=>a+(lright(q,ans[j])?1:0),0),r=S.reads[k],td=i===packOf(S.plan.n);
+  S.reads[k]={best:Math.max(c,r?r.best:0),last:c,d:todayK()};logMist(k,L.qs,ans,lright);toast(td?`${c}/10. Listening is done for Day ${S.plan.n}.`:`${c}/10.`);if(td) tick('l');save();render()},
  lretry:()=>{const k=lkey(U.ls);U.la[k]={};U.lc[k]=0;U.lt=false;render()},
  ltrans:()=>{U.lt=!U.lt;render()},
  dp:b=>{U.di=(U.di+(+b.dataset.d)+DICT.length)%DICT.length;U.dg={};U.dc=false;render()},
@@ -1320,17 +1448,18 @@ const ACT={
   S.scores.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,skill:sk,raw:rawMode?Math.round(val):null,band,note,at:Date.now()});
   if(S.scores.length>300) S.scores=S.scores.slice(-300);save();render();toast(`${SKILL[sk]} ${band.toFixed(1)} added.`)},
  delscore:b=>{S.scores=S.scores.filter(x=>x.id!==b.dataset.id);save();render()},
- settings:()=>{$('#ovh').textContent='Journey settings';$('#s-name').value=S.name;$('#s-start').value=S.start;$('#s-exam').value=S.exam;$('#s-target').value=S.target.toFixed(1);U.reset=false;$('#resetb').textContent='Reset all progress';setSync(syncState);$('#ov').classList.add('open');$('#s-name').focus()},
+ settings:()=>{$('#ovh').textContent='Journey settings';$('#s-name').value=S.name;$('#s-start').value=S.start;$('#s-exam').value=S.exam;$('#s-target').value=S.target.toFixed(1);$('#s-goal').value=S.goal;U.reset=false;$('#resetb').textContent='Reset all progress';setSync(syncState);$('#ov').classList.add('open');$('#s-name').focus()},
  close:()=>{document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))},
- ssave:()=>{const st=$('#s-start').value,ex=$('#s-exam').value;S.name=$('#s-name').value.trim().slice(0,40);if(isKey(st)) S.start=st;S.exam=isKey(ex)?ex:'';S.target=+$('#s-target').value||7.5;save();ACT.close();render();toast('Settings saved.')},
+ ssave:()=>{const st=$('#s-start').value,ex=$('#s-exam').value;S.name=$('#s-name').value.trim().slice(0,40);if(isKey(st)) S.start=st;S.exam=isKey(ex)?ex:'';S.target=+$('#s-target').value||7.5;S.goal=Math.min(480,Math.max(10,Math.round(+$('#s-goal').value)||60));save();ACT.close();render();toast('Settings saved.')},
  backup:()=>copyText(JSON.stringify(S)),
  restore:()=>{ACT.close();$('#rstt').value='';$('#rst').classList.add('open');$('#rstt').focus()},
  dorestore:()=>{let d;try{d=JSON.parse($('#rstt').value.trim())}catch(e){toast('That text is not a valid backup.');return}
   if(!d||typeof d!=='object'||!d.days||!isKey(d.start)){toast('That text is not a valid backup.');return}
-  S=norm(d);S.updated=Date.now();writeLocal();dirty=true;flush();ACT.close();render();toast('Backup restored.')},
- reset:b=>{if(!U.reset){U.reset=true;b.textContent='Tap again to erase everything';return}const keepName=S.name;S=norm(blank());S.name=keepName;save();ACT.close();render();toast('Progress reset.')}
+  S=norm(d);ensurePlan();U.pn=0;S.updated=Date.now();writeLocal();dirty=true;flush();ACT.close();render();toast('Backup restored.')},
+ reset:b=>{if(!U.reset){U.reset=true;b.textContent='Tap again to erase everything';return}const keepName=S.name;S=norm(blank());S.name=keepName;ensurePlan();U.pn=0;save();ACT.close();render();toast('Progress reset.')}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled) return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.md){if(d.open) U.md=d.dataset.md;else if(U.md===d.dataset.md&&d.isConnected){U.md='';if(AP.id===d.dataset.md) apStop()}}},true);
 
 /* ---------- display: themes, text size, focus mode, eye rest ---------- */
 const THK='ielts-journey:theme',DPK='ielts-journey:display',ROOT=document.documentElement,MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
@@ -1381,6 +1510,7 @@ let essayT=0;
 const INP={
  essay:t=>{S.drafts[wKey()]=t.value.slice(0,8000);$('#wc').textContent=wc(t.value)+' words';clearTimeout(essayT);essayT=setTimeout(()=>{const c=$('#checks');if(c) c.innerHTML=checksHTML();save()},500)},
  sans:t=>{S.drafts[spKey()]=t.value.slice(0,6000);clearTimeout(essayT);essayT=setTimeout(save,600)},
+ mans:t=>{U.ma[t.dataset.q]=t.value},
  vsent:t=>{U.vsent=t.value},
  rgap:t=>{const P=READ[U.rp],lv=rcur(P),key=rkey(P,lv),qs=P.lv[lv];(U.ra[key]||(U.ra[key]={}))[+t.dataset.i]=t.value;const b=$('#rcheck');if(b){const n=qs.filter((q,i)=>String(U.ra[key][i]??'').trim()!=='').length;b.disabled=n<qs.length;const sp=b.querySelector('span');if(sp) sp.textContent=n+'/'+qs.length}},
  dg:t=>{U.dg[t.dataset.i]=t.value},
@@ -1441,7 +1571,7 @@ async function boot(){
   },()=>{clearTimeout(timer);setSync('error')});
  }catch(e){setSync('local')}
 }
-applyTheme();applyZoom();ensurePlan();rollDay();
+applyTheme();applyZoom();ensurePlan();rollDay();if(ST.end&&Date.now()>=ST.end) stFinish(true);
 render();boot();
 if(U.dayMsg) setTimeout(()=>toast(U.dayMsg),400);
 if(firstRun&&!(window.claude&&typeof window.claude.use==='function')){ACT.settings();$('#ovh').textContent='Welcome! Set up your journey';$('#s-name').placeholder='Your name'}
